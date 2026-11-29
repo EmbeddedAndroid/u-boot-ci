@@ -4682,6 +4682,45 @@
        },
        "threshold": 0.204,
        "verdict": "same"
+      },
+      {
+       "compared_stage": null,
+       "complete": false,
+       "created": "2026-11-29T12:06:28Z",
+       "delta": null,
+       "device": "qcs615-adp-air-01",
+       "gate": "pass",
+       "job_url": "https://lava.infra.foundries.io/scheduler/job/634921",
+       "kind": "first",
+       "last_stage": "uboot",
+       "linux": null,
+       "ref_line": 214,
+       "reset": null,
+       "run": "ubci-46244512784-1-main",
+       "stages": {
+        "hyp": [
+         2.867,
+         404,
+         1
+        ],
+        "loader": [
+         2.852,
+         231,
+         1
+        ],
+        "loader_end": [
+         2.867,
+         400,
+         1
+        ],
+        "uboot": [
+         4.121,
+         420,
+         0
+        ]
+       },
+       "threshold": null,
+       "verdict": "unknown"
       }
      ],
      "warm-reset": [
@@ -5308,6 +5347,45 @@
        },
        "threshold": 0.02,
        "verdict": "same"
+      },
+      {
+       "compared_stage": null,
+       "complete": false,
+       "created": "2026-11-29T12:06:28Z",
+       "delta": null,
+       "device": "qcs615-adp-air-01",
+       "gate": "pass",
+       "job_url": "https://lava.infra.foundries.io/scheduler/job/634921",
+       "kind": "warm-reset",
+       "last_stage": "uboot",
+       "linux": null,
+       "ref_line": 862,
+       "reset": null,
+       "run": "ubci-46244512784-1-main",
+       "stages": {
+        "hyp": [
+         1.189,
+         1052,
+         0
+        ],
+        "loader": [
+         0.287,
+         877,
+         0
+        ],
+        "loader_end": [
+         1.092,
+         1046,
+         0
+        ],
+        "uboot": [
+         2.622,
+         1066,
+         0
+        ]
+       },
+       "threshold": null,
+       "verdict": "unknown"
       }
      ]
     }
@@ -14094,6 +14172,65 @@
        },
        "threshold": 0.321,
        "verdict": "same"
+      },
+      {
+       "compared_stage": null,
+       "complete": true,
+       "created": "2026-11-29T12:06:28Z",
+       "delta": null,
+       "device": "unoq-01",
+       "gate": "pass",
+       "job_url": "https://lava.infra.foundries.io/scheduler/job/634920",
+       "kind": "cold",
+       "last_stage": "login",
+       "linux": 9.618,
+       "ref_line": 2920,
+       "reset": null,
+       "run": "ubci-46244512784-1-main",
+       "stages": {
+        "ebs": [
+         2.284,
+         3152,
+         0
+        ],
+        "init": [
+         11.603,
+         3518,
+         0
+        ],
+        "linux": [
+         9.618,
+         3200,
+         0
+        ],
+        "loader": [
+         0.715,
+         2932,
+         0
+        ],
+        "loader_end": [
+         1.411,
+         3059,
+         0
+        ],
+        "login": [
+         12.291,
+         3609,
+         0
+        ],
+        "uboot": [
+         2.582,
+         3162,
+         0
+        ],
+        "uefi": [
+         1.591,
+         3067,
+         0
+        ]
+       },
+       "threshold": null,
+       "verdict": "unknown"
       }
      ],
      "first": [
@@ -15020,6 +15157,50 @@
        },
        "threshold": 0.384,
        "verdict": "same"
+      },
+      {
+       "compared_stage": null,
+       "complete": false,
+       "created": "2026-11-29T12:06:28Z",
+       "delta": null,
+       "device": "unoq-01",
+       "gate": "pass",
+       "job_url": "https://lava.infra.foundries.io/scheduler/job/634920",
+       "kind": "first",
+       "last_stage": "uboot",
+       "linux": null,
+       "ref_line": 198,
+       "reset": null,
+       "run": "ubci-46244512784-1-main",
+       "stages": {
+        "ebs": [
+         3.571,
+         437,
+         0
+        ],
+        "loader": [
+         0.8,
+         216,
+         0
+        ],
+        "loader_end": [
+         1.495,
+         343,
+         0
+        ],
+        "uboot": [
+         3.888,
+         443,
+         0
+        ],
+        "uefi": [
+         1.675,
+         351,
+         0
+        ]
+       },
+       "threshold": null,
+       "verdict": "unknown"
       }
      ],
      "warm-reboot": [
@@ -16261,6 +16442,65 @@
        },
        "threshold": 0.261,
        "verdict": "same"
+      },
+      {
+       "compared_stage": null,
+       "complete": true,
+       "created": "2026-11-29T12:06:28Z",
+       "delta": null,
+       "device": "unoq-01",
+       "gate": "pass",
+       "job_url": "https://lava.infra.foundries.io/scheduler/job/634920",
+       "kind": "warm-reboot",
+       "last_stage": "login",
+       "linux": 9.4,
+       "ref_line": 2142,
+       "reset": null,
+       "run": "ubci-46244512784-1-main",
+       "stages": {
+        "ebs": [
+         1.986,
+         2376,
+         0
+        ],
+        "init": [
+         11.373,
+         2742,
+         0
+        ],
+        "linux": [
+         9.4,
+         2424,
+         0
+        ],
+        "loader": [
+         0.402,
+         2156,
+         0
+        ],
+        "loader_end": [
+         1.098,
+         2283,
+         0
+        ],
+        "login": [
+         12.018,
+         2833,
+         0
+        ],
+        "uboot": [
+         2.283,
+         2386,
+         0
+        ],
+        "uefi": [
+         1.277,
+         2291,
+         0
+        ]
+       },
+       "threshold": null,
+       "verdict": "unknown"
       }
      ],
      "warm-reset": [
@@ -17502,6 +17742,65 @@
        },
        "threshold": 0.522,
        "verdict": "same"
+      },
+      {
+       "compared_stage": null,
+       "complete": true,
+       "created": "2026-11-29T12:06:28Z",
+       "delta": null,
+       "device": "unoq-01",
+       "gate": "pass",
+       "job_url": "https://lava.infra.foundries.io/scheduler/job/634920",
+       "kind": "warm-reset",
+       "last_stage": "login",
+       "linux": 9.975,
+       "ref_line": 1273,
+       "reset": null,
+       "run": "ubci-46244512784-1-main",
+       "stages": {
+        "ebs": [
+         2.599,
+         1509,
+         0
+        ],
+        "init": [
+         11.945,
+         1870,
+         0
+        ],
+        "linux": [
+         9.975,
+         1548,
+         0
+        ],
+        "loader": [
+         0.498,
+         1289,
+         0
+        ],
+        "loader_end": [
+         1.193,
+         1416,
+         0
+        ],
+        "login": [
+         12.617,
+         1982,
+         0
+        ],
+        "uboot": [
+         2.897,
+         1519,
+         0
+        ],
+        "uefi": [
+         1.372,
+         1424,
+         0
+        ]
+       },
+       "threshold": null,
+       "verdict": "unknown"
       }
      ]
     }
@@ -20100,6 +20399,45 @@
        },
        "threshold": 0.645,
        "verdict": "same"
+      },
+      {
+       "compared_stage": null,
+       "complete": false,
+       "created": "2026-11-29T12:06:28Z",
+       "delta": null,
+       "device": "ventunoq-01",
+       "gate": "pass",
+       "job_url": "https://lava.infra.foundries.io/scheduler/job/634919",
+       "kind": "first",
+       "last_stage": "uboot",
+       "linux": null,
+       "ref_line": 196,
+       "reset": null,
+       "run": "ubci-46244512784-1-main",
+       "stages": {
+        "hyp": [
+         1.701,
+         409,
+         0
+        ],
+        "loader": [
+         0.61,
+         213,
+         0
+        ],
+        "loader_end": [
+         1.611,
+         403,
+         0
+        ],
+        "uboot": [
+         3.546,
+         424,
+         0
+        ]
+       },
+       "threshold": null,
+       "verdict": "unknown"
       }
      ],
      "warm-reboot": [
@@ -21351,6 +21689,45 @@
        },
        "threshold": 0.667,
        "verdict": "same"
+      },
+      {
+       "compared_stage": null,
+       "complete": false,
+       "created": "2026-11-29T12:06:28Z",
+       "delta": null,
+       "device": "ventunoq-01",
+       "gate": "pass",
+       "job_url": "https://lava.infra.foundries.io/scheduler/job/634919",
+       "kind": "warm-reset",
+       "last_stage": "uboot",
+       "linux": null,
+       "ref_line": 1427,
+       "reset": 18.22,
+       "run": "ubci-46244512784-1-main",
+       "stages": {
+        "hyp": [
+         1.508,
+         1638,
+         0
+        ],
+        "loader": [
+         0.418,
+         1442,
+         0
+        ],
+        "loader_end": [
+         1.419,
+         1632,
+         0
+        ],
+        "uboot": [
+         3.354,
+         1653,
+         0
+        ]
+       },
+       "threshold": null,
+       "verdict": "unknown"
       }
      ]
     }
@@ -25621,6 +25998,45 @@
          },
          "threshold": 0.204,
          "verdict": "same"
+        },
+        {
+         "compared_stage": null,
+         "complete": false,
+         "created": "2026-11-29T12:06:28Z",
+         "delta": null,
+         "device": "qcs615-adp-air-01",
+         "gate": "pass",
+         "job_url": "https://lava.infra.foundries.io/scheduler/job/634921",
+         "kind": "first",
+         "last_stage": "uboot",
+         "linux": null,
+         "ref_line": 214,
+         "reset": null,
+         "run": "ubci-46244512784-1-main",
+         "stages": {
+          "hyp": [
+           2.867,
+           404,
+           1
+          ],
+          "loader": [
+           2.852,
+           231,
+           1
+          ],
+          "loader_end": [
+           2.867,
+           400,
+           1
+          ],
+          "uboot": [
+           4.121,
+           420,
+           0
+          ]
+         },
+         "threshold": null,
+         "verdict": "unknown"
         }
        ],
        "warm-reset": [
@@ -26247,6 +26663,45 @@
          },
          "threshold": 0.02,
          "verdict": "same"
+        },
+        {
+         "compared_stage": null,
+         "complete": false,
+         "created": "2026-11-29T12:06:28Z",
+         "delta": null,
+         "device": "qcs615-adp-air-01",
+         "gate": "pass",
+         "job_url": "https://lava.infra.foundries.io/scheduler/job/634921",
+         "kind": "warm-reset",
+         "last_stage": "uboot",
+         "linux": null,
+         "ref_line": 862,
+         "reset": null,
+         "run": "ubci-46244512784-1-main",
+         "stages": {
+          "hyp": [
+           1.189,
+           1052,
+           0
+          ],
+          "loader": [
+           0.287,
+           877,
+           0
+          ],
+          "loader_end": [
+           1.092,
+           1046,
+           0
+          ],
+          "uboot": [
+           2.622,
+           1066,
+           0
+          ]
+         },
+         "threshold": null,
+         "verdict": "unknown"
         }
        ]
       }
@@ -35033,6 +35488,65 @@
          },
          "threshold": 0.321,
          "verdict": "same"
+        },
+        {
+         "compared_stage": null,
+         "complete": true,
+         "created": "2026-11-29T12:06:28Z",
+         "delta": null,
+         "device": "unoq-01",
+         "gate": "pass",
+         "job_url": "https://lava.infra.foundries.io/scheduler/job/634920",
+         "kind": "cold",
+         "last_stage": "login",
+         "linux": 9.618,
+         "ref_line": 2920,
+         "reset": null,
+         "run": "ubci-46244512784-1-main",
+         "stages": {
+          "ebs": [
+           2.284,
+           3152,
+           0
+          ],
+          "init": [
+           11.603,
+           3518,
+           0
+          ],
+          "linux": [
+           9.618,
+           3200,
+           0
+          ],
+          "loader": [
+           0.715,
+           2932,
+           0
+          ],
+          "loader_end": [
+           1.411,
+           3059,
+           0
+          ],
+          "login": [
+           12.291,
+           3609,
+           0
+          ],
+          "uboot": [
+           2.582,
+           3162,
+           0
+          ],
+          "uefi": [
+           1.591,
+           3067,
+           0
+          ]
+         },
+         "threshold": null,
+         "verdict": "unknown"
         }
        ],
        "first": [
@@ -35959,6 +36473,50 @@
          },
          "threshold": 0.384,
          "verdict": "same"
+        },
+        {
+         "compared_stage": null,
+         "complete": false,
+         "created": "2026-11-29T12:06:28Z",
+         "delta": null,
+         "device": "unoq-01",
+         "gate": "pass",
+         "job_url": "https://lava.infra.foundries.io/scheduler/job/634920",
+         "kind": "first",
+         "last_stage": "uboot",
+         "linux": null,
+         "ref_line": 198,
+         "reset": null,
+         "run": "ubci-46244512784-1-main",
+         "stages": {
+          "ebs": [
+           3.571,
+           437,
+           0
+          ],
+          "loader": [
+           0.8,
+           216,
+           0
+          ],
+          "loader_end": [
+           1.495,
+           343,
+           0
+          ],
+          "uboot": [
+           3.888,
+           443,
+           0
+          ],
+          "uefi": [
+           1.675,
+           351,
+           0
+          ]
+         },
+         "threshold": null,
+         "verdict": "unknown"
         }
        ],
        "warm-reboot": [
@@ -37200,6 +37758,65 @@
          },
          "threshold": 0.261,
          "verdict": "same"
+        },
+        {
+         "compared_stage": null,
+         "complete": true,
+         "created": "2026-11-29T12:06:28Z",
+         "delta": null,
+         "device": "unoq-01",
+         "gate": "pass",
+         "job_url": "https://lava.infra.foundries.io/scheduler/job/634920",
+         "kind": "warm-reboot",
+         "last_stage": "login",
+         "linux": 9.4,
+         "ref_line": 2142,
+         "reset": null,
+         "run": "ubci-46244512784-1-main",
+         "stages": {
+          "ebs": [
+           1.986,
+           2376,
+           0
+          ],
+          "init": [
+           11.373,
+           2742,
+           0
+          ],
+          "linux": [
+           9.4,
+           2424,
+           0
+          ],
+          "loader": [
+           0.402,
+           2156,
+           0
+          ],
+          "loader_end": [
+           1.098,
+           2283,
+           0
+          ],
+          "login": [
+           12.018,
+           2833,
+           0
+          ],
+          "uboot": [
+           2.283,
+           2386,
+           0
+          ],
+          "uefi": [
+           1.277,
+           2291,
+           0
+          ]
+         },
+         "threshold": null,
+         "verdict": "unknown"
         }
        ],
        "warm-reset": [
@@ -38441,6 +39058,65 @@
          },
          "threshold": 0.522,
          "verdict": "same"
+        },
+        {
+         "compared_stage": null,
+         "complete": true,
+         "created": "2026-11-29T12:06:28Z",
+         "delta": null,
+         "device": "unoq-01",
+         "gate": "pass",
+         "job_url": "https://lava.infra.foundries.io/scheduler/job/634920",
+         "kind": "warm-reset",
+         "last_stage": "login",
+         "linux": 9.975,
+         "ref_line": 1273,
+         "reset": null,
+         "run": "ubci-46244512784-1-main",
+         "stages": {
+          "ebs": [
+           2.599,
+           1509,
+           0
+          ],
+          "init": [
+           11.945,
+           1870,
+           0
+          ],
+          "linux": [
+           9.975,
+           1548,
+           0
+          ],
+          "loader": [
+           0.498,
+           1289,
+           0
+          ],
+          "loader_end": [
+           1.193,
+           1416,
+           0
+          ],
+          "login": [
+           12.617,
+           1982,
+           0
+          ],
+          "uboot": [
+           2.897,
+           1519,
+           0
+          ],
+          "uefi": [
+           1.372,
+           1424,
+           0
+          ]
+         },
+         "threshold": null,
+         "verdict": "unknown"
         }
        ]
       }
@@ -41039,6 +41715,45 @@
          },
          "threshold": 0.645,
          "verdict": "same"
+        },
+        {
+         "compared_stage": null,
+         "complete": false,
+         "created": "2026-11-29T12:06:28Z",
+         "delta": null,
+         "device": "ventunoq-01",
+         "gate": "pass",
+         "job_url": "https://lava.infra.foundries.io/scheduler/job/634919",
+         "kind": "first",
+         "last_stage": "uboot",
+         "linux": null,
+         "ref_line": 196,
+         "reset": null,
+         "run": "ubci-46244512784-1-main",
+         "stages": {
+          "hyp": [
+           1.701,
+           409,
+           0
+          ],
+          "loader": [
+           0.61,
+           213,
+           0
+          ],
+          "loader_end": [
+           1.611,
+           403,
+           0
+          ],
+          "uboot": [
+           3.546,
+           424,
+           0
+          ]
+         },
+         "threshold": null,
+         "verdict": "unknown"
         }
        ],
        "warm-reboot": [
@@ -42290,6 +43005,45 @@
          },
          "threshold": 0.667,
          "verdict": "same"
+        },
+        {
+         "compared_stage": null,
+         "complete": false,
+         "created": "2026-11-29T12:06:28Z",
+         "delta": null,
+         "device": "ventunoq-01",
+         "gate": "pass",
+         "job_url": "https://lava.infra.foundries.io/scheduler/job/634919",
+         "kind": "warm-reset",
+         "last_stage": "uboot",
+         "linux": null,
+         "ref_line": 1427,
+         "reset": 18.22,
+         "run": "ubci-46244512784-1-main",
+         "stages": {
+          "hyp": [
+           1.508,
+           1638,
+           0
+          ],
+          "loader": [
+           0.418,
+           1442,
+           0
+          ],
+          "loader_end": [
+           1.419,
+           1632,
+           0
+          ],
+          "uboot": [
+           3.354,
+           1653,
+           0
+          ]
+         },
+         "threshold": null,
+         "verdict": "unknown"
         }
        ]
       }
@@ -42644,23 +43398,23 @@
     },
     "qcs615-ride/stock": {
      "cases": {
-      "firmware-fingerprint-cold/u_boot_20": "-----------s-s-s-s-s---sss--",
-      "firmware-fingerprint-reboot/u_boot_20": "sss--s-sssss-s-s-s-s---sss--",
-      "firmware-fingerprint-reset/u_boot_20": "ppp--p-ppppp-p-p-p-p---ppp--",
-      "firmware-fingerprint/u_boot_20": "ppp--p-ppppp-p-p-p-p---ppp--",
-      "linux-version/linux_version": "fff--f-fffff-f-f-f-f---fff--",
-      "u-boot/autoboot": "ppp--p-ppppp-p-p-p-p---ppp--",
-      "u-boot/u-boot-prompt": "ppp--p-ppppp-p-p-p-p---ppp--",
-      "u-boot/u-boot-sync": "ppp--p-ppppp-p-p-p-p---ppp--",
-      "u-boot/uboot-bdinfo": "ppp--p-ppppp-p-p-p-p---ppp--",
-      "u-boot/uboot-bootflow": "ppp--p-ppppp-p-p-p-p---ppp--",
-      "u-boot/uboot-clocks": "ppp--p-ppppp-p-p-p-p---ppp--",
-      "u-boot/uboot-dm-tree": "ppp--p-ppppp-p-p-p-p---ppp--",
-      "u-boot/uboot-efi-media": "ppp--p-ppppp-p-p-p-p---ppp--",
-      "u-boot/uboot-reset": "ppp--p-ppppp-p-p-p-p---ppp--",
-      "u-boot/uboot-storage": "fff--f-fffff-f-f-f-f---fff--",
-      "u-boot/uboot-usb": "ppp--p-fffff-f-f-f-f---fff--",
-      "u-boot/uboot-version": "ppp--p-ppppp-p-p-p-p---ppp--"
+      "firmware-fingerprint-cold/u_boot_20": "-----------s-s-s-s-s---sss-s",
+      "firmware-fingerprint-reboot/u_boot_20": "sss--s-sssss-s-s-s-s---sss-s",
+      "firmware-fingerprint-reset/u_boot_20": "ppp--p-ppppp-p-p-p-p---ppp-p",
+      "firmware-fingerprint/u_boot_20": "ppp--p-ppppp-p-p-p-p---ppp-p",
+      "linux-version/linux_version": "fff--f-fffff-f-f-f-f---fff-f",
+      "u-boot/autoboot": "ppp--p-ppppp-p-p-p-p---ppp-p",
+      "u-boot/u-boot-prompt": "ppp--p-ppppp-p-p-p-p---ppp-p",
+      "u-boot/u-boot-sync": "ppp--p-ppppp-p-p-p-p---ppp-p",
+      "u-boot/uboot-bdinfo": "ppp--p-ppppp-p-p-p-p---ppp-p",
+      "u-boot/uboot-bootflow": "ppp--p-ppppp-p-p-p-p---ppp-p",
+      "u-boot/uboot-clocks": "ppp--p-ppppp-p-p-p-p---ppp-p",
+      "u-boot/uboot-dm-tree": "ppp--p-ppppp-p-p-p-p---ppp-p",
+      "u-boot/uboot-efi-media": "ppp--p-ppppp-p-p-p-p---ppp-p",
+      "u-boot/uboot-reset": "ppp--p-ppppp-p-p-p-p---ppp-p",
+      "u-boot/uboot-storage": "fff--f-fffff-f-f-f-f---fff-f",
+      "u-boot/uboot-usb": "ppp--p-fffff-f-f-f-f---fff-f",
+      "u-boot/uboot-version": "ppp--p-ppppp-p-p-p-p---ppp-p"
      },
      "runs": [
       "ubci-40199892508-1-main",
@@ -43119,34 +43873,34 @@
     },
     "uno-q/stock": {
      "cases": {
-      "cold-poweroff/poweroff": "-----------ppp-p-p-pp--ppp--",
-      "firmware-fingerprint-cold/u_boot_20": "-----------ppp-p-p-pp--ppp--",
-      "firmware-fingerprint-reboot/u_boot_20": "pppppppppppppp-p-p-pp--ppp--",
-      "firmware-fingerprint-reset/u_boot_20": "pppppppppppppp-p-p-pp--ppp--",
-      "firmware-fingerprint/u_boot_20": "pppppppppppppp-p-p-pp--ppp--",
-      "linux-version/linux_version": "pppppppppppppp-p-p-pp--ppp--",
-      "poweroff/poweroff": "pppppppppppppp-p-p-pp--ppp--",
-      "reboot/reboot": "pppppppppppppp-p-p-pp--ppp--",
-      "smoke-after-reboot/linux-next-tag": "pppppppppppppp-p-p-pp--ppp--",
-      "smoke/cpus-online": "pppppppppppppp-p-p-pp--ppp--",
-      "smoke/dmesg-errors": "ffffffffffffff-f-f-ff--fff--",
-      "smoke/linux-next-tag": "pppppppppppppp-p-p-pp--ppp--",
-      "smoke/modules-loaded": "pppppppppppppp-p-p-pp--ppp--",
-      "smoke/network": "ffffffffffffff-f-f-ff--fff--",
-      "smoke/storage": "pppppppppppppp-p-p-pp--ppp--",
-      "smoke/usb": "ffffffffffffff-f-f-ff--fff--",
-      "u-boot/autoboot": "pppppppppppppp-p-p-pp--ppp--",
-      "u-boot/u-boot-prompt": "pppppppppppppp-p-p-pp--ppp--",
-      "u-boot/u-boot-sync": "pppppppppppppp-p-p-pp--ppp--",
-      "u-boot/uboot-bdinfo": "pppppppppppppp-p-p-pp--ppp--",
-      "u-boot/uboot-bootflow": "pppppppppppppp-p-p-pp--ppp--",
-      "u-boot/uboot-clocks": "pppppppppppppp-p-p-pp--ppp--",
-      "u-boot/uboot-dm-tree": "pppppppppppppp-p-p-pp--ppp--",
-      "u-boot/uboot-efi-media": "pppppppppppppp-p-p-pp--ppp--",
-      "u-boot/uboot-reset": "pppppppppppppp-p-p-pp--ppp--",
-      "u-boot/uboot-storage": "pppppppppppppp-p-p-pp--ppp--",
-      "u-boot/uboot-usb": "ppppppffffffff-f-f-ff--fff--",
-      "u-boot/uboot-version": "pppppppppppppp-p-p-pp--ppp--"
+      "cold-poweroff/poweroff": "-----------ppp-p-p-pp--ppp-p",
+      "firmware-fingerprint-cold/u_boot_20": "-----------ppp-p-p-pp--ppp-p",
+      "firmware-fingerprint-reboot/u_boot_20": "pppppppppppppp-p-p-pp--ppp-p",
+      "firmware-fingerprint-reset/u_boot_20": "pppppppppppppp-p-p-pp--ppp-p",
+      "firmware-fingerprint/u_boot_20": "pppppppppppppp-p-p-pp--ppp-p",
+      "linux-version/linux_version": "pppppppppppppp-p-p-pp--ppp-p",
+      "poweroff/poweroff": "pppppppppppppp-p-p-pp--ppp-p",
+      "reboot/reboot": "pppppppppppppp-p-p-pp--ppp-p",
+      "smoke-after-reboot/linux-next-tag": "pppppppppppppp-p-p-pp--ppp-p",
+      "smoke/cpus-online": "pppppppppppppp-p-p-pp--ppp-p",
+      "smoke/dmesg-errors": "ffffffffffffff-f-f-ff--fff-f",
+      "smoke/linux-next-tag": "pppppppppppppp-p-p-pp--ppp-p",
+      "smoke/modules-loaded": "pppppppppppppp-p-p-pp--ppp-p",
+      "smoke/network": "ffffffffffffff-f-f-ff--fff-f",
+      "smoke/storage": "pppppppppppppp-p-p-pp--ppp-p",
+      "smoke/usb": "ffffffffffffff-f-f-ff--fff-f",
+      "u-boot/autoboot": "pppppppppppppp-p-p-pp--ppp-p",
+      "u-boot/u-boot-prompt": "pppppppppppppp-p-p-pp--ppp-p",
+      "u-boot/u-boot-sync": "pppppppppppppp-p-p-pp--ppp-p",
+      "u-boot/uboot-bdinfo": "pppppppppppppp-p-p-pp--ppp-p",
+      "u-boot/uboot-bootflow": "pppppppppppppp-p-p-pp--ppp-p",
+      "u-boot/uboot-clocks": "pppppppppppppp-p-p-pp--ppp-p",
+      "u-boot/uboot-dm-tree": "pppppppppppppp-p-p-pp--ppp-p",
+      "u-boot/uboot-efi-media": "pppppppppppppp-p-p-pp--ppp-p",
+      "u-boot/uboot-reset": "pppppppppppppp-p-p-pp--ppp-p",
+      "u-boot/uboot-storage": "pppppppppppppp-p-p-pp--ppp-p",
+      "u-boot/uboot-usb": "ppppppffffffff-f-f-ff--fff-f",
+      "u-boot/uboot-version": "pppppppppppppp-p-p-pp--ppp-p"
      },
      "runs": [
       "ubci-40199892508-1-main",
@@ -43288,11 +44042,11 @@
     },
     "ventuno-q/stock": {
      "cases": {
-      "firmware-fingerprint-cold/u_boot_20": "-------------s-s-s-s-ss--sss--",
-      "firmware-fingerprint-reboot/u_boot_20": "ffsssssspppppp-s-s-s-ss--sss--",
-      "firmware-fingerprint-reset/u_boot_20": "pppppppppppppp-p-p-p-pp--ppp--",
-      "firmware-fingerprint/u_boot_20": "pppppppppppppp-p-p-p-pp--ppp--",
-      "linux-version/linux_version": "ffffffffpppppp-f-f-f-ff--fff--",
+      "firmware-fingerprint-cold/u_boot_20": "-------------s-s-s-s-ss--sss-s",
+      "firmware-fingerprint-reboot/u_boot_20": "ffsssssspppppp-s-s-s-ss--sss-s",
+      "firmware-fingerprint-reset/u_boot_20": "pppppppppppppp-p-p-p-pp--ppp-p",
+      "firmware-fingerprint/u_boot_20": "pppppppppppppp-p-p-p-pp--ppp-p",
+      "linux-version/linux_version": "ffffffffpppppp-f-f-f-ff--fff-f",
       "poweroff/poweroff": "--------ppppp-----------------",
       "reboot/reboot": "--------pppppp----------------",
       "smoke-after-reboot/linux-next-tag": "--------ppppp-----------------",
@@ -43304,18 +44058,18 @@
       "smoke/storage": "--------pppppp----------------",
       "smoke/usb": "--------pppppp----------------",
       "stock-restore/uefi_ver": "ff----------------------------",
-      "u-boot/autoboot": "pppppppppppppp-p-p-p-pp--ppp--",
-      "u-boot/u-boot-prompt": "pppppppppppppp-p-p-p-pp--ppp--",
-      "u-boot/u-boot-sync": "pppppppppppppp-p-p-p-pp--ppp--",
-      "u-boot/uboot-bdinfo": "pppppppppppppp-p-p-p-pp--ppp--",
-      "u-boot/uboot-bootflow": "pppppppppppppp-p-p-p-pp--ppp--",
-      "u-boot/uboot-clocks": "pppppppppppppp-p-p-p-pp--ppp--",
-      "u-boot/uboot-dm-tree": "pppppppppppppp-p-p-p-pp--ppp--",
-      "u-boot/uboot-efi-media": "ffffffffpppppp-p-p-p-pp--ppp--",
-      "u-boot/uboot-reset": "pppppppppppppp-p-p-p-pp--ppp--",
-      "u-boot/uboot-storage": "ffffffffpppppp-p-p-p-pp--ppp--",
-      "u-boot/uboot-usb": "ppppppppffffff-f-f-f-ff--fff--",
-      "u-boot/uboot-version": "pppppppppppppp-p-p-p-pp--ppp--"
+      "u-boot/autoboot": "pppppppppppppp-p-p-p-pp--ppp-p",
+      "u-boot/u-boot-prompt": "pppppppppppppp-p-p-p-pp--ppp-p",
+      "u-boot/u-boot-sync": "pppppppppppppp-p-p-p-pp--ppp-p",
+      "u-boot/uboot-bdinfo": "pppppppppppppp-p-p-p-pp--ppp-p",
+      "u-boot/uboot-bootflow": "pppppppppppppp-p-p-p-pp--ppp-p",
+      "u-boot/uboot-clocks": "pppppppppppppp-p-p-p-pp--ppp-p",
+      "u-boot/uboot-dm-tree": "pppppppppppppp-p-p-p-pp--ppp-p",
+      "u-boot/uboot-efi-media": "ffffffffpppppp-p-p-p-pp--ppp-p",
+      "u-boot/uboot-reset": "pppppppppppppp-p-p-p-pp--ppp-p",
+      "u-boot/uboot-storage": "ffffffffpppppp-p-p-p-pp--ppp-p",
+      "u-boot/uboot-usb": "ppppppppffffff-f-f-f-ff--fff-f",
+      "u-boot/uboot-version": "pppppppppppppp-p-p-p-pp--ppp-p"
      },
      "runs": [
       "ubci-40152748187-1-main",
@@ -52321,7 +53075,7 @@
       "job_url": "https://lava.infra.foundries.io/scheduler/job/634922",
       "new_fail": 0,
       "no_spl": null,
-      "queue_position": 10,
+      "queue_position": 8,
       "run": "ubci-46244512784-1-main",
       "spl_in_flight": [],
       "stack": "stock",
@@ -56646,7 +57400,7 @@
      },
      {
       "board": "qcs615-ride",
-      "boot": "not-run",
+      "boot": "fail",
       "boot_chain": [
        {
         "origin": "downstream",
@@ -56672,20 +57426,29 @@
         "stage": "Linux"
        }
       ],
-      "boot_stage": "not-reached",
-      "boot_time": null,
-      "boot_url": "",
+      "boot_stage": "nothing-booted",
+      "boot_time": {
+       "compared_stage": null,
+       "delta": null,
+       "kind": "warm-reset",
+       "last_stage": "uboot",
+       "linux": null,
+       "linux_replayed": false,
+       "threshold": null,
+       "verdict": "unknown"
+      },
+      "boot_url": "https://lava.infra.foundries.io/scheduler/job/634921#L1133",
       "counts": {
-       "fail": 0,
+       "fail": 3,
        "flaky": 0,
-       "pass": 0,
-       "skip": 0,
+       "pass": 12,
+       "skip": 2,
        "unknown": 0
       },
       "distance": {},
       "fingerprint": "ubci-46244512784-1-main-stock-qcs615-ride",
       "fragments_missing": [],
-      "gate": "not-run",
+      "gate": "pass",
       "job_url": "https://lava.infra.foundries.io/scheduler/job/634921",
       "new_fail": 0,
       "no_spl": null,
@@ -56693,8 +57456,8 @@
       "run": "ubci-46244512784-1-main",
       "spl_in_flight": [],
       "stack": "stock",
-      "state": "testing",
-      "state_detail": "",
+      "state": "done",
+      "state_detail": "LAVA job incomplete",
       "versus": "unknown"
      }
     ],
@@ -72766,7 +73529,7 @@
      },
      {
       "board": "uno-q",
-      "boot": "not-run",
+      "boot": "pass",
       "boot_chain": [
        {
         "origin": "downstream",
@@ -72796,20 +73559,29 @@
         "stage": "Linux"
        }
       ],
-      "boot_stage": "not-reached",
-      "boot_time": null,
-      "boot_url": "",
+      "boot_stage": "login",
+      "boot_time": {
+       "compared_stage": null,
+       "delta": null,
+       "kind": "cold",
+       "last_stage": "login",
+       "linux": 9.618,
+       "linux_replayed": false,
+       "threshold": null,
+       "verdict": "unknown"
+      },
+      "boot_url": "https://lava.infra.foundries.io/scheduler/job/634920#L1990",
       "counts": {
-       "fail": 0,
+       "fail": 4,
        "flaky": 0,
-       "pass": 0,
+       "pass": 24,
        "skip": 0,
        "unknown": 0
       },
       "distance": {},
       "fingerprint": "ubci-46244512784-1-main-stock-uno-q",
       "fragments_missing": [],
-      "gate": "not-run",
+      "gate": "pass",
       "job_url": "https://lava.infra.foundries.io/scheduler/job/634920",
       "new_fail": 0,
       "no_spl": null,
@@ -72817,7 +73589,7 @@
       "run": "ubci-46244512784-1-main",
       "spl_in_flight": [],
       "stack": "stock",
-      "state": "testing",
+      "state": "done",
       "state_detail": "",
       "versus": "unknown"
      }
@@ -77372,7 +78144,7 @@
      },
      {
       "board": "ventuno-q",
-      "boot": "not-run",
+      "boot": "fail",
       "boot_chain": [
        {
         "origin": "downstream",
@@ -77398,20 +78170,29 @@
         "stage": "Linux"
        }
       ],
-      "boot_stage": "not-reached",
-      "boot_time": null,
-      "boot_url": "",
+      "boot_stage": "no-efi-stub",
+      "boot_time": {
+       "compared_stage": null,
+       "delta": null,
+       "kind": "warm-reset",
+       "last_stage": "uboot",
+       "linux": null,
+       "linux_replayed": false,
+       "threshold": null,
+       "verdict": "unknown"
+      },
+      "boot_url": "https://lava.infra.foundries.io/scheduler/job/634919#L1857",
       "counts": {
-       "fail": 0,
+       "fail": 2,
        "flaky": 0,
-       "pass": 0,
-       "skip": 0,
+       "pass": 13,
+       "skip": 2,
        "unknown": 0
       },
       "distance": {},
       "fingerprint": "ubci-46244512784-1-main-stock-ventuno-q",
       "fragments_missing": [],
-      "gate": "not-run",
+      "gate": "pass",
       "job_url": "https://lava.infra.foundries.io/scheduler/job/634919",
       "new_fail": 0,
       "no_spl": null,
@@ -77419,8 +78200,8 @@
       "run": "ubci-46244512784-1-main",
       "spl_in_flight": [],
       "stack": "stock",
-      "state": "testing",
-      "state_detail": "",
+      "state": "done",
+      "state_detail": "LAVA job incomplete",
       "versus": "unknown"
      }
     ]
@@ -77631,7 +78412,7 @@
     },
     {
      "board": "ventuno-q",
-     "boot": "not-run",
+     "boot": "fail",
      "boot_chain": [
       {
        "origin": "downstream",
@@ -77657,20 +78438,29 @@
        "stage": "Linux"
       }
      ],
-     "boot_stage": "not-reached",
-     "boot_time": null,
-     "boot_url": "",
+     "boot_stage": "no-efi-stub",
+     "boot_time": {
+      "compared_stage": null,
+      "delta": null,
+      "kind": "warm-reset",
+      "last_stage": "uboot",
+      "linux": null,
+      "linux_replayed": false,
+      "threshold": null,
+      "verdict": "unknown"
+     },
+     "boot_url": "https://lava.infra.foundries.io/scheduler/job/634919#L1857",
      "counts": {
-      "fail": 0,
+      "fail": 2,
       "flaky": 0,
-      "pass": 0,
-      "skip": 0,
+      "pass": 13,
+      "skip": 2,
       "unknown": 0
      },
      "distance": {},
      "fingerprint": "ubci-46244512784-1-main-stock-ventuno-q",
      "fragments_missing": [],
-     "gate": "not-run",
+     "gate": "pass",
      "job_url": "https://lava.infra.foundries.io/scheduler/job/634919",
      "new_fail": 0,
      "no_spl": null,
@@ -77678,8 +78468,8 @@
      "run": "ubci-46244512784-1-main",
      "spl_in_flight": [],
      "stack": "stock",
-     "state": "testing",
-     "state_detail": "",
+     "state": "done",
+     "state_detail": "LAVA job incomplete",
      "versus": "unknown"
     },
     {
@@ -77783,7 +78573,7 @@
     },
     {
      "board": "uno-q",
-     "boot": "not-run",
+     "boot": "pass",
      "boot_chain": [
       {
        "origin": "downstream",
@@ -77813,20 +78603,29 @@
        "stage": "Linux"
       }
      ],
-     "boot_stage": "not-reached",
-     "boot_time": null,
-     "boot_url": "",
+     "boot_stage": "login",
+     "boot_time": {
+      "compared_stage": null,
+      "delta": null,
+      "kind": "cold",
+      "last_stage": "login",
+      "linux": 9.618,
+      "linux_replayed": false,
+      "threshold": null,
+      "verdict": "unknown"
+     },
+     "boot_url": "https://lava.infra.foundries.io/scheduler/job/634920#L1990",
      "counts": {
-      "fail": 0,
+      "fail": 4,
       "flaky": 0,
-      "pass": 0,
+      "pass": 24,
       "skip": 0,
       "unknown": 0
      },
      "distance": {},
      "fingerprint": "ubci-46244512784-1-main-stock-uno-q",
      "fragments_missing": [],
-     "gate": "not-run",
+     "gate": "pass",
      "job_url": "https://lava.infra.foundries.io/scheduler/job/634920",
      "new_fail": 0,
      "no_spl": null,
@@ -77834,7 +78633,7 @@
      "run": "ubci-46244512784-1-main",
      "spl_in_flight": [],
      "stack": "stock",
-     "state": "testing",
+     "state": "done",
      "state_detail": "",
      "versus": "unknown"
     },
@@ -77939,7 +78738,7 @@
     },
     {
      "board": "qcs615-ride",
-     "boot": "not-run",
+     "boot": "fail",
      "boot_chain": [
       {
        "origin": "downstream",
@@ -77965,20 +78764,29 @@
        "stage": "Linux"
       }
      ],
-     "boot_stage": "not-reached",
-     "boot_time": null,
-     "boot_url": "",
+     "boot_stage": "nothing-booted",
+     "boot_time": {
+      "compared_stage": null,
+      "delta": null,
+      "kind": "warm-reset",
+      "last_stage": "uboot",
+      "linux": null,
+      "linux_replayed": false,
+      "threshold": null,
+      "verdict": "unknown"
+     },
+     "boot_url": "https://lava.infra.foundries.io/scheduler/job/634921#L1133",
      "counts": {
-      "fail": 0,
+      "fail": 3,
       "flaky": 0,
-      "pass": 0,
-      "skip": 0,
+      "pass": 12,
+      "skip": 2,
       "unknown": 0
      },
      "distance": {},
      "fingerprint": "ubci-46244512784-1-main-stock-qcs615-ride",
      "fragments_missing": [],
-     "gate": "not-run",
+     "gate": "pass",
      "job_url": "https://lava.infra.foundries.io/scheduler/job/634921",
      "new_fail": 0,
      "no_spl": null,
@@ -77986,8 +78794,8 @@
      "run": "ubci-46244512784-1-main",
      "spl_in_flight": [],
      "stack": "stock",
-     "state": "testing",
-     "state_detail": "",
+     "state": "done",
+     "state_detail": "LAVA job incomplete",
      "versus": "unknown"
     },
     {
@@ -78134,7 +78942,7 @@
      "job_url": "https://lava.infra.foundries.io/scheduler/job/634922",
      "new_fail": 0,
      "no_spl": null,
-     "queue_position": 10,
+     "queue_position": 8,
      "run": "ubci-46244512784-1-main",
      "spl_in_flight": [],
      "stack": "stock",
@@ -130706,23 +131514,23 @@
   },
   "qcs615-ride/stock": {
    "cases": {
-    "firmware-fingerprint-cold/u_boot_20": "-----------s-s-s-s-s---sss--",
-    "firmware-fingerprint-reboot/u_boot_20": "sss--s-sssss-s-s-s-s---sss--",
-    "firmware-fingerprint-reset/u_boot_20": "ppp--p-ppppp-p-p-p-p---ppp--",
-    "firmware-fingerprint/u_boot_20": "ppp--p-ppppp-p-p-p-p---ppp--",
-    "linux-version/linux_version": "fff--f-fffff-f-f-f-f---fff--",
-    "u-boot/autoboot": "ppp--p-ppppp-p-p-p-p---ppp--",
-    "u-boot/u-boot-prompt": "ppp--p-ppppp-p-p-p-p---ppp--",
-    "u-boot/u-boot-sync": "ppp--p-ppppp-p-p-p-p---ppp--",
-    "u-boot/uboot-bdinfo": "ppp--p-ppppp-p-p-p-p---ppp--",
-    "u-boot/uboot-bootflow": "ppp--p-ppppp-p-p-p-p---ppp--",
-    "u-boot/uboot-clocks": "ppp--p-ppppp-p-p-p-p---ppp--",
-    "u-boot/uboot-dm-tree": "ppp--p-ppppp-p-p-p-p---ppp--",
-    "u-boot/uboot-efi-media": "ppp--p-ppppp-p-p-p-p---ppp--",
-    "u-boot/uboot-reset": "ppp--p-ppppp-p-p-p-p---ppp--",
-    "u-boot/uboot-storage": "fff--f-fffff-f-f-f-f---fff--",
-    "u-boot/uboot-usb": "ppp--p-fffff-f-f-f-f---fff--",
-    "u-boot/uboot-version": "ppp--p-ppppp-p-p-p-p---ppp--"
+    "firmware-fingerprint-cold/u_boot_20": "-----------s-s-s-s-s---sss-s",
+    "firmware-fingerprint-reboot/u_boot_20": "sss--s-sssss-s-s-s-s---sss-s",
+    "firmware-fingerprint-reset/u_boot_20": "ppp--p-ppppp-p-p-p-p---ppp-p",
+    "firmware-fingerprint/u_boot_20": "ppp--p-ppppp-p-p-p-p---ppp-p",
+    "linux-version/linux_version": "fff--f-fffff-f-f-f-f---fff-f",
+    "u-boot/autoboot": "ppp--p-ppppp-p-p-p-p---ppp-p",
+    "u-boot/u-boot-prompt": "ppp--p-ppppp-p-p-p-p---ppp-p",
+    "u-boot/u-boot-sync": "ppp--p-ppppp-p-p-p-p---ppp-p",
+    "u-boot/uboot-bdinfo": "ppp--p-ppppp-p-p-p-p---ppp-p",
+    "u-boot/uboot-bootflow": "ppp--p-ppppp-p-p-p-p---ppp-p",
+    "u-boot/uboot-clocks": "ppp--p-ppppp-p-p-p-p---ppp-p",
+    "u-boot/uboot-dm-tree": "ppp--p-ppppp-p-p-p-p---ppp-p",
+    "u-boot/uboot-efi-media": "ppp--p-ppppp-p-p-p-p---ppp-p",
+    "u-boot/uboot-reset": "ppp--p-ppppp-p-p-p-p---ppp-p",
+    "u-boot/uboot-storage": "fff--f-fffff-f-f-f-f---fff-f",
+    "u-boot/uboot-usb": "ppp--p-fffff-f-f-f-f---fff-f",
+    "u-boot/uboot-version": "ppp--p-ppppp-p-p-p-p---ppp-p"
    },
    "runs": [
     "ubci-40199892508-1-main",
@@ -131181,34 +131989,34 @@
   },
   "uno-q/stock": {
    "cases": {
-    "cold-poweroff/poweroff": "-----------ppp-p-p-pp--ppp--",
-    "firmware-fingerprint-cold/u_boot_20": "-----------ppp-p-p-pp--ppp--",
-    "firmware-fingerprint-reboot/u_boot_20": "pppppppppppppp-p-p-pp--ppp--",
-    "firmware-fingerprint-reset/u_boot_20": "pppppppppppppp-p-p-pp--ppp--",
-    "firmware-fingerprint/u_boot_20": "pppppppppppppp-p-p-pp--ppp--",
-    "linux-version/linux_version": "pppppppppppppp-p-p-pp--ppp--",
-    "poweroff/poweroff": "pppppppppppppp-p-p-pp--ppp--",
-    "reboot/reboot": "pppppppppppppp-p-p-pp--ppp--",
-    "smoke-after-reboot/linux-next-tag": "pppppppppppppp-p-p-pp--ppp--",
-    "smoke/cpus-online": "pppppppppppppp-p-p-pp--ppp--",
-    "smoke/dmesg-errors": "ffffffffffffff-f-f-ff--fff--",
-    "smoke/linux-next-tag": "pppppppppppppp-p-p-pp--ppp--",
-    "smoke/modules-loaded": "pppppppppppppp-p-p-pp--ppp--",
-    "smoke/network": "ffffffffffffff-f-f-ff--fff--",
-    "smoke/storage": "pppppppppppppp-p-p-pp--ppp--",
-    "smoke/usb": "ffffffffffffff-f-f-ff--fff--",
-    "u-boot/autoboot": "pppppppppppppp-p-p-pp--ppp--",
-    "u-boot/u-boot-prompt": "pppppppppppppp-p-p-pp--ppp--",
-    "u-boot/u-boot-sync": "pppppppppppppp-p-p-pp--ppp--",
-    "u-boot/uboot-bdinfo": "pppppppppppppp-p-p-pp--ppp--",
-    "u-boot/uboot-bootflow": "pppppppppppppp-p-p-pp--ppp--",
-    "u-boot/uboot-clocks": "pppppppppppppp-p-p-pp--ppp--",
-    "u-boot/uboot-dm-tree": "pppppppppppppp-p-p-pp--ppp--",
-    "u-boot/uboot-efi-media": "pppppppppppppp-p-p-pp--ppp--",
-    "u-boot/uboot-reset": "pppppppppppppp-p-p-pp--ppp--",
-    "u-boot/uboot-storage": "pppppppppppppp-p-p-pp--ppp--",
-    "u-boot/uboot-usb": "ppppppffffffff-f-f-ff--fff--",
-    "u-boot/uboot-version": "pppppppppppppp-p-p-pp--ppp--"
+    "cold-poweroff/poweroff": "-----------ppp-p-p-pp--ppp-p",
+    "firmware-fingerprint-cold/u_boot_20": "-----------ppp-p-p-pp--ppp-p",
+    "firmware-fingerprint-reboot/u_boot_20": "pppppppppppppp-p-p-pp--ppp-p",
+    "firmware-fingerprint-reset/u_boot_20": "pppppppppppppp-p-p-pp--ppp-p",
+    "firmware-fingerprint/u_boot_20": "pppppppppppppp-p-p-pp--ppp-p",
+    "linux-version/linux_version": "pppppppppppppp-p-p-pp--ppp-p",
+    "poweroff/poweroff": "pppppppppppppp-p-p-pp--ppp-p",
+    "reboot/reboot": "pppppppppppppp-p-p-pp--ppp-p",
+    "smoke-after-reboot/linux-next-tag": "pppppppppppppp-p-p-pp--ppp-p",
+    "smoke/cpus-online": "pppppppppppppp-p-p-pp--ppp-p",
+    "smoke/dmesg-errors": "ffffffffffffff-f-f-ff--fff-f",
+    "smoke/linux-next-tag": "pppppppppppppp-p-p-pp--ppp-p",
+    "smoke/modules-loaded": "pppppppppppppp-p-p-pp--ppp-p",
+    "smoke/network": "ffffffffffffff-f-f-ff--fff-f",
+    "smoke/storage": "pppppppppppppp-p-p-pp--ppp-p",
+    "smoke/usb": "ffffffffffffff-f-f-ff--fff-f",
+    "u-boot/autoboot": "pppppppppppppp-p-p-pp--ppp-p",
+    "u-boot/u-boot-prompt": "pppppppppppppp-p-p-pp--ppp-p",
+    "u-boot/u-boot-sync": "pppppppppppppp-p-p-pp--ppp-p",
+    "u-boot/uboot-bdinfo": "pppppppppppppp-p-p-pp--ppp-p",
+    "u-boot/uboot-bootflow": "pppppppppppppp-p-p-pp--ppp-p",
+    "u-boot/uboot-clocks": "pppppppppppppp-p-p-pp--ppp-p",
+    "u-boot/uboot-dm-tree": "pppppppppppppp-p-p-pp--ppp-p",
+    "u-boot/uboot-efi-media": "pppppppppppppp-p-p-pp--ppp-p",
+    "u-boot/uboot-reset": "pppppppppppppp-p-p-pp--ppp-p",
+    "u-boot/uboot-storage": "pppppppppppppp-p-p-pp--ppp-p",
+    "u-boot/uboot-usb": "ppppppffffffff-f-f-ff--fff-f",
+    "u-boot/uboot-version": "pppppppppppppp-p-p-pp--ppp-p"
    },
    "runs": [
     "ubci-40199892508-1-main",
@@ -131350,11 +132158,11 @@
   },
   "ventuno-q/stock": {
    "cases": {
-    "firmware-fingerprint-cold/u_boot_20": "-------------s-s-s-s-ss--sss--",
-    "firmware-fingerprint-reboot/u_boot_20": "ffsssssspppppp-s-s-s-ss--sss--",
-    "firmware-fingerprint-reset/u_boot_20": "pppppppppppppp-p-p-p-pp--ppp--",
-    "firmware-fingerprint/u_boot_20": "pppppppppppppp-p-p-p-pp--ppp--",
-    "linux-version/linux_version": "ffffffffpppppp-f-f-f-ff--fff--",
+    "firmware-fingerprint-cold/u_boot_20": "-------------s-s-s-s-ss--sss-s",
+    "firmware-fingerprint-reboot/u_boot_20": "ffsssssspppppp-s-s-s-ss--sss-s",
+    "firmware-fingerprint-reset/u_boot_20": "pppppppppppppp-p-p-p-pp--ppp-p",
+    "firmware-fingerprint/u_boot_20": "pppppppppppppp-p-p-p-pp--ppp-p",
+    "linux-version/linux_version": "ffffffffpppppp-f-f-f-ff--fff-f",
     "poweroff/poweroff": "--------ppppp-----------------",
     "reboot/reboot": "--------pppppp----------------",
     "smoke-after-reboot/linux-next-tag": "--------ppppp-----------------",
@@ -131366,18 +132174,18 @@
     "smoke/storage": "--------pppppp----------------",
     "smoke/usb": "--------pppppp----------------",
     "stock-restore/uefi_ver": "ff----------------------------",
-    "u-boot/autoboot": "pppppppppppppp-p-p-p-pp--ppp--",
-    "u-boot/u-boot-prompt": "pppppppppppppp-p-p-p-pp--ppp--",
-    "u-boot/u-boot-sync": "pppppppppppppp-p-p-p-pp--ppp--",
-    "u-boot/uboot-bdinfo": "pppppppppppppp-p-p-p-pp--ppp--",
-    "u-boot/uboot-bootflow": "pppppppppppppp-p-p-p-pp--ppp--",
-    "u-boot/uboot-clocks": "pppppppppppppp-p-p-p-pp--ppp--",
-    "u-boot/uboot-dm-tree": "pppppppppppppp-p-p-p-pp--ppp--",
-    "u-boot/uboot-efi-media": "ffffffffpppppp-p-p-p-pp--ppp--",
-    "u-boot/uboot-reset": "pppppppppppppp-p-p-p-pp--ppp--",
-    "u-boot/uboot-storage": "ffffffffpppppp-p-p-p-pp--ppp--",
-    "u-boot/uboot-usb": "ppppppppffffff-f-f-f-ff--fff--",
-    "u-boot/uboot-version": "pppppppppppppp-p-p-p-pp--ppp--"
+    "u-boot/autoboot": "pppppppppppppp-p-p-p-pp--ppp-p",
+    "u-boot/u-boot-prompt": "pppppppppppppp-p-p-p-pp--ppp-p",
+    "u-boot/u-boot-sync": "pppppppppppppp-p-p-p-pp--ppp-p",
+    "u-boot/uboot-bdinfo": "pppppppppppppp-p-p-p-pp--ppp-p",
+    "u-boot/uboot-bootflow": "pppppppppppppp-p-p-p-pp--ppp-p",
+    "u-boot/uboot-clocks": "pppppppppppppp-p-p-p-pp--ppp-p",
+    "u-boot/uboot-dm-tree": "pppppppppppppp-p-p-p-pp--ppp-p",
+    "u-boot/uboot-efi-media": "ffffffffpppppp-p-p-p-pp--ppp-p",
+    "u-boot/uboot-reset": "pppppppppppppp-p-p-p-pp--ppp-p",
+    "u-boot/uboot-storage": "ffffffffpppppp-p-p-p-pp--ppp-p",
+    "u-boot/uboot-usb": "ppppppppffffff-f-f-f-ff--fff-f",
+    "u-boot/uboot-version": "pppppppppppppp-p-p-p-pp--ppp-p"
    },
    "runs": [
     "ubci-40152748187-1-main",
@@ -140384,7 +141192,7 @@
     "job_url": "https://lava.infra.foundries.io/scheduler/job/634922",
     "new_fail": 0,
     "no_spl": null,
-    "queue_position": 10,
+    "queue_position": 8,
     "run": "ubci-46244512784-1-main",
     "spl_in_flight": [],
     "stack": "stock",
@@ -144709,7 +145517,7 @@
    },
    {
     "board": "qcs615-ride",
-    "boot": "not-run",
+    "boot": "fail",
     "boot_chain": [
      {
       "origin": "downstream",
@@ -144735,20 +145543,29 @@
       "stage": "Linux"
      }
     ],
-    "boot_stage": "not-reached",
-    "boot_time": null,
-    "boot_url": "",
+    "boot_stage": "nothing-booted",
+    "boot_time": {
+     "compared_stage": null,
+     "delta": null,
+     "kind": "warm-reset",
+     "last_stage": "uboot",
+     "linux": null,
+     "linux_replayed": false,
+     "threshold": null,
+     "verdict": "unknown"
+    },
+    "boot_url": "https://lava.infra.foundries.io/scheduler/job/634921#L1133",
     "counts": {
-     "fail": 0,
+     "fail": 3,
      "flaky": 0,
-     "pass": 0,
-     "skip": 0,
+     "pass": 12,
+     "skip": 2,
      "unknown": 0
     },
     "distance": {},
     "fingerprint": "ubci-46244512784-1-main-stock-qcs615-ride",
     "fragments_missing": [],
-    "gate": "not-run",
+    "gate": "pass",
     "job_url": "https://lava.infra.foundries.io/scheduler/job/634921",
     "new_fail": 0,
     "no_spl": null,
@@ -144756,8 +145573,8 @@
     "run": "ubci-46244512784-1-main",
     "spl_in_flight": [],
     "stack": "stock",
-    "state": "testing",
-    "state_detail": "",
+    "state": "done",
+    "state_detail": "LAVA job incomplete",
     "versus": "unknown"
    }
   ],
@@ -160829,7 +161646,7 @@
    },
    {
     "board": "uno-q",
-    "boot": "not-run",
+    "boot": "pass",
     "boot_chain": [
      {
       "origin": "downstream",
@@ -160859,20 +161676,29 @@
       "stage": "Linux"
      }
     ],
-    "boot_stage": "not-reached",
-    "boot_time": null,
-    "boot_url": "",
+    "boot_stage": "login",
+    "boot_time": {
+     "compared_stage": null,
+     "delta": null,
+     "kind": "cold",
+     "last_stage": "login",
+     "linux": 9.618,
+     "linux_replayed": false,
+     "threshold": null,
+     "verdict": "unknown"
+    },
+    "boot_url": "https://lava.infra.foundries.io/scheduler/job/634920#L1990",
     "counts": {
-     "fail": 0,
+     "fail": 4,
      "flaky": 0,
-     "pass": 0,
+     "pass": 24,
      "skip": 0,
      "unknown": 0
     },
     "distance": {},
     "fingerprint": "ubci-46244512784-1-main-stock-uno-q",
     "fragments_missing": [],
-    "gate": "not-run",
+    "gate": "pass",
     "job_url": "https://lava.infra.foundries.io/scheduler/job/634920",
     "new_fail": 0,
     "no_spl": null,
@@ -160880,7 +161706,7 @@
     "run": "ubci-46244512784-1-main",
     "spl_in_flight": [],
     "stack": "stock",
-    "state": "testing",
+    "state": "done",
     "state_detail": "",
     "versus": "unknown"
    }
@@ -165435,7 +166261,7 @@
    },
    {
     "board": "ventuno-q",
-    "boot": "not-run",
+    "boot": "fail",
     "boot_chain": [
      {
       "origin": "downstream",
@@ -165461,20 +166287,29 @@
       "stage": "Linux"
      }
     ],
-    "boot_stage": "not-reached",
-    "boot_time": null,
-    "boot_url": "",
+    "boot_stage": "no-efi-stub",
+    "boot_time": {
+     "compared_stage": null,
+     "delta": null,
+     "kind": "warm-reset",
+     "last_stage": "uboot",
+     "linux": null,
+     "linux_replayed": false,
+     "threshold": null,
+     "verdict": "unknown"
+    },
+    "boot_url": "https://lava.infra.foundries.io/scheduler/job/634919#L1857",
     "counts": {
-     "fail": 0,
+     "fail": 2,
      "flaky": 0,
-     "pass": 0,
-     "skip": 0,
+     "pass": 13,
+     "skip": 2,
      "unknown": 0
     },
     "distance": {},
     "fingerprint": "ubci-46244512784-1-main-stock-ventuno-q",
     "fragments_missing": [],
-    "gate": "not-run",
+    "gate": "pass",
     "job_url": "https://lava.infra.foundries.io/scheduler/job/634919",
     "new_fail": 0,
     "no_spl": null,
@@ -165482,8 +166317,8 @@
     "run": "ubci-46244512784-1-main",
     "spl_in_flight": [],
     "stack": "stock",
-    "state": "testing",
-    "state_detail": "",
+    "state": "done",
+    "state_detail": "LAVA job incomplete",
     "versus": "unknown"
    }
   ]
@@ -165694,7 +166529,7 @@
   },
   {
    "board": "ventuno-q",
-   "boot": "not-run",
+   "boot": "fail",
    "boot_chain": [
     {
      "origin": "downstream",
@@ -165720,20 +166555,29 @@
      "stage": "Linux"
     }
    ],
-   "boot_stage": "not-reached",
-   "boot_time": null,
-   "boot_url": "",
+   "boot_stage": "no-efi-stub",
+   "boot_time": {
+    "compared_stage": null,
+    "delta": null,
+    "kind": "warm-reset",
+    "last_stage": "uboot",
+    "linux": null,
+    "linux_replayed": false,
+    "threshold": null,
+    "verdict": "unknown"
+   },
+   "boot_url": "https://lava.infra.foundries.io/scheduler/job/634919#L1857",
    "counts": {
-    "fail": 0,
+    "fail": 2,
     "flaky": 0,
-    "pass": 0,
-    "skip": 0,
+    "pass": 13,
+    "skip": 2,
     "unknown": 0
    },
    "distance": {},
    "fingerprint": "ubci-46244512784-1-main-stock-ventuno-q",
    "fragments_missing": [],
-   "gate": "not-run",
+   "gate": "pass",
    "job_url": "https://lava.infra.foundries.io/scheduler/job/634919",
    "new_fail": 0,
    "no_spl": null,
@@ -165741,8 +166585,8 @@
    "run": "ubci-46244512784-1-main",
    "spl_in_flight": [],
    "stack": "stock",
-   "state": "testing",
-   "state_detail": "",
+   "state": "done",
+   "state_detail": "LAVA job incomplete",
    "versus": "unknown"
   },
   {
@@ -165846,7 +166690,7 @@
   },
   {
    "board": "uno-q",
-   "boot": "not-run",
+   "boot": "pass",
    "boot_chain": [
     {
      "origin": "downstream",
@@ -165876,20 +166720,29 @@
      "stage": "Linux"
     }
    ],
-   "boot_stage": "not-reached",
-   "boot_time": null,
-   "boot_url": "",
+   "boot_stage": "login",
+   "boot_time": {
+    "compared_stage": null,
+    "delta": null,
+    "kind": "cold",
+    "last_stage": "login",
+    "linux": 9.618,
+    "linux_replayed": false,
+    "threshold": null,
+    "verdict": "unknown"
+   },
+   "boot_url": "https://lava.infra.foundries.io/scheduler/job/634920#L1990",
    "counts": {
-    "fail": 0,
+    "fail": 4,
     "flaky": 0,
-    "pass": 0,
+    "pass": 24,
     "skip": 0,
     "unknown": 0
    },
    "distance": {},
    "fingerprint": "ubci-46244512784-1-main-stock-uno-q",
    "fragments_missing": [],
-   "gate": "not-run",
+   "gate": "pass",
    "job_url": "https://lava.infra.foundries.io/scheduler/job/634920",
    "new_fail": 0,
    "no_spl": null,
@@ -165897,7 +166750,7 @@
    "run": "ubci-46244512784-1-main",
    "spl_in_flight": [],
    "stack": "stock",
-   "state": "testing",
+   "state": "done",
    "state_detail": "",
    "versus": "unknown"
   },
@@ -166002,7 +166855,7 @@
   },
   {
    "board": "qcs615-ride",
-   "boot": "not-run",
+   "boot": "fail",
    "boot_chain": [
     {
      "origin": "downstream",
@@ -166028,20 +166881,29 @@
      "stage": "Linux"
     }
    ],
-   "boot_stage": "not-reached",
-   "boot_time": null,
-   "boot_url": "",
+   "boot_stage": "nothing-booted",
+   "boot_time": {
+    "compared_stage": null,
+    "delta": null,
+    "kind": "warm-reset",
+    "last_stage": "uboot",
+    "linux": null,
+    "linux_replayed": false,
+    "threshold": null,
+    "verdict": "unknown"
+   },
+   "boot_url": "https://lava.infra.foundries.io/scheduler/job/634921#L1133",
    "counts": {
-    "fail": 0,
+    "fail": 3,
     "flaky": 0,
-    "pass": 0,
-    "skip": 0,
+    "pass": 12,
+    "skip": 2,
     "unknown": 0
    },
    "distance": {},
    "fingerprint": "ubci-46244512784-1-main-stock-qcs615-ride",
    "fragments_missing": [],
-   "gate": "not-run",
+   "gate": "pass",
    "job_url": "https://lava.infra.foundries.io/scheduler/job/634921",
    "new_fail": 0,
    "no_spl": null,
@@ -166049,8 +166911,8 @@
    "run": "ubci-46244512784-1-main",
    "spl_in_flight": [],
    "stack": "stock",
-   "state": "testing",
-   "state_detail": "",
+   "state": "done",
+   "state_detail": "LAVA job incomplete",
    "versus": "unknown"
   },
   {
@@ -166197,7 +167059,7 @@
    "job_url": "https://lava.infra.foundries.io/scheduler/job/634922",
    "new_fail": 0,
    "no_spl": null,
-   "queue_position": 10,
+   "queue_position": 8,
    "run": "ubci-46244512784-1-main",
    "spl_in_flight": [],
    "stack": "stock",
@@ -193400,5 +194262,5 @@
    }
   }
  },
- "updated": "2026-11-29T13:37:03Z"
+ "updated": "2026-11-29T13:43:26Z"
 }
