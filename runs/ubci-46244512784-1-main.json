@@ -2381,7 +2381,7 @@
   "kind": "nightly",
   "series": null,
   "title": "main 40bafcab3bea",
-  "updated": "2026-11-29T17:03:19Z"
+  "updated": "2026-11-29T17:09:32Z"
  },
  "schema": "fwci-run/1",
  "state": "testing",
@@ -2413,7 +2413,389 @@
      "stage": "Linux"
     }
    ],
-   "cases": [],
+   "boot_time": {
+    "boots": [
+     {
+      "complete": false,
+      "fastboot": false,
+      "kind": "first",
+      "last_stage": "uboot",
+      "ref_line": 227,
+      "reset": null,
+      "stages": {
+       "hyp": {
+        "line": 446,
+        "replayed": false,
+        "t": 3.302
+       },
+       "loader": {
+        "line": 244,
+        "replayed": true,
+        "t": 2.424
+       },
+       "loader_end": {
+        "line": 440,
+        "replayed": false,
+        "t": 3.203
+       },
+       "uboot": {
+        "line": 460,
+        "replayed": false,
+        "t": 3.83
+       }
+      },
+      "url": "https://lava.infra.foundries.io/scheduler/job/634918#L227"
+     },
+     {
+      "complete": true,
+      "fastboot": false,
+      "kind": "warm-reset",
+      "last_stage": "login",
+      "ref_line": 1697,
+      "reset": null,
+      "stages": {
+       "hyp": {
+        "line": 1913,
+        "replayed": false,
+        "t": 1.788
+       },
+       "init": {
+        "line": 2420,
+        "replayed": false,
+        "t": 7.721
+       },
+       "linux": {
+        "line": 1960,
+        "replayed": false,
+        "t": 4.505
+       },
+       "loader": {
+        "line": 1712,
+        "replayed": false,
+        "t": 0.364
+       },
+       "loader_end": {
+        "line": 1909,
+        "replayed": false,
+        "t": 1.705
+       },
+       "login": {
+        "line": 2929,
+        "replayed": false,
+        "t": 35.323
+       },
+       "uboot": {
+        "line": 1927,
+        "replayed": false,
+        "t": 2.332
+       }
+      },
+      "url": "https://lava.infra.foundries.io/scheduler/job/634918#L1697"
+     },
+     {
+      "complete": true,
+      "fastboot": false,
+      "kind": "warm-reboot",
+      "last_stage": "login",
+      "ref_line": 3123,
+      "reset": null,
+      "stages": {
+       "hyp": {
+        "line": 3338,
+        "replayed": false,
+        "t": 1.534
+       },
+       "init": {
+        "line": 3850,
+        "replayed": false,
+        "t": 7.454
+       },
+       "linux": {
+        "line": 3396,
+        "replayed": false,
+        "t": 4.238
+       },
+       "loader": {
+        "line": 3136,
+        "replayed": false,
+        "t": 0.171
+       },
+       "loader_end": {
+        "line": 3332,
+        "replayed": false,
+        "t": 1.438
+       },
+       "login": {
+        "line": 4335,
+        "replayed": false,
+        "t": 35.069
+       },
+       "uboot": {
+        "line": 3352,
+        "replayed": false,
+        "t": 2.078
+       }
+      },
+      "url": "https://lava.infra.foundries.io/scheduler/job/634918#L3123"
+     },
+     {
+      "complete": true,
+      "fastboot": false,
+      "kind": "cold",
+      "last_stage": "login",
+      "ref_line": 4424,
+      "reset": null,
+      "stages": {
+       "hyp": {
+        "line": 4637,
+        "replayed": false,
+        "t": 3.19
+       },
+       "init": {
+        "line": 5168,
+        "replayed": false,
+        "t": 9.187
+       },
+       "linux": {
+        "line": 4695,
+        "replayed": false,
+        "t": 5.906
+       },
+       "loader": {
+        "line": 4435,
+        "replayed": true,
+        "t": 2.424
+       },
+       "loader_end": {
+        "line": 4631,
+        "replayed": false,
+        "t": 3.094
+       },
+       "login": {
+        "line": 5121,
+        "replayed": false,
+        "t": 8.947
+       },
+       "uboot": {
+        "line": 4651,
+        "replayed": false,
+        "t": 3.734
+       }
+      },
+      "url": "https://lava.infra.foundries.io/scheduler/job/634918#L4424"
+     }
+    ],
+    "headline": 3,
+    "tool": "lava-boottime daf3b44940e8",
+    "version": 1,
+    "versus_baseline": {
+     "baseline": "ubci-45976107031-1-main",
+     "kinds": {
+      "cold": {
+       "verdict": "unknown"
+      },
+      "first": {
+       "verdict": "unknown"
+      },
+      "warm-reboot": {
+       "verdict": "unknown"
+      },
+      "warm-reset": {
+       "verdict": "unknown"
+      }
+     }
+    }
+   },
+   "cases": [
+    {
+     "name": "poweroff",
+     "result": "pass",
+     "suite": "cold-poweroff"
+    },
+    {
+     "name": "poweroff",
+     "result": "pass",
+     "suite": "poweroff"
+    },
+    {
+     "name": "reboot",
+     "result": "pass",
+     "suite": "reboot"
+    },
+    {
+     "name": "linux-next-tag",
+     "result": "pass",
+     "suite": "smoke"
+    },
+    {
+     "name": "cpus-online",
+     "result": "pass",
+     "suite": "smoke"
+    },
+    {
+     "name": "modules-loaded",
+     "result": "pass",
+     "suite": "smoke"
+    },
+    {
+     "name": "dmesg-errors",
+     "output": [
+      "<3>[    0.345341] qcom-smem smem: Found an unknown type of DRAM info struct (size = 216)",
+      "<3>[    1.430370] ufshcd-qcom 1d84000.ufshc: ufshcd_is_wb_buf_lifetime_available: WB buf lifetime is exhausted 0x0B",
+      "<3>[    1.480754] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 1-001c for /pmic-glink/connector@0",
+      "<3>[    1.496611] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    1.512601] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    1.538344] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    1.575151] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    1.614107] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    1.621250] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    1.798990] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    1.859287] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    1.877587] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a600000.usb for /pmic-glink/connector@0",
+      "<3>[    1.879991] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    1.883281] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    1.939310] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    1.987270] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    2.031071] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    2.047337] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    2.051420] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    2.071056] remoteproc remoteproc1: request_firmware failed: -2",
+      "<3>[    2.075117] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    2.075234] remoteproc remoteproc3: request_firmware failed: -2",
+      "<3>[    2.084635] remoteproc remoteproc2: request_firmware failed: -2",
+      "<3>[    2.084639] ath11k 17a10040.wifi: failed to boot the remote processor Q6",
+      "<3>[    2.084643] ath11k 17a10040.wifi: failed to power up :-2",
+      "<3>[    2.171360] Bluetooth: hci0: unexpected event for opcode 0xfc48",
+      "<3>[    2.171487] Bluetooth: hci0: QCA Failed to request file: qca/msbtfw11.mbn (-2)",
+      "<3>[    2.171496] Bluetooth: hci0: QCA Failed to request file: qca/msbtfw11.tlv (-2)",
+      "<3>[    2.171497] Bluetooth: hci0: QCA Failed to request file: qca/msbtfw11.tlv (-2)",
+      "<3>[    2.224446] qcom-iris aa00000.video-codec: firmware download failed -2",
+      "<3>[    2.227027] qcom-iris aa00000.video-codec: core init failed",
+      "<3>[    2.228632] qcom-iris aa00000.video-codec: firmware download failed -2",
+      "<3>[    2.230561] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 1-001c for /pmic-glink/connector@0",
+      "<3>[    2.231626] qcom-iris aa00000.video-codec: core init failed",
+      "<3>[    2.275130] ath11k 17a10040.wifi: failed to create soc core: -2",
+      "<3>[    2.275142] ath11k 17a10040.wifi: failed to init core: -2",
+      "<3>[    2.275422] ath11k 17a10040.wifi: probe with driver ath11k failed with error -2",
+      "<3>[    2.306506] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    2.343328] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    2.353820] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    2.729093] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    2.770555] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[    3.002749] geni_spi 98c000.spi: spi master firmware load failed ret: -517",
+      "<3>[   13.043726] geni_spi 98c000.spi: spi master firmware load failed ret: -517"
+     ],
+     "result": "fail",
+     "suite": "smoke",
+     "url": "https://lava.infra.foundries.io/scheduler/job/634918#L3001"
+    },
+    {
+     "name": "storage",
+     "result": "pass",
+     "suite": "smoke"
+    },
+    {
+     "name": "usb",
+     "note": "known gap: the USB-A ports sit behind a Renesas uPD720201 xHCI that needs renesas_usb_fw.mem, which is not redistributable; the Type-C port is a USB peripheral in the upstream DT",
+     "result": "skip",
+     "suite": "smoke"
+    },
+    {
+     "name": "network",
+     "result": "fail",
+     "suite": "smoke"
+    },
+    {
+     "name": "linux-next-tag",
+     "result": "pass",
+     "suite": "smoke-after-reboot"
+    },
+    {
+     "name": "autoboot",
+     "result": "pass",
+     "suite": "u-boot"
+    },
+    {
+     "name": "u-boot-prompt",
+     "result": "pass",
+     "suite": "u-boot"
+    },
+    {
+     "name": "u-boot-sync",
+     "result": "pass",
+     "suite": "u-boot"
+    },
+    {
+     "name": "uboot-version",
+     "result": "pass",
+     "suite": "u-boot"
+    },
+    {
+     "name": "uboot-bdinfo",
+     "result": "pass",
+     "suite": "u-boot"
+    },
+    {
+     "name": "uboot-dm-tree",
+     "result": "pass",
+     "suite": "u-boot"
+    },
+    {
+     "name": "uboot-clocks",
+     "result": "pass",
+     "suite": "u-boot"
+    },
+    {
+     "name": "uboot-storage",
+     "result": "pass",
+     "suite": "u-boot"
+    },
+    {
+     "name": "uboot-usb",
+     "result": "fail",
+     "suite": "u-boot"
+    },
+    {
+     "name": "uboot-efi-media",
+     "result": "pass",
+     "suite": "u-boot"
+    },
+    {
+     "name": "uboot-bootflow",
+     "result": "pass",
+     "suite": "u-boot"
+    },
+    {
+     "name": "uboot-reset",
+     "result": "pass",
+     "suite": "u-boot"
+    },
+    {
+     "name": "u_boot_20",
+     "result": "pass",
+     "suite": "firmware-fingerprint"
+    },
+    {
+     "name": "u_boot_20",
+     "result": "pass",
+     "suite": "firmware-fingerprint-cold"
+    },
+    {
+     "name": "u_boot_20",
+     "result": "pass",
+     "suite": "firmware-fingerprint-reboot"
+    },
+    {
+     "name": "u_boot_20",
+     "result": "pass",
+     "suite": "firmware-fingerprint-reset"
+    },
+    {
+     "name": "linux_version",
+     "result": "pass",
+     "suite": "linux-version"
+    }
+   ],
    "components": [
     {
      "branch": "main",
@@ -2492,21 +2874,22 @@
     }
    ],
    "fingerprint": "ubci-46244512784-1-main-stock-rb3gen2",
-   "fingerprint_gate": "not-run",
+   "fingerprint_gate": "pass",
    "lava": {
     "device": "rb3g2-01",
-    "health": "Unknown",
+    "health": "Complete",
     "job_id": 634918,
     "url": "https://lava.infra.foundries.io/scheduler/job/634918"
    },
    "linux_boot": {
-    "stage": "not-reached",
-    "verdict": "not-run",
+    "stage": "login",
+    "url": "https://lava.infra.foundries.io/scheduler/job/634918#L2938",
+    "verdict": "pass",
     "versus_baseline": "unknown"
    },
    "queue_position": null,
    "stack": "stock",
-   "state": "testing"
+   "state": "done"
   },
   {
    "board": "rb3gen2",
