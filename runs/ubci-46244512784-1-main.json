@@ -2381,7 +2381,7 @@
   "kind": "nightly",
   "series": null,
   "title": "main 40bafcab3bea",
-  "updated": "2026-11-29T17:15:36Z"
+  "updated": "2026-11-29T17:22:16Z"
  },
  "schema": "fwci-run/1",
  "state": "testing",
@@ -4032,8 +4032,8 @@
    "fingerprint": "ubci-46244512784-1-main-open-rb3gen2",
    "fingerprint_gate": "not-run",
    "lava": {
-    "device": null,
-    "health": null,
+    "device": "rb3g2-01",
+    "health": "Unknown",
     "job_id": 635791,
     "url": "https://lava.infra.foundries.io/scheduler/job/635791"
    },
@@ -4041,12 +4041,14 @@
     "gaps": [
      "no Kodiak EL2 overlay (kodiak-el2.dtso) in linux-next"
     ],
-    "stage": "not-reached",
-    "verdict": "not-run",
+    "stage": "login",
+    "url": "https://lava.infra.foundries.io/scheduler/job/635791#L2390",
+    "verdict": "pass",
     "versus_baseline": "unknown"
    },
+   "queue_position": null,
    "stack": "open",
-   "state": "queued"
+   "state": "testing"
   },
   {
    "board": "rb3gen2",
