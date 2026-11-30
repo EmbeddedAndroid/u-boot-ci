@@ -2381,7 +2381,7 @@
   "kind": "nightly",
   "series": null,
   "title": "main 40bafcab3bea",
-  "updated": "2026-11-30T14:35:59Z"
+  "updated": "2026-11-30T14:42:04Z"
  },
  "schema": "fwci-run/1",
  "state": "testing",
@@ -5269,6 +5269,12 @@
    ],
    "fingerprint": "ubci-46395279589-1-main-open-ventuno-q",
    "fingerprint_gate": "not-run",
+   "lava": {
+    "device": "ventunoq-01",
+    "health": "Unknown",
+    "job_id": 638423,
+    "url": "https://lava.infra.foundries.io/scheduler/job/638423"
+   },
    "linux_boot": {
     "gaps": [
      "upstream U-Boot does not support this board yet: without the VENTUNO Q series (QCS8300 pinctrl, GCC SDCC clocks, board config) the eMMC does not probe and U-Boot finds nothing to boot"
@@ -5277,8 +5283,9 @@
     "verdict": "not-run",
     "versus_baseline": "unknown"
    },
+   "queue_position": null,
    "stack": "open",
-   "state": "queued"
+   "state": "testing"
   },
   {
    "board": "ventuno-q",
@@ -7168,6 +7175,12 @@
    ],
    "fingerprint": "ubci-46395279589-1-main-open-uno-q",
    "fingerprint_gate": "not-run",
+   "lava": {
+    "device": "unoq-01",
+    "health": "Unknown",
+    "job_id": 638424,
+    "url": "https://lava.infra.foundries.io/scheduler/job/638424"
+   },
    "linux_boot": {
     "gaps": [
      "no Agatti EL2 overlay in linux-next"
@@ -7176,8 +7189,9 @@
     "verdict": "not-run",
     "versus_baseline": "unknown"
    },
+   "queue_position": null,
    "stack": "open",
-   "state": "queued"
+   "state": "testing"
   },
   {
    "board": "uno-q",
@@ -8733,14 +8747,20 @@
    ],
    "fingerprint": "ubci-46395279589-1-main-open-qcs615-ride",
    "fingerprint_gate": "not-run",
+   "lava": {
+    "device": "qcs615-adp-air-01",
+    "health": "Unknown",
+    "job_id": 638425,
+    "url": "https://lava.infra.foundries.io/scheduler/job/638425"
+   },
    "linux_boot": {
-    "gaps": [],
     "stage": "not-reached",
     "verdict": "not-run",
     "versus_baseline": "unknown"
    },
+   "queue_position": null,
    "stack": "open",
-   "state": "queued"
+   "state": "testing"
   },
   {
    "board": "qcs615-ride",
@@ -10410,12 +10430,18 @@
    ],
    "fingerprint": "ubci-46395279589-1-main-open-lemans-evk",
    "fingerprint_gate": "not-run",
+   "lava": {
+    "device": null,
+    "health": "Unknown",
+    "job_id": 638426,
+    "url": "https://lava.infra.foundries.io/scheduler/job/638426"
+   },
    "linux_boot": {
-    "gaps": [],
     "stage": "not-reached",
     "verdict": "not-run",
     "versus_baseline": "unknown"
    },
+   "queue_position": 3,
    "stack": "open",
    "state": "queued"
   },
