@@ -11,19 +11,19 @@ lava:
 downstream:
   # The boot binaries and CDT meta-qcom-arduino pins for ventuno-q
   # (firmware-qcom-boot-qcs8300_00142.bb, firmware-qcom-cdt-ventuno-q.bb).
-  release: QCS8300 boot binaries 00150
+  release: QCS8300 boot binaries 00152
   bootbinaries:
-    - url: https://softwarecenter.qualcomm.com/nexus/generic/product/chip/tech-package/QCS8300_bootbinaries.1.0/qcs8300_bootbinaries.1.0-test-device-public/00150/QCS8300_bootbinaries_00150.zip
-      sha256: d1f71348523bdf8c8eeebfa464f39cdb3a27772d2f41f70ddfb69e4f700fb4e7
-    - url: https://softwarecenter.qualcomm.com/nexus/generic/product/chip/tech-package/QCS8300_bootbinaries.1.0/qcs8300_bootbinaries.1.0-test-device-public/00150/QCS8300_bootbinaries_immutable_00150.zip
-      sha256: 950978f97debf8a8d7386604235c0161ba2a80ca030095d4ef512ea165383f33
+    - url: https://softwarecenter.qualcomm.com/nexus/generic/product/chip/tech-package/QCS8300_bootbinaries.1.0/qcs8300_bootbinaries.1.0-test-device-public/00152/QCS8300_bootbinaries_00152.zip
+      sha256: 2d52bcadb9f466875e392968059d62470d271e8f7a7437bb4d10f154132c0210
+    - url: https://softwarecenter.qualcomm.com/nexus/generic/product/chip/tech-package/QCS8300_bootbinaries.1.0/qcs8300_bootbinaries.1.0-test-device-public/00152/QCS8300_bootbinaries_immutable_00152.zip
+      sha256: fbf69dadbb0b7653874bd10f636811bd83a6661195de0fc69620039c1f43b9c9
   cdt:
     url: https://artifacts.codelinaro.org/artifactory/codelinaro-le/Qualcomm_Linux/QCS8300/cdt/qcs8275-Monza_v1.zip
     sha256: 8484beb2ac1ff74a129c586f6d5331536765975dbabfb0600509f11010ec1c41
     file: cdt_qcs8275-Monza.bin
   xbl_config: xbl_config.elf
   partitions: {board: platforms/boards/qcs8275-monza.yaml, storage: emmc}
-  source: {meta-qcom: a51fb4543669ac8f0f372b89f3bf15351d9ce06f, meta-qcom-arduino: 88865373932d9f7178917017b4c513f2194381ed}
+  source: {meta-qcom: b70721b9c28e23b5086b70a6825cd9883aac73ae, meta-qcom-arduino: 38337af096dd9fc6ac3b407d007593aaabff65cf}
   # Where this pin comes from; the pin watcher (python3 -m ubci.stockpin)
   # opens a PR when a layer moves on.
   upstream:
