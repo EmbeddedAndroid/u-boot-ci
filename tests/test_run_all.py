@@ -93,9 +93,16 @@ def test_a_failing_check_does_not_stop_the_others_and_fails_the_job(job):
     assert packages(job.tmp) == sorted(TARGETS)
 
 
-def test_the_first_check_failing_still_runs_everything(job):
+def test_carry_warning_preserves_the_failed_result(job):
     p, steps, _ = job(fail="carry")
-    assert p.returncode == 1 and steps == every_step()
+    assert p.returncode == 0 and steps == every_step()
+    assert host(job.tmp, "carry") == "fail"
+    assert "::warning::carry: stub fail" in p.stdout and "every step passed" not in p.stdout
+
+
+def test_missing_carry_result_still_fails(job):
+    p, steps, _ = job(crash="carry")
+    assert p.returncode == 1 and "carry (could not run" in p.stdout
 
 
 def test_the_last_check_failing_fails_the_job(job):

@@ -36,7 +36,10 @@ The tests use the full CI and dashboard images on arm64.
 
 `run-all.sh` runs every step whatever the earlier ones did: a failing check,
 a check that could not run or a failed build is recorded and the next step
-runs; the job fails at the end when any did. Each check leaves its
+runs. A failed carry comparison warns because upstream distance can
+change without a pin change and the comparison needs a live fetch.
+Refresh it with `python3 -m ubci.carry`. Missing results, check crashes
+and other failures still fail the job. Each check leaves its
 `<check>.json` (result and summary) and `<check>.log`, each build its
 `build-<board>-<stack>.log`, all in the `<base>-host` artifact; the packages
 are the `<base>-packages` artifact, and a failed build leaves no package.

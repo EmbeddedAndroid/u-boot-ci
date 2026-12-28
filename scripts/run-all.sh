@@ -18,7 +18,7 @@
 # when its build failed. When the stack does not
 # apply there is no tree to check or build: only carry and size run (the
 # run document already marks every target skipped).
-# Exits 0 when every step ran and passed, 1 when any did not.
+# A failed carry comparison is advisory. Missing results still fail.
 set -uo pipefail
 [ $# -ge 7 ] && [ $# -le 8 ] || { sed -n '2p' "$0" >&2; exit 2; }
 src=$1 run=$2 fp=$3 since=$4 linux=$5 initramfs=$6 out=$7 stack=${8:-}
@@ -54,6 +54,14 @@ check() {
 	r=$(result "$out/host/$c.json")
 	case $rc/$r in
 	0/pass) ;;
+	0/fail)
+		if [ "$c" = carry ]; then
+			python3 -c 'import json, sys
+s = json.load(open(sys.argv[1])).get("summary") or "see host artifact"
+print("::warning::carry: " + " ".join(s.splitlines()).replace("%", "%25"))' "$out/host/carry.json"
+		else
+			failed+=("$c ($r)")
+		fi ;;
 	0/none) failed+=("$c (no result)") ;;
 	0/*) failed+=("$c ($r)") ;;
 	*) failed+=("$c (could not run: exit $rc)") ;;
@@ -125,7 +133,7 @@ fi
 check size . "$out/targets/host"
 
 if [ ${#failed[@]} = 0 ]; then
-	echo "every step passed"
+	echo "all required steps passed"
 	exit 0
 fi
 echo "failed: ${#failed[@]}"
