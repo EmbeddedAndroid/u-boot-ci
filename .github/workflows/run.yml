@@ -2,7 +2,7 @@
 # ad-hoc run of series stacked onto main or master (docs/adhoc-runs.md).
 # Called by nightly.yml, adhoc.yml and adhoc-issue.yml.
 #
-# Three jobs, one after the other (a fourth when the run ends early),
+# Sequential jobs with up to twelve collection passes,
 # each on its own CIL lease: one xeon lease for the heavy work, small
 # arm64 leases for the rest (the xeon pool's load and power draw are the
 # scarce ones).
@@ -16,10 +16,11 @@
 #   submit   arm64, in the lava-hw environment (deployments from main
 #            only): holds LAVA_TOKEN and the BL2 pins;
 #            runs no U-Boot code: adds the BL2 to the packages, uploads
-#            them, submits, reads results back and publishes.
-#   finalize arm64, only when the run ended before submit did (a cancel
+#            them and publishes submitted job IDs.
+#   collect  arm64: reads results, submits deferred targets and gates.
+#   finalize arm64, only when the run ended before collection did (a cancel
 #            or a failure): closes the published run document.
-# prepare, submit and finalize run their commands in the control image.
+# prepare, submit, collect and finalize run their commands in the control image.
 name: run
 
 on:
@@ -244,12 +245,12 @@ jobs:
     if: ${{ !cancelled() && needs.prepare.result == 'success' }}
     runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
     environment: lava-hw
-    outputs:
+    outputs: &checkpoint
       closed: ${{ steps.checkpoint.outputs.closed }}
-    timeout-minutes: 360
+    timeout-minutes: 30
     permissions:
       contents: write
-    env:
+    env: &hardware
       LAVA_TOKEN: ${{ secrets.LAVA_TOKEN }}
       PIN_BL2_RB3GEN2: ${{ secrets.PIN_BL2_RB3GEN2 }}
       PIN_BL2_VENTUNO_Q: ${{ secrets.PIN_BL2_VENTUNO_Q }}
@@ -286,43 +287,187 @@ jobs:
           mkdir -p work/packages
           mv work/artifacts/$BASE-packages/*.qcomflash.tar.gz work/artifacts/$BASE-packages/*.build.json work/packages/ 2>/dev/null || true
       - id: checkpoint
-        name: Submit to LAVA and collect, publishing the dashboard as it goes
+        name: Submit one batch and publish its job IDs
         run: |
           run="work/artifacts/$BASE-run/$FINGERPRINT.json"
           ci() { $CI_RUN "$@"; }
           ci scripts/site-checkout.sh site
           if [ -z "$LAVA_TOKEN" ]; then
             ci python3 -m ubci.run skip "$run" "hardware skipped: no LAVA_TOKEN in the lava-hw environment"
-            ci scripts/publish-site.sh site "$run"
-            echo "closed=true" >> "$GITHUB_OUTPUT"
-            exit 0
+          else
+            ci python3 -m ubci.run stockref "$run" || echo "stock reference not recorded"
+            ci python3 -m ubci.run submit "$run" work/packages || echo "check remaining targets during collection"
           fi
-          # The stock reference of each board (public health-check logs).
-          ci python3 -m ubci.run stockref "$run" || echo "stock reference not recorded"
-          baseline="site/runs/${{ needs.prepare.outputs.baseline }}.json"
-          b=""
-          [ -n "${{ needs.prepare.outputs.baseline }}" ] && [ -f "$baseline" ] && b="--baseline $baseline"
-          # A failed pass (network, a concurrent publish) is retried on the next one.
-          until ci python3 -m ubci.run finished "$run"; do
-            ci python3 -m ubci.run submit "$run" work/packages || echo "submit failed, retrying"
-            ci python3 -m ubci.run collect "$run" $b --history site/runs || echo "collect failed, retrying"
-            ci scripts/publish-site.sh site "$run" || echo "publish failed, retrying"
-            sleep 300
-          done
           ci scripts/publish-site.sh site "$run"
-          echo "closed=true" >> "$GITHUB_OUTPUT"
+          if ci python3 -m ubci.run finished "$run"; then
+            echo "closed=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Require verified Linux boots
-        if: inputs.kind == 'nightly'
+        if: inputs.kind == 'nightly' && steps.checkpoint.outputs.closed == 'true'
         run: $CI_RUN python3 -m ubci.run gate "work/artifacts/$BASE-run/$FINGERPRINT.json"
+
+  # The lava-hw wait timer runs before each lease (docs/setup.md).
+  collect:
+    needs: [prepare, submit]
+    if: ${{ !cancelled() && needs.submit.result == 'success' && needs.submit.outputs.closed != 'true' }}
+    runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
+    environment: lava-hw
+    timeout-minutes: 20
+    permissions: {contents: write}
+    outputs: *checkpoint
+    env: *hardware
+    steps: &collect
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ inputs.base }}-packages
+          path: work/packages
+          merge-multiple: true
+      - id: checkpoint
+        name: Collect results and submit targets as device slots open
+        env:
+          BASELINE: ${{ needs.prepare.outputs.baseline }}
+        run: |
+          docker build --network host -q --target control -t "$UBCI_IMAGE" docker
+          $CI_RUN scripts/site-checkout.sh site
+          mkdir -p work/packages
+          cp "site/runs/$FINGERPRINT.json" "work/$FINGERPRINT.json"
+          pass="more"
+          if [ "$GITHUB_JOB" = collect12 ]; then pass="last"; fi
+          scripts/collect.sh "work/$FINGERPRINT.json" work/packages "$BASELINE" "$pass"
+      - name: Require verified Linux boots
+        if: inputs.kind == 'nightly' && steps.checkpoint.outputs.closed == 'true'
+        run: $CI_RUN python3 -m ubci.run gate "work/$FINGERPRINT.json"
+
+  collect2:
+    needs: [prepare, collect]
+    if: ${{ !cancelled() && needs.collect.result == 'success' && needs.collect.outputs.closed != 'true' }}
+    runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
+    environment: lava-hw
+    timeout-minutes: 20
+    permissions: {contents: write}
+    outputs: *checkpoint
+    env: *hardware
+    steps: *collect
+
+  collect3:
+    needs: [prepare, collect2]
+    if: ${{ !cancelled() && needs.collect2.result == 'success' && needs.collect2.outputs.closed != 'true' }}
+    runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
+    environment: lava-hw
+    timeout-minutes: 20
+    permissions: {contents: write}
+    outputs: *checkpoint
+    env: *hardware
+    steps: *collect
+
+  collect4:
+    needs: [prepare, collect3]
+    if: ${{ !cancelled() && needs.collect3.result == 'success' && needs.collect3.outputs.closed != 'true' }}
+    runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
+    environment: lava-hw
+    timeout-minutes: 20
+    permissions: {contents: write}
+    outputs: *checkpoint
+    env: *hardware
+    steps: *collect
+
+  collect5:
+    needs: [prepare, collect4]
+    if: ${{ !cancelled() && needs.collect4.result == 'success' && needs.collect4.outputs.closed != 'true' }}
+    runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
+    environment: lava-hw
+    timeout-minutes: 20
+    permissions: {contents: write}
+    outputs: *checkpoint
+    env: *hardware
+    steps: *collect
+
+  collect6:
+    needs: [prepare, collect5]
+    if: ${{ !cancelled() && needs.collect5.result == 'success' && needs.collect5.outputs.closed != 'true' }}
+    runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
+    environment: lava-hw
+    timeout-minutes: 20
+    permissions: {contents: write}
+    outputs: *checkpoint
+    env: *hardware
+    steps: *collect
+
+  collect7:
+    needs: [prepare, collect6]
+    if: ${{ !cancelled() && needs.collect6.result == 'success' && needs.collect6.outputs.closed != 'true' }}
+    runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
+    environment: lava-hw
+    timeout-minutes: 20
+    permissions: {contents: write}
+    outputs: *checkpoint
+    env: *hardware
+    steps: *collect
+
+  collect8:
+    needs: [prepare, collect7]
+    if: ${{ !cancelled() && needs.collect7.result == 'success' && needs.collect7.outputs.closed != 'true' }}
+    runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
+    environment: lava-hw
+    timeout-minutes: 20
+    permissions: {contents: write}
+    outputs: *checkpoint
+    env: *hardware
+    steps: *collect
+
+  collect9:
+    needs: [prepare, collect8]
+    if: ${{ !cancelled() && needs.collect8.result == 'success' && needs.collect8.outputs.closed != 'true' }}
+    runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
+    environment: lava-hw
+    timeout-minutes: 20
+    permissions: {contents: write}
+    outputs: *checkpoint
+    env: *hardware
+    steps: *collect
+
+  collect10:
+    needs: [prepare, collect9]
+    if: ${{ !cancelled() && needs.collect9.result == 'success' && needs.collect9.outputs.closed != 'true' }}
+    runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
+    environment: lava-hw
+    timeout-minutes: 20
+    permissions: {contents: write}
+    outputs: *checkpoint
+    env: *hardware
+    steps: *collect
+
+  collect11:
+    needs: [prepare, collect10]
+    if: ${{ !cancelled() && needs.collect10.result == 'success' && needs.collect10.outputs.closed != 'true' }}
+    runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
+    environment: lava-hw
+    timeout-minutes: 20
+    permissions: {contents: write}
+    outputs: *checkpoint
+    env: *hardware
+    steps: *collect
+
+  collect12:
+    needs: [prepare, collect11]
+    if: ${{ !cancelled() && needs.collect11.result == 'success' && needs.collect11.outputs.closed != 'true' }}
+    runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
+    environment: lava-hw
+    timeout-minutes: 20
+    permissions: {contents: write}
+    outputs: *checkpoint
+    env: *hardware
+    steps: *collect
 
   finalize:
     # The one job that starts after a cancel: when the run ended before
-    # submit finished (a cancel, or a failure that kept submit from
+    # collection finished (a cancel, or a failure that kept collection from
     # running or ending), nothing else closes the published run document
     # and the dashboard would show it in progress for ever. Runs no U-Boot
     # code; writes gh-pages.
-    needs: [prepare, ci, submit]
-    if: ${{ cancelled() || (failure() && needs.submit.outputs.closed != 'true') }}
+    needs: [prepare, ci, submit, collect, collect2, collect3, collect4, collect5, collect6, collect7, collect8, collect9, collect10, collect11, collect12]
+    if: ${{ cancelled() || (failure() && !contains(needs.*.outputs.closed, 'true')) }}
     runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
     timeout-minutes: 30
     permissions:

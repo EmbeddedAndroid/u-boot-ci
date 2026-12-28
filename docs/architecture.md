@@ -9,12 +9,11 @@ ad-hoc run, the series to stack on the base
 (an issue form, started by the `adhoc-approved` label) call it for
 ad-hoc runs.
 
-A run is three jobs (four when it ends early, see `finalize`), one after
-the other, each on its own self-hosted CIL runner.
+Jobs run in sequence, each on its own self-hosted CIL runner.
 The shape label selects CPUs, RAM and disk. Fork pull requests are
 dropped before they reach a runner. The two build jobs (`run.yml`'s
 `ci` and `pin-candidate.yml`'s `build`) use x86 runners. The request,
-prepare, submit, finalize, pin watcher and test jobs use `arm64` and
+prepare, submit, collect, finalize, pin watcher and test jobs use `arm64` and
 `host-8` together. The bridge must support `host-<id>` before enabling
 these workflows. A busy host queues the request.
 
@@ -22,7 +21,7 @@ Every job builds a container from `docker/` and runs the repository's
 commands in it (`scripts/in-container.sh`), the same container used
 locally: the CI image for `ci`, the control image (`--target control`:
 git, curl, b4 and the Python of the run document and the LAVA client)
-for `prepare`, `submit`, `finalize` and the pin watcher. Both pin
+for `prepare`, `submit`, `collect`, `finalize` and the pin watcher. Both pin
 workflows install the native GitHub CLI with `scripts/ensure-gh.sh`.
 The tests use the full CI and dashboard images on arm64.
 
@@ -30,8 +29,9 @@ The tests use the full CI and dashboard images on arm64.
 |---|---|---|---|---|
 | prepare | CIL arm64, `host-8`, `2c-4g-20g` | no | none (writes gh-pages) | resolves the branch commit, the newest linux-next tag and the latest nightly of that branch (the baseline); for an ad-hoc run fetches the series with b4 and applies them with `git am` (`ubci.stack`); creates the run document (`ubci.run new`) and publishes it, state `building` |
 | ci | CIL xeon, `32c-32g-200g` | yes | none | builds pristine linux-next and the initramfs once per tag and config (Actions cache, [linux-payload.md](linux-payload.md)) and uploads them, then `scripts/run-all.sh`: applies the stack of an ad-hoc run, runs the host checks (`scripts/host-check.sh`: carry, buildman, fragments, checkpatch, docs, sandbox and QEMU test.py), builds every queued board and stack (`scripts/build-target.sh`: U-Boot with the run fingerprint, for the open stack TF-A BL31 + OP-TEE from the pins and the FIP, the ESP with the UKI, the qcomflash package) and sizes every build |
-| submit | CIL arm64, `host-8`, `2c-4g-20g` | no | environment `lava-hw`: `LAVA_TOKEN`, BL2 pins, the private store token (writes gh-pages) | records the Linux payload and the host checks, adds the BL2 to the open-stack packages (and for a private board BL2, BL31 and OP-TEE with the FIP around U-Boot, [private-firmware.md](private-firmware.md)), uploads each package to the LAVA artifact store, submits the jobs (device choice and cap below), collects results every 5 minutes and republishes the dashboard until the run is done |
-| finalize | CIL arm64, `host-8`, `2c-4g-20g`, only when the run ended before `submit` did | no | none (writes gh-pages) | closes the published run document (`ubci.run close`): the run and its unfinished targets become `cancelled` after a cancel, `error` after a failure, with the reason |
+| submit | CIL arm64, `host-8`, `2c-4g-20g` | no | environment `lava-hw`: `LAVA_TOKEN`, BL2 pins, the private store token (writes gh-pages) | records the Linux payload and the host checks, adds the BL2 to the open-stack packages (and for a private board BL2, BL31 and OP-TEE with the FIP around U-Boot, [private-firmware.md](private-firmware.md)), uploads each package to the LAVA artifact store, submits the jobs (device choice and cap below), publishes the job IDs and exits |
+| collect | same as submit | no | same as submit | reads the published run and the original package artifact, collects results, submits deferred targets and applies the nightly gate |
+| finalize | CIL arm64, `host-8`, `2c-4g-20g`, only when the run ended before `collect` did | no | none (writes gh-pages) | closes the published run document (`ubci.run close`): the run and its unfinished targets become `cancelled` after a cancel, `error` after a failure, with the reason |
 
 `run-all.sh` runs every step whatever the earlier ones did: a failing check,
 a check that could not run or a failed build is recorded and the next step
@@ -53,7 +53,7 @@ When the stack of an ad-hoc run does not apply, only carry and size run.
 `submit` starts when `ci` failed too (`!cancelled()`), so the host checks
 and the boards that did build still reach the dashboard and LAVA; it does
 not start after a cancel. `finalize` is the one job that does, and it
-also starts when `submit` failed or never ran: without it the run
+also starts on failure before a closed report is published: without it the run
 document stays `building` or `testing` on the dashboard for ever. A LAVA
 job of a cancelled run is not cancelled; its target says it was not
 collected.
@@ -64,13 +64,13 @@ a read-only token and does not leave that token in the checkout
 (`persist-credentials: false`). It saves the Linux payload to the Actions
 cache and uploads it before the first patch is applied, so a series cannot
 change the kernel later runs boot, or its own. `prepare` writes gh-pages;
-it applies patches but runs nothing from them. Only the submit job declares an environment
+it applies patches but runs nothing from them. Only hardware jobs declare an environment
 ([setup.md](setup.md)): `lava-hw`, which deploys from `main` only, for
 the nightly and ad-hoc runs; `lava-pr`, which waits for a reviewer, for
 the pin-candidate job that runs PR-branch code.
-The submit job only moves the packages `ci` produced (opaque bytes)
-to LAVA and reads results back; it never executes them. For a private
-board it also wraps the U-Boot bytes in a FIP and signs that with the
+The hardware jobs only move the packages `ci` produced (opaque bytes)
+to LAVA and read results back. They never execute them. For a private
+board the submitting job wraps the U-Boot bytes in a FIP and signs that with the
 pinned tools, which is the reason the internal images never meet the
 code under test ([private-firmware.md](private-firmware.md)). Console text that
 comes back is data: the dashboard sets it as text, never as HTML. The
@@ -236,3 +236,19 @@ advancing it. Report transitions for each required boot and one for CI
 itself (missing or failed host checks, cancellation or workflow error).
 A closed error or cancellation leaves prior board results intact. Ignore late results from
 older runs and keep notification credentials outside the repository.
+
+## Collection budget
+
+Submit publishes one pass to the Pages branch. Collection needs the
+original packages and pins because a second stack must wait for the
+first to release its device slot. A target with a job ID or an unknown
+submission outcome cannot be submitted again. Each collector makes
+one pass and leaves. The `lava-hw` wait timer spaces passes by at
+least 30 minutes without holding a runner ([setup.md](setup.md)).
+There are at most twelve passes. The last one reads results after
+at least six hours and starts no new jobs. Each pass has 20 minutes
+for setup, collection and publication. A failed publish retries from
+a fresh checkout. If that fails, stop before another submission can
+use stale job IDs. Finalize records unfinished jobs without cancelling
+them. A completed run is gated in the job that published it. A red
+verdict on a published result needs no finalizer.

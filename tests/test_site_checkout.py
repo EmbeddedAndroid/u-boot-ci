@@ -102,5 +102,7 @@ def test_workflows_touch_the_site_worktree_only_in_the_container():
     assert not bad, bad
     uses = sum(open(wf).read().count("scripts/site-checkout.sh site")
                for wf in glob.glob(os.path.join(REPO, ".github", "workflows", "*.yml")))
-    # prepare, submit and finalize of run.yml; pin-candidate's submit.
-    assert uses == 4
+    # prepare, submit, collect and finalize in run.yml plus pin-candidate.
+    assert uses == 5
+    collector = open(os.path.join(REPO, "scripts", "collect.sh")).read()
+    assert '"$CI_RUN" scripts/publish-site.sh site' in collector

@@ -19,8 +19,10 @@ LEASE_TTL_MIN = 360
 
 # The pool of every job, per workflow; a job not listed calls run.yml.
 # Light jobs go to arm64 to keep load and power draw off the xeons.
+COLLECTORS = ["collect"] + ["collect%d" % i for i in range(2, 13)]
 LEASED = {
-    "run.yml": {"prepare": "arm64", "ci": "xeon", "submit": "arm64", "finalize": "arm64"},
+    "run.yml": {"prepare": "arm64", "ci": "xeon", "submit": "arm64",
+                **dict.fromkeys(COLLECTORS, "arm64"), "finalize": "arm64"},
     "adhoc.yml": {"request": "arm64"},
     "adhoc-issue.yml": {"request": "arm64"},
     "nightly.yml": {},
@@ -80,11 +82,11 @@ def test_no_job_runs_after_a_cancel():
         assert late == AFTER_CANCEL.get(wf, set()), (wf, late)
 
 
-def test_finalize_closes_runs_that_ended_before_submit():
+def test_finalize_closes_runs_that_ended_before_collection():
     js = jobs("run.yml")
     fin = js["finalize"]
-    assert set(fin["needs"]) == {"prepare", "ci", "submit"}
-    assert fin["if"] == "${{ cancelled() || (failure() && needs.submit.outputs.closed != 'true') }}"
+    assert set(fin["needs"]) == {"prepare", "ci", "submit", *COLLECTORS}
+    assert fin["if"] == "${{ cancelled() || (failure() && !contains(needs.*.outputs.closed, 'true')) }}"
     assert fin["permissions"] == {"contents": "write"} and "environment" not in fin
     assert fin["env"]["UBCI_IMAGE"] == "u-boot-ci-control:1"
     assert "contains(needs.*.result, 'cancelled')" in fin["env"]["CONCLUSION"]
@@ -118,12 +120,12 @@ def test_every_job_leases_from_its_pool(wf):
             assert hosts == (["host-8"] if pools[n] == "arm64" else []), (wf, n, hosts)
 
 
-def test_a_run_is_one_xeon_lease_and_two_arm64_leases():
+def test_a_run_uses_one_xeon_lease_and_only_arm64_for_collection():
     js = jobs("run.yml")
-    assert set(js) == {"prepare", "ci", "submit", "finalize"}
+    assert set(js) == {"prepare", "ci", "submit", *COLLECTORS, "finalize"}
     # finalize only leases when the run ended early.
     pools = sorted(lease(j)[0] for n, j in js.items() if n != "finalize")
-    assert pools == ["arm64", "arm64", "xeon"]
+    assert pools == ["arm64"] * (2 + len(COLLECTORS)) + ["xeon"]
 
 
 @pytest.mark.parametrize("wf", sorted(LEASED))
@@ -169,11 +171,12 @@ def test_patch_code_runs_only_in_the_ci_job():
     assert "scripts/run-all.sh" in run_text(js["ci"])
 
 
-def test_only_the_control_jobs_write_and_only_submit_has_the_environment():
+def test_only_the_control_jobs_write_and_only_hardware_jobs_have_the_environment():
     js = jobs("run.yml")
     assert {n for n, j in js.items() if (j.get("permissions") or {}).get("contents") == "write"} == \
-        {"prepare", "submit", "finalize"}
-    assert {n for n, j in js.items() if "environment" in j} == {"submit"}
+        {"prepare", "submit", *COLLECTORS, "finalize"}
+    assert {n for n, j in js.items() if "environment" in j} == {"submit", *COLLECTORS}
+    assert all(js[n]["environment"] == "lava-hw" for n in COLLECTORS)
     sub = js["submit"]
     assert sub["environment"] == "lava-hw"
     assert sub["env"]["LAVA_TOKEN"] == "${{ secrets.LAVA_TOKEN }}"
@@ -245,14 +248,52 @@ def test_callers_hand_run_the_inputs_and_secrets(wf, job):
 
 def test_nightly_gate_includes_missing_token():
     sub = jobs("run.yml")["submit"]
-    assert sub["outputs"]["closed"] == "${{ steps.checkpoint.outputs.closed }}"
-    assert run_text(sub).count("closed=true") == 2
-    gate = sub["steps"][-1]
-    assert gate.get("if") == "inputs.kind == 'nightly'"
-    assert "ubci.run gate" in gate["run"]
+    for name in ["submit", *COLLECTORS]:
+        gate = jobs("run.yml")[name]["steps"][-1]
+        assert gate.get("if") == "inputs.kind == 'nightly' && steps.checkpoint.outputs.closed == 'true'"
+        assert "ubci.run gate" in gate["run"]
     assert "no LAVA_TOKEN" in run_text(sub)
 
 
 def test_nightly_only_runs_current_upstream_default():
     assert list(jobs("nightly.yml")) == ["main"]
     assert jobs("nightly.yml")["main"]["with"]["base"] == "main"
+
+
+def test_submit_leaves_a_checkpoint_for_bounded_collection():
+    js = jobs("run.yml")
+    send = run_text(js["submit"])
+    assert send.count("ubci.run submit") == 1
+    assert "sleep" not in send and "ubci.run collect" not in send
+    assert send.rindex("scripts/publish-site.sh") > send.index("ubci.run submit")
+    collect = js["collect"]
+    assert collect["timeout-minutes"] <= 60
+    assert "needs.submit.result == 'success'" in collect["if"]
+    assert "site/runs/$FINGERPRINT.json" in run_text(collect)
+    assert "scripts/collect.sh" in run_text(collect)
+    assert not PATCH_CODE.search(run_text(collect))
+    assert 'scripts/collect.sh "work/$FINGERPRINT.json"' in run_text(collect)
+
+
+def test_collection_releases_the_runner_between_passes():
+    js = jobs("run.yml")
+    previous = "submit"
+    assert '"$GITHUB_JOB" = collect12' in run_text(js[COLLECTORS[-1]])
+    for name in COLLECTORS:
+        job = js[name]
+        assert set(job["needs"]) == {"prepare", previous}
+        assert "needs.%s.result == 'success'" % previous in job["if"]
+        assert "needs.%s.outputs.closed != 'true'" % previous in job["if"]
+        assert "!cancelled()" in job["if"]
+        assert "sleep" not in run_text(job)
+        assert "site/runs/.json" not in run_text(job)
+        assert "site/runs/${{ needs.prepare.outputs.baseline }}" not in run_text(job)
+        assert job["steps"] == js["collect"]["steps"]
+        assert job["env"]["LAVA_TOKEN"] == "${{ secrets.LAVA_TOKEN }}"
+        previous = name
+    for name in ["submit", *COLLECTORS]:
+        job = js[name]
+        assert job["outputs"]["closed"] == "${{ steps.checkpoint.outputs.closed }}"
+        assert job["steps"][-2]["id"] == "checkpoint"
+        assert "steps.checkpoint.outputs.closed == 'true'" in job["steps"][-1]["if"]
+    assert "!contains(needs.*.outputs.closed, 'true')" in js["finalize"]["if"]

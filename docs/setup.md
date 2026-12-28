@@ -2,14 +2,20 @@
 
 What the workflows expect from the repository settings. No secret is set
 at repository level: every secret lives in one of two environments, and
-only the job that submits to LAVA declares one.
+only the hardware jobs declare one.
 
 ## Environments
 
 | environment | deployment branches | reviewers | used by |
 |---|---|---|---|
-| `lava-hw` | `main` only | none | `submit` of `run.yml`: the nightly (`main`) and ad-hoc runs (`adhoc.yml`, `adhoc-issue.yml`) |
+| `lava-hw` | `main` only | none | `submit` and `collect` of `run.yml`: the nightly (`main`) and ad-hoc runs (`adhoc.yml`, `adhoc-issue.yml`) |
 | `lava-pr` | any | Tyler (required) | `submit` of `pin-candidate.yml`, the one job that runs code from a PR branch with LAVA access |
+
+Before enabling collection, set the [wait timer](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)
+on `lava-hw` to **30 minutes**. Keep its branch restriction. This delays
+the initial submission too, including for ad hoc runs. No runner is
+allocated during the timer. Without it the collection passes run back
+to back and may finish before the boards do. Leave `lava-pr` unchanged.
 
 A job waiting on `lava-pr` shows "Waiting for review" in the run; nothing
 touches the lab until it is approved (pin bumps, docs/pins.md).
@@ -99,8 +105,8 @@ uploads for at most 6 hours.)
   Until then the dashboard data is on the `gh-pages` branch only.
 - The bridge must support `arm64` with `host-8` and refresh package
   lists before installing Docker. A nightly uses one runner at a time
-  for `prepare`, `ci` and `submit`. Allow additional capacity for ad hoc
-  runs, pin workflows and tests.
+  for `prepare`, `ci`, `submit` and each `collect` pass. Allow additional
+  capacity for ad hoc runs, pin workflows and tests.
 
 ## The LAVA user
 
