@@ -101,7 +101,12 @@ def uboot_configs(b, stack):
     return [dict(c, used=None) for c in config.fragments(b["u-boot"][stack]["configs"], [])]
 
 
-def components(board, stack, commit, fp, branch=None):
+def read_carry():
+    with open(os.path.join(config.CONFIG, "carry.yaml")) as f:
+        return yaml.safe_load(f)
+
+
+def components(board, stack, commit, fp, branch=None, report=None):
     stack = jobs.base_stack(stack)
     p = config.project()["under_test"]
     b = config.board(board)
@@ -116,7 +121,7 @@ def components(board, stack, commit, fp, branch=None):
     out.append(downstream_component(b, stack))
     if stack == "stock":
         return out
-    carry = yaml.safe_load(open(os.path.join(config.CONFIG, "carry.yaml"))).get(board, {})
+    carry = (report if report is not None else read_carry()).get(board, {})
     for name in ("tf-a", "optee"):
         pin = b["pins"][name]
         if pin.get("private"):
@@ -201,13 +206,14 @@ def new(args):
     # stack only when a series of the stack touches SPL code.
     touches = any(s.get("touches_spl") for s in stack_doc or [])
     pairs = [(b, s.rstrip("?")) for b, s in pairs if not s.endswith("?") or touches]
+    report = read_carry()
     for board, stack in pairs:
         b = config.board(board)
         targets.append({
             "board": board, "stack": stack, "state": "queued",
             "fingerprint": jobs.target_fingerprint(args.fingerprint, board, stack),
             "components": components(board, stack, args.commit,
-                                     jobs.target_fingerprint(args.fingerprint, board, stack), branch),
+                                     jobs.target_fingerprint(args.fingerprint, board, stack), branch, report),
             "fingerprint_gate": "not-run",
             "boot_chain": b["boot_chain"].get(jobs.base_stack(stack), []),
             "linux_boot": {"verdict": "not-run", "stage": "not-reached",
@@ -421,6 +427,10 @@ def submit_pass(path, run, lava, packages):
         if device is None:
             if dt in denied:
                 refused(t, dt, denied[dt])
+            elif run["run"]["kind"] == "nightly":
+                t["state"] = "error"
+                t["state_detail"] = "missing: no healthy device available"
+            if t["state"] == "error":
                 save(path, run)
             continue
         # The config, not the package the untrusted job wrote, decides;
@@ -610,6 +620,49 @@ def summary(args):
     sys.stdout.write("\n".join(lines) + "\n")
 
 
+def required_boots():
+    project = config.project()
+    expected = {}
+    for name in project["boards"]:
+        board = config.board(name)
+        for stack in project["stacks"]:
+            if stack in board["u-boot"] and board["u-boot"][stack].get("nightly", True):
+                banners = jobs.gate_expect(board, stack, "")
+                expected[name, stack] = {(suite, lava_jobs.case_name(banner))
+                                         for suite in GATE_SUITES for banner in banners}
+    return expected
+
+
+def boot_results(run, expected):
+    results = {}
+    for key, required in expected.items():
+        targets = [t for t in run["targets"] if (t["board"], t["stack"]) == key]
+        if len(targets) != 1:
+            results[key] = "missing" if not targets else "duplicate"
+            continue
+        t = targets[0]
+        seen = {(c["suite"], c["name"]) for c in t["cases"] if c["result"] == "pass"}
+        if t["state"] != "done":
+            results[key] = "%s: %s" % (t["state"], t.get("state_detail", "missing result"))
+        elif t.get("fingerprint_gate") != "pass" or not required <= seen:
+            results[key] = "fingerprint not verified"
+        elif t.get("linux_boot", {}).get("verdict") != "pass":
+            results[key] = "Linux did not boot"
+        else:
+            results[key] = "pass"
+    return results
+
+
+def gate(args):
+    doc = load(args.run)
+    results = boot_results(doc, required_boots())
+    for (board, stack), result in results.items():
+        print("%s/%s: %s" % (board, stack, result))
+    if doc["state"] != "done" or not results or set(results.values()) != {"pass"}:
+        print("nightly gate failed (run state %s)" % doc["state"])
+        sys.exit(1)
+
+
 def finished(args):
     """Exit 0 when the run is done."""
     sys.exit(0 if load(args.run)["state"] == "done" else 1)
@@ -719,6 +772,8 @@ def main(argv=None):
     a.add_argument("packages")
     a = sub.add_parser("summary")
     a.add_argument("run")
+    a = sub.add_parser("gate")
+    a.add_argument("run")
     a = sub.add_parser("finished")
     a.add_argument("run")
     a = sub.add_parser("skip")
@@ -747,7 +802,7 @@ def main(argv=None):
     if args.cmd == "site":
         site.write(args.site_dir)
     else:
-        {"new": new, "host": host, "render": render, "submit": submit, "skip": skip, "summary": summary, "finished": finished, "linux": set_linux,
+        {"gate": gate, "new": new, "host": host, "render": render, "submit": submit, "skip": skip, "summary": summary, "finished": finished, "linux": set_linux,
          "collect": collect, "close": close, "built": built, "stockref": stockref, "backfill": backfill}[args.cmd](args)
 
 

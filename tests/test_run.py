@@ -865,3 +865,12 @@ def test_a_private_board_fails_to_assemble_without_stopping_the_pass(doc, tmp_pa
     assert uno["state"] == "skipped" and uno["state_detail"].startswith("package not usable: ")
     q = target_of(r, "qcs615-ride", "open")
     assert q["state_detail"] == "BL2 pin not available: PIN_BL2_QCS615_RIDE is not set"
+
+
+def test_nightly_names_missing_device(doc, tmp_path):
+    make_pkg(tmp_path, "rb3gen2-stock")
+    lab = Lab()
+    lab.devs = []
+    urun.submit_pass(doc, urun.load(doc), lab, str(tmp_path))
+    t = urun.load(doc)["targets"][0]
+    assert t["state"] == "error" and "missing" in t["state_detail"]

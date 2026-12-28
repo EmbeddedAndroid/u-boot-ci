@@ -84,7 +84,7 @@ def test_finalize_closes_runs_that_ended_before_submit():
     js = jobs("run.yml")
     fin = js["finalize"]
     assert set(fin["needs"]) == {"prepare", "ci", "submit"}
-    assert fin["if"] == "${{ cancelled() || (failure() && needs.submit.result != 'success') }}"
+    assert fin["if"] == "${{ cancelled() || (failure() && needs.submit.outputs.closed != 'true') }}"
     assert fin["permissions"] == {"contents": "write"} and "environment" not in fin
     assert fin["env"]["UBCI_IMAGE"] == "u-boot-ci-control:1"
     assert "contains(needs.*.result, 'cancelled')" in fin["env"]["CONCLUSION"]
@@ -241,3 +241,13 @@ def test_callers_hand_run_the_inputs_and_secrets(wf, job):
     assert j["uses"] == "./.github/workflows/run.yml"
     assert {"kind", "base"} <= set(j["with"])
     assert j["secrets"] == "inherit"
+
+
+def test_nightly_gate_includes_missing_token():
+    sub = jobs("run.yml")["submit"]
+    assert sub["outputs"]["closed"] == "${{ steps.checkpoint.outputs.closed }}"
+    assert run_text(sub).count("closed=true") == 2
+    gate = sub["steps"][-1]
+    assert gate.get("if") == "inputs.kind == 'nightly'"
+    assert "ubci.run gate" in gate["run"]
+    assert "no LAVA_TOKEN" in run_text(sub)

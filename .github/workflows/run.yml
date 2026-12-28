@@ -244,6 +244,8 @@ jobs:
     if: ${{ !cancelled() && needs.prepare.result == 'success' }}
     runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
     environment: lava-hw
+    outputs:
+      closed: ${{ steps.checkpoint.outputs.closed }}
     timeout-minutes: 360
     permissions:
       contents: write
@@ -283,7 +285,8 @@ jobs:
           done
           mkdir -p work/packages
           mv work/artifacts/$BASE-packages/*.qcomflash.tar.gz work/artifacts/$BASE-packages/*.build.json work/packages/ 2>/dev/null || true
-      - name: Submit to LAVA and collect, publishing the dashboard as it goes
+      - id: checkpoint
+        name: Submit to LAVA and collect, publishing the dashboard as it goes
         run: |
           run="work/artifacts/$BASE-run/$FINGERPRINT.json"
           ci() { $CI_RUN "$@"; }
@@ -291,6 +294,7 @@ jobs:
           if [ -z "$LAVA_TOKEN" ]; then
             ci python3 -m ubci.run skip "$run" "hardware skipped: no LAVA_TOKEN in the lava-hw environment"
             ci scripts/publish-site.sh site "$run"
+            echo "closed=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           # The stock reference of each board (public health-check logs).
@@ -306,6 +310,10 @@ jobs:
             sleep 300
           done
           ci scripts/publish-site.sh site "$run"
+          echo "closed=true" >> "$GITHUB_OUTPUT"
+      - name: Require verified Linux boots
+        if: inputs.kind == 'nightly'
+        run: $CI_RUN python3 -m ubci.run gate "work/artifacts/$BASE-run/$FINGERPRINT.json"
 
   finalize:
     # The one job that starts after a cancel: when the run ended before
@@ -314,7 +322,7 @@ jobs:
     # and the dashboard would show it in progress for ever. Runs no U-Boot
     # code; writes gh-pages.
     needs: [prepare, ci, submit]
-    if: ${{ cancelled() || (failure() && needs.submit.result != 'success') }}
+    if: ${{ cancelled() || (failure() && needs.submit.outputs.closed != 'true') }}
     runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
     timeout-minutes: 30
     permissions:

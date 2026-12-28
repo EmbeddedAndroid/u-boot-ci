@@ -33,6 +33,7 @@ u-boot:
   # stock: U-Boot replaces UEFI in uefi_a/uefi_b. The defconfig comes with
   # the Shikra series (v4); main has the device tree only.
   stock:
+    nightly: false
     configs: [qcom_shikra_iqs_defconfig]
     device_tree: qcom/shikra-iqs-evk
     image: u-boot.mbn

@@ -61,6 +61,7 @@ u-boot:
   # spl: U-Boot SPL and U-Boot proper both from the tree under test, as
   # meta-qcom builds iq-9075-evk-open-fw-spl (UBOOT_CONFIG iq-9075-evk-spl).
   spl:
+    nightly: false
     configs: [qcom_lemans_spl_defconfig, tfa-optee.config]
     device_tree: qcom/lemans-evk
     image: u-boot.bin

@@ -208,3 +208,15 @@ The same steps run from a laptop: `scripts/build-target.sh` in the
 container builds a target; `python3 -m ubci.run new|submit|collect|site`
 drives a run with `LAVA_TOKEN` and the `PIN_BL2_*` values in the
 environment. The phase-1 validation runs were submitted this way.
+
+## Nightly verdict
+
+Completion ends polling. The nightly requires every configured U-Boot
+stack by default, including boards with private pins. Only Lemans SPL
+and Shikra stock need series absent from main. Remove `nightly: false`
+when their defconfigs land. Ad hoc runs can already test them.
+A missing device, token, build or target fails the nightly. A target
+must finish, pass every expected banner check on first boot and reset,
+and reach Linux. Unconfigured combinations such as a board without an
+SPL config carry no boot requirement. Ad hoc runs retain their original
+completion rules.
