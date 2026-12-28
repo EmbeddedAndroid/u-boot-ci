@@ -79123,45 +79123,6 @@
         {
          "compared_stage": "uboot",
          "complete": false,
-         "created": "2026-10-30T07:22:28Z",
-         "delta": 0.004,
-         "device": "rb8-03",
-         "gate": "pass",
-         "job_url": "https://lava.infra.foundries.io/scheduler/job/525957",
-         "kind": "first",
-         "last_stage": "uboot",
-         "linux": null,
-         "ref_line": 233,
-         "reset": null,
-         "run": "ubci-41018953490-1-master",
-         "stages": {
-          "hyp": [
-           1.719,
-           460,
-           0
-          ],
-          "loader": [
-           0.403,
-           250,
-           0
-          ],
-          "loader_end": [
-           1.62,
-           454,
-           0
-          ],
-          "uboot": [
-           3.507,
-           471,
-           0
-          ]
-         },
-         "threshold": 0.022,
-         "verdict": "same"
-        },
-        {
-         "compared_stage": "uboot",
-         "complete": false,
          "created": "2026-10-31T10:42:48Z",
          "delta": -0.03,
          "device": "rb8-hyd-06",
@@ -79629,45 +79590,6 @@
         }
        ],
        "warm-reset": [
-        {
-         "compared_stage": "uboot",
-         "complete": false,
-         "created": "2026-10-30T07:22:28Z",
-         "delta": 0.003,
-         "device": "rb8-03",
-         "gate": "pass",
-         "job_url": "https://lava.infra.foundries.io/scheduler/job/525957",
-         "kind": "warm-reset",
-         "last_stage": "uboot",
-         "linux": null,
-         "ref_line": 1048,
-         "reset": null,
-         "run": "ubci-41018953490-1-master",
-         "stages": {
-          "hyp": [
-           1.615,
-           1273,
-           0
-          ],
-          "loader": [
-           0.299,
-           1063,
-           0
-          ],
-          "loader_end": [
-           1.516,
-           1267,
-           0
-          ],
-          "uboot": [
-           3.406,
-           1288,
-           0
-          ]
-         },
-         "threshold": 0.02,
-         "verdict": "same"
-        },
         {
          "compared_stage": "uboot",
          "complete": false,
@@ -82301,55 +82223,6 @@
         {
          "compared_stage": "uboot",
          "complete": false,
-         "created": "2026-10-30T07:22:28Z",
-         "delta": 0.077,
-         "device": "rb3g2-01",
-         "gate": "pass",
-         "job_url": "https://lava.infra.foundries.io/scheduler/job/525959",
-         "kind": "first",
-         "last_stage": "uboot",
-         "linux": null,
-         "ref_line": 231,
-         "reset": null,
-         "run": "ubci-41018953490-1-master",
-         "stages": {
-          "bl2": [
-           3.256,
-           454,
-           0
-          ],
-          "bl31": [
-           3.288,
-           457,
-           0
-          ],
-          "loader": [
-           2.424,
-           248,
-           1
-          ],
-          "loader_end": [
-           3.237,
-           444,
-           0
-          ],
-          "optee": [
-           3.653,
-           469,
-           0
-          ],
-          "uboot": [
-           4.165,
-           481,
-           0
-          ]
-         },
-         "threshold": 0.267,
-         "verdict": "same"
-        },
-        {
-         "compared_stage": "uboot",
-         "complete": false,
          "created": "2026-10-31T10:42:48Z",
          "delta": -0.01,
          "device": "rb3g2-01",
@@ -82937,70 +82810,6 @@
         }
        ],
        "warm-reboot": [
-        {
-         "compared_stage": "linux",
-         "complete": true,
-         "created": "2026-10-30T07:22:28Z",
-         "delta": -0.02,
-         "device": "rb3g2-01",
-         "gate": "pass",
-         "job_url": "https://lava.infra.foundries.io/scheduler/job/525959",
-         "kind": "warm-reboot",
-         "last_stage": "login",
-         "linux": 4.875,
-         "ref_line": 3060,
-         "reset": null,
-         "run": "ubci-41018953490-1-master",
-         "stages": {
-          "bl2": [
-           1.531,
-           3275,
-           0
-          ],
-          "bl31": [
-           1.563,
-           3282,
-           0
-          ],
-          "init": [
-           8.091,
-           3852,
-           0
-          ],
-          "linux": [
-           4.875,
-           3402,
-           0
-          ],
-          "loader": [
-           0.271,
-           3073,
-           0
-          ],
-          "loader_end": [
-           1.5,
-           3269,
-           0
-          ],
-          "login": [
-           36.063,
-           4340,
-           0
-          ],
-          "optee": [
-           1.915,
-           3294,
-           0
-          ],
-          "uboot": [
-           2.427,
-           3302,
-           0
-          ]
-         },
-         "threshold": 0.403,
-         "verdict": "same"
-        },
         {
          "compared_stage": "linux",
          "complete": true,
@@ -83771,70 +83580,6 @@
         }
        ],
        "warm-reset": [
-        {
-         "compared_stage": "linux",
-         "complete": true,
-         "created": "2026-10-30T07:22:28Z",
-         "delta": 0.0,
-         "device": "rb3g2-01",
-         "gate": "pass",
-         "job_url": "https://lava.infra.foundries.io/scheduler/job/525959",
-         "kind": "warm-reset",
-         "last_stage": "login",
-         "linux": 4.956,
-         "ref_line": 1583,
-         "reset": null,
-         "run": "ubci-41018953490-1-master",
-         "stages": {
-          "bl2": [
-           1.535,
-           1804,
-           0
-          ],
-          "bl31": [
-           1.568,
-           1807,
-           0
-          ],
-          "init": [
-           8.172,
-           2372,
-           0
-          ],
-          "linux": [
-           4.956,
-           1916,
-           0
-          ],
-          "loader": [
-           0.204,
-           1598,
-           0
-          ],
-          "loader_end": [
-           1.517,
-           1794,
-           0
-          ],
-          "login": [
-           36.078,
-           2891,
-           0
-          ],
-          "optee": [
-           1.932,
-           1819,
-           0
-          ],
-          "uboot": [
-           2.431,
-           1831,
-           0
-          ]
-         },
-         "threshold": 0.101,
-         "verdict": "same"
-        },
         {
          "compared_stage": "linux",
          "complete": true,
@@ -85098,45 +84843,6 @@
         {
          "compared_stage": "uboot",
          "complete": false,
-         "created": "2026-10-30T07:22:28Z",
-         "delta": 0.013,
-         "device": "rb3g2-01",
-         "gate": "pass",
-         "job_url": "https://lava.infra.foundries.io/scheduler/job/525954",
-         "kind": "first",
-         "last_stage": "uboot",
-         "linux": null,
-         "ref_line": 232,
-         "reset": null,
-         "run": "ubci-41018953490-1-master",
-         "stages": {
-          "hyp": [
-           3.285,
-           451,
-           0
-          ],
-          "loader": [
-           2.421,
-           249,
-           1
-          ],
-          "loader_end": [
-           3.187,
-           445,
-           0
-          ],
-          "uboot": [
-           3.765,
-           465,
-           0
-          ]
-         },
-         "threshold": 0.292,
-         "verdict": "same"
-        },
-        {
-         "compared_stage": "uboot",
-         "complete": false,
          "created": "2026-10-31T10:42:48Z",
          "delta": 0.05,
          "device": "rb3g2-01",
@@ -85604,60 +85310,6 @@
         }
        ],
        "warm-reboot": [
-        {
-         "compared_stage": "linux",
-         "complete": true,
-         "created": "2026-10-30T07:22:28Z",
-         "delta": -0.068,
-         "device": "rb3g2-01",
-         "gate": "pass",
-         "job_url": "https://lava.infra.foundries.io/scheduler/job/525954",
-         "kind": "warm-reboot",
-         "last_stage": "login",
-         "linux": 4.425,
-         "ref_line": 3016,
-         "reset": null,
-         "run": "ubci-41018953490-1-master",
-         "stages": {
-          "hyp": [
-           1.533,
-           3231,
-           0
-          ],
-          "init": [
-           7.577,
-           3766,
-           0
-          ],
-          "linux": [
-           4.425,
-           3322,
-           0
-          ],
-          "loader": [
-           0.173,
-           3029,
-           0
-          ],
-          "loader_end": [
-           1.45,
-           3225,
-           0
-          ],
-          "login": [
-           35.597,
-           4250,
-           0
-          ],
-          "uboot": [
-           2.029,
-           3245,
-           0
-          ]
-         },
-         "threshold": 0.113,
-         "verdict": "same"
-        },
         {
          "compared_stage": "linux",
          "complete": true,
@@ -86308,60 +85960,6 @@
         }
        ],
        "warm-reset": [
-        {
-         "compared_stage": "linux",
-         "complete": true,
-         "created": "2026-10-30T07:22:28Z",
-         "delta": 0.032,
-         "device": "rb3g2-01",
-         "gate": "pass",
-         "job_url": "https://lava.infra.foundries.io/scheduler/job/525954",
-         "kind": "warm-reset",
-         "last_stage": "login",
-         "linux": 4.828,
-         "ref_line": 1563,
-         "reset": null,
-         "run": "ubci-41018953490-1-master",
-         "stages": {
-          "hyp": [
-           1.82,
-           1780,
-           0
-          ],
-          "init": [
-           7.98,
-           2310,
-           0
-          ],
-          "linux": [
-           4.828,
-           1862,
-           0
-          ],
-          "loader": [
-           0.364,
-           1578,
-           0
-          ],
-          "loader_end": [
-           1.721,
-           1774,
-           0
-          ],
-          "login": [
-           35.995,
-           2851,
-           0
-          ],
-          "uboot": [
-           2.313,
-           1794,
-           0
-          ]
-         },
-         "threshold": 0.091,
-         "verdict": "same"
-        },
         {
          "compared_stage": "linux",
          "complete": true,
@@ -88040,50 +87638,6 @@
         {
          "compared_stage": "uboot",
          "complete": false,
-         "created": "2026-10-30T07:22:28Z",
-         "delta": -0.059,
-         "device": "unoq-01",
-         "gate": "pass",
-         "job_url": "https://lava.infra.foundries.io/scheduler/job/525955",
-         "kind": "first",
-         "last_stage": "uboot",
-         "linux": null,
-         "ref_line": 190,
-         "reset": null,
-         "run": "ubci-41018953490-1-master",
-         "stages": {
-          "ebs": [
-           3.563,
-           429,
-           0
-          ],
-          "loader": [
-           0.796,
-           208,
-           0
-          ],
-          "loader_end": [
-           1.494,
-           335,
-           0
-          ],
-          "uboot": [
-           3.828,
-           439,
-           0
-          ],
-          "uefi": [
-           1.673,
-           343,
-           0
-          ]
-         },
-         "threshold": 0.113,
-         "verdict": "same"
-        },
-        {
-         "compared_stage": "uboot",
-         "complete": false,
          "created": "2026-10-31T10:42:48Z",
          "delta": -0.147,
          "device": "unoq-01",
@@ -88611,65 +88165,6 @@
         }
        ],
        "warm-reboot": [
-        {
-         "compared_stage": "linux",
-         "complete": true,
-         "created": "2026-10-30T07:22:28Z",
-         "delta": 0.403,
-         "device": "unoq-01",
-         "gate": "pass",
-         "job_url": "https://lava.infra.foundries.io/scheduler/job/525955",
-         "kind": "warm-reboot",
-         "last_stage": "login",
-         "linux": 9.921,
-         "ref_line": 2135,
-         "reset": null,
-         "run": "ubci-41018953490-1-master",
-         "stages": {
-          "ebs": [
-           1.911,
-           2369,
-           0
-          ],
-          "init": [
-           11.894,
-           2737,
-           0
-          ],
-          "linux": [
-           9.921,
-           2421,
-           0
-          ],
-          "loader": [
-           0.402,
-           2149,
-           0
-          ],
-          "loader_end": [
-           1.099,
-           2276,
-           0
-          ],
-          "login": [
-           13.168,
-           2827,
-           0
-          ],
-          "uboot": [
-           2.184,
-           2379,
-           0
-          ],
-          "uefi": [
-           1.294,
-           2284,
-           0
-          ]
-         },
-         "threshold": 0.522,
-         "verdict": "same"
-        },
         {
          "compared_stage": "linux",
          "complete": true,
@@ -89380,65 +88875,6 @@
         }
        ],
        "warm-reset": [
-        {
-         "compared_stage": "linux",
-         "complete": true,
-         "created": "2026-10-30T07:22:28Z",
-         "delta": 0.064,
-         "device": "unoq-01",
-         "gate": "pass",
-         "job_url": "https://lava.infra.foundries.io/scheduler/job/525955",
-         "kind": "warm-reset",
-         "last_stage": "login",
-         "linux": 10.231,
-         "ref_line": 1264,
-         "reset": null,
-         "run": "ubci-41018953490-1-master",
-         "stages": {
-          "ebs": [
-           2.694,
-           1500,
-           0
-          ],
-          "init": [
-           12.2,
-           1863,
-           0
-          ],
-          "linux": [
-           10.231,
-           1541,
-           0
-          ],
-          "loader": [
-           0.499,
-           1280,
-           0
-          ],
-          "loader_end": [
-           1.196,
-           1407,
-           0
-          ],
-          "login": [
-           12.866,
-           1974,
-           0
-          ],
-          "uboot": [
-           2.981,
-           1510,
-           0
-          ],
-          "uefi": [
-           1.374,
-           1415,
-           0
-          ]
-         },
-         "threshold": 0.245,
-         "verdict": "same"
-        },
         {
          "compared_stage": "linux",
          "complete": true,
@@ -90198,7 +89634,8 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "kaanapali-mtp/spl": {
@@ -90231,7 +89668,8 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "kaanapali-mtp/stock": {
@@ -90264,43 +89702,43 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "lemans-evk/open": {
      "cases": {
-      "firmware-fingerprint-cold/bl2_v": "-----sss-sss-ss--ss-----------",
-      "firmware-fingerprint-cold/bl31_v": "-----sss-sss-ss--ss-----------",
-      "firmware-fingerprint-cold/op_tee_version": "-----sss-sss-ss--ss-----------",
-      "firmware-fingerprint-cold/u_boot_20": "-----sss-sss-ss--ss-----------",
-      "firmware-fingerprint-reboot/bl2_v": "----ssss-sss-ss--ss-----------",
-      "firmware-fingerprint-reboot/bl31_v": "----ssss-sss-ss--ss-----------",
-      "firmware-fingerprint-reboot/op_tee_version": "----ssss-sss-ss--ss-----------",
-      "firmware-fingerprint-reboot/u_boot_20": "----ssss-sss-ss--ss-----------",
-      "firmware-fingerprint-reset/bl2_v": "----pppp-ppp-pp--pp-----------",
-      "firmware-fingerprint-reset/bl31_v": "----pppp-ppp-pp--pp-----------",
-      "firmware-fingerprint-reset/op_tee_version": "----pppp-ppp-pp--pp-----------",
-      "firmware-fingerprint-reset/u_boot_20": "----pppp-ppp-pp--pp-----------",
-      "firmware-fingerprint/bl2_v": "----pppp-ppp-pp--pp-----------",
-      "firmware-fingerprint/bl31_v": "----pppp-ppp-pp--pp-----------",
-      "firmware-fingerprint/op_tee_version": "----pppp-ppp-pp--pp-----------",
-      "firmware-fingerprint/u_boot_20": "----pppp-ppp-pp--pp-----------",
-      "linux-version/linux_version": "----ffff-fff-ff--ff-----------",
-      "u-boot/autoboot": "----pppp-ppp-pp--pp-----------",
-      "u-boot/u-boot-prompt": "----pppp-ppp-pp--pp-----------",
-      "u-boot/u-boot-sync": "----pppp-ppp-pp--pp-----------",
-      "u-boot/uboot-bdinfo": "----pppp-ppp-pp--pp-----------",
-      "u-boot/uboot-bootflow": "----pppp-ppp-pp--pp-----------",
-      "u-boot/uboot-clocks": "----pppp-ppp-pp--pp-----------",
-      "u-boot/uboot-dm-tree": "----pppp-ppp-pp--pp-----------",
-      "u-boot/uboot-efi-media": "----ffff-fff-ff--ff-----------",
-      "u-boot/uboot-reset": "----pppp-ppp-pp--pp-----------",
-      "u-boot/uboot-storage": "----ffff-fff-ff--ff-----------",
-      "u-boot/uboot-usb": "----pppp-ppp-pp--pp-----------",
-      "u-boot/uboot-version": "----pppp-ppp-pp--pp-----------"
+      "firmware-fingerprint-cold/bl2_v": "----sss-sss-ss--ss------------",
+      "firmware-fingerprint-cold/bl31_v": "----sss-sss-ss--ss------------",
+      "firmware-fingerprint-cold/op_tee_version": "----sss-sss-ss--ss------------",
+      "firmware-fingerprint-cold/u_boot_20": "----sss-sss-ss--ss------------",
+      "firmware-fingerprint-reboot/bl2_v": "---ssss-sss-ss--ss------------",
+      "firmware-fingerprint-reboot/bl31_v": "---ssss-sss-ss--ss------------",
+      "firmware-fingerprint-reboot/op_tee_version": "---ssss-sss-ss--ss------------",
+      "firmware-fingerprint-reboot/u_boot_20": "---ssss-sss-ss--ss------------",
+      "firmware-fingerprint-reset/bl2_v": "---pppp-ppp-pp--pp------------",
+      "firmware-fingerprint-reset/bl31_v": "---pppp-ppp-pp--pp------------",
+      "firmware-fingerprint-reset/op_tee_version": "---pppp-ppp-pp--pp------------",
+      "firmware-fingerprint-reset/u_boot_20": "---pppp-ppp-pp--pp------------",
+      "firmware-fingerprint/bl2_v": "---pppp-ppp-pp--pp------------",
+      "firmware-fingerprint/bl31_v": "---pppp-ppp-pp--pp------------",
+      "firmware-fingerprint/op_tee_version": "---pppp-ppp-pp--pp------------",
+      "firmware-fingerprint/u_boot_20": "---pppp-ppp-pp--pp------------",
+      "linux-version/linux_version": "---ffff-fff-ff--ff------------",
+      "u-boot/autoboot": "---pppp-ppp-pp--pp------------",
+      "u-boot/u-boot-prompt": "---pppp-ppp-pp--pp------------",
+      "u-boot/u-boot-sync": "---pppp-ppp-pp--pp------------",
+      "u-boot/uboot-bdinfo": "---pppp-ppp-pp--pp------------",
+      "u-boot/uboot-bootflow": "---pppp-ppp-pp--pp------------",
+      "u-boot/uboot-clocks": "---pppp-ppp-pp--pp------------",
+      "u-boot/uboot-dm-tree": "---pppp-ppp-pp--pp------------",
+      "u-boot/uboot-efi-media": "---ffff-fff-ff--ff------------",
+      "u-boot/uboot-reset": "---pppp-ppp-pp--pp------------",
+      "u-boot/uboot-storage": "---ffff-fff-ff--ff------------",
+      "u-boot/uboot-usb": "---pppp-ppp-pp--pp------------",
+      "u-boot/uboot-version": "---pppp-ppp-pp--pp------------"
      },
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -90329,13 +89767,13 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "lemans-evk/spl": {
      "cases": {},
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -90364,31 +89802,31 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "lemans-evk/stock": {
      "cases": {
-      "firmware-fingerprint-cold/u_boot_20": "-----sss-sss-ss--s------------",
-      "firmware-fingerprint-reboot/u_boot_20": "sss-ssss-sss-ss--s------------",
-      "firmware-fingerprint-reset/u_boot_20": "ppp-pppp-ppp-pp--p------------",
-      "firmware-fingerprint/u_boot_20": "ppp-pppp-ppp-pp--p------------",
-      "linux-version/linux_version": "fff-ffff-fff-ff--f------------",
-      "u-boot/autoboot": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/u-boot-prompt": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/u-boot-sync": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/uboot-bdinfo": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/uboot-bootflow": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/uboot-clocks": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/uboot-dm-tree": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/uboot-efi-media": "fff-ffff-fff-ff--f------------",
-      "u-boot/uboot-reset": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/uboot-storage": "fff-ffff-fff-ff--f------------",
-      "u-boot/uboot-usb": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/uboot-version": "ppp-pppp-ppp-pp--p------------"
+      "firmware-fingerprint-cold/u_boot_20": "----sss-sss-ss--s-------------",
+      "firmware-fingerprint-reboot/u_boot_20": "ss-ssss-sss-ss--s-------------",
+      "firmware-fingerprint-reset/u_boot_20": "pp-pppp-ppp-pp--p-------------",
+      "firmware-fingerprint/u_boot_20": "pp-pppp-ppp-pp--p-------------",
+      "linux-version/linux_version": "ff-ffff-fff-ff--f-------------",
+      "u-boot/autoboot": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/u-boot-prompt": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/u-boot-sync": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/uboot-bdinfo": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/uboot-bootflow": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/uboot-clocks": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/uboot-dm-tree": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/uboot-efi-media": "ff-ffff-fff-ff--f-------------",
+      "u-boot/uboot-reset": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/uboot-storage": "ff-ffff-fff-ff--f-------------",
+      "u-boot/uboot-usb": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/uboot-version": "pp-pppp-ppp-pp--p-------------"
      },
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -90417,43 +89855,43 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "qcs615-ride/open": {
      "cases": {
-      "firmware-fingerprint-cold/bl2_v": "-----s-s-sss-s----s-----------",
-      "firmware-fingerprint-cold/bl31_v": "-----s-s-sss-s----s-----------",
-      "firmware-fingerprint-cold/op_tee_version": "-----s-s-sss-s----s-----------",
-      "firmware-fingerprint-cold/u_boot_20": "-----s-s-sss-s----s-----------",
-      "firmware-fingerprint-reboot/bl2_v": "----ss-s-sss-s----s-----------",
-      "firmware-fingerprint-reboot/bl31_v": "----ss-s-sss-s----s-----------",
-      "firmware-fingerprint-reboot/op_tee_version": "----ss-s-sss-s----s-----------",
-      "firmware-fingerprint-reboot/u_boot_20": "----ss-s-sss-s----s-----------",
-      "firmware-fingerprint-reset/bl2_v": "----pp-p-ppp-p----p-----------",
-      "firmware-fingerprint-reset/bl31_v": "----pp-p-ppp-p----p-----------",
-      "firmware-fingerprint-reset/op_tee_version": "----pp-p-ppp-p----p-----------",
-      "firmware-fingerprint-reset/u_boot_20": "----pp-p-ppp-p----p-----------",
-      "firmware-fingerprint/bl2_v": "----pp-p-ppp-p----p-----------",
-      "firmware-fingerprint/bl31_v": "----pp-p-ppp-p----p-----------",
-      "firmware-fingerprint/op_tee_version": "----pp-p-ppp-p----p-----------",
-      "firmware-fingerprint/u_boot_20": "----pp-p-ppp-p----p-----------",
-      "linux-version/linux_version": "----ff-f-fff-f----f-----------",
-      "u-boot/autoboot": "----pp-p-ppp-p----p-----------",
-      "u-boot/u-boot-prompt": "----pp-p-ppp-p----p-----------",
-      "u-boot/u-boot-sync": "----pp-p-ppp-p----p-----------",
-      "u-boot/uboot-bdinfo": "----pp-p-ppp-p----p-----------",
-      "u-boot/uboot-bootflow": "----pp-p-ppp-p----p-----------",
-      "u-boot/uboot-clocks": "----pp-p-ppp-p----p-----------",
-      "u-boot/uboot-dm-tree": "----pp-p-ppp-p----p-----------",
-      "u-boot/uboot-efi-media": "----ff-f-fff-f----f-----------",
-      "u-boot/uboot-reset": "----pp-p-ppp-p----p-----------",
-      "u-boot/uboot-storage": "----ff-f-fff-f----f-----------",
-      "u-boot/uboot-usb": "----pp-p-ppp-p----p-----------",
-      "u-boot/uboot-version": "----pp-p-ppp-p----p-----------"
+      "firmware-fingerprint-cold/bl2_v": "----s-s-sss-s----s------------",
+      "firmware-fingerprint-cold/bl31_v": "----s-s-sss-s----s------------",
+      "firmware-fingerprint-cold/op_tee_version": "----s-s-sss-s----s------------",
+      "firmware-fingerprint-cold/u_boot_20": "----s-s-sss-s----s------------",
+      "firmware-fingerprint-reboot/bl2_v": "---ss-s-sss-s----s------------",
+      "firmware-fingerprint-reboot/bl31_v": "---ss-s-sss-s----s------------",
+      "firmware-fingerprint-reboot/op_tee_version": "---ss-s-sss-s----s------------",
+      "firmware-fingerprint-reboot/u_boot_20": "---ss-s-sss-s----s------------",
+      "firmware-fingerprint-reset/bl2_v": "---pp-p-ppp-p----p------------",
+      "firmware-fingerprint-reset/bl31_v": "---pp-p-ppp-p----p------------",
+      "firmware-fingerprint-reset/op_tee_version": "---pp-p-ppp-p----p------------",
+      "firmware-fingerprint-reset/u_boot_20": "---pp-p-ppp-p----p------------",
+      "firmware-fingerprint/bl2_v": "---pp-p-ppp-p----p------------",
+      "firmware-fingerprint/bl31_v": "---pp-p-ppp-p----p------------",
+      "firmware-fingerprint/op_tee_version": "---pp-p-ppp-p----p------------",
+      "firmware-fingerprint/u_boot_20": "---pp-p-ppp-p----p------------",
+      "linux-version/linux_version": "---ff-f-fff-f----f------------",
+      "u-boot/autoboot": "---pp-p-ppp-p----p------------",
+      "u-boot/u-boot-prompt": "---pp-p-ppp-p----p------------",
+      "u-boot/u-boot-sync": "---pp-p-ppp-p----p------------",
+      "u-boot/uboot-bdinfo": "---pp-p-ppp-p----p------------",
+      "u-boot/uboot-bootflow": "---pp-p-ppp-p----p------------",
+      "u-boot/uboot-clocks": "---pp-p-ppp-p----p------------",
+      "u-boot/uboot-dm-tree": "---pp-p-ppp-p----p------------",
+      "u-boot/uboot-efi-media": "---ff-f-fff-f----f------------",
+      "u-boot/uboot-reset": "---pp-p-ppp-p----p------------",
+      "u-boot/uboot-storage": "---ff-f-fff-f----f------------",
+      "u-boot/uboot-usb": "---pp-p-ppp-p----p------------",
+      "u-boot/uboot-version": "---pp-p-ppp-p----p------------"
      },
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -90482,13 +89920,13 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "qcs615-ride/spl": {
      "cases": {},
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -90517,31 +89955,31 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "qcs615-ride/stock": {
      "cases": {
-      "firmware-fingerprint-cold/u_boot_20": "-----s-s-sss-s----s-----------",
-      "firmware-fingerprint-reboot/u_boot_20": "-ss-ss-s-sss-s----s-----------",
-      "firmware-fingerprint-reset/u_boot_20": "-pp-pp-p-ppp-p----p-----------",
-      "firmware-fingerprint/u_boot_20": "-pp-pp-p-ppp-p----p-----------",
-      "linux-version/linux_version": "-ff-ff-f-fff-f----f-----------",
-      "u-boot/autoboot": "-pp-pp-p-ppp-p----p-----------",
-      "u-boot/u-boot-prompt": "-pp-pp-p-ppp-p----p-----------",
-      "u-boot/u-boot-sync": "-pp-pp-p-ppp-p----p-----------",
-      "u-boot/uboot-bdinfo": "-pp-pp-p-ppp-p----p-----------",
-      "u-boot/uboot-bootflow": "-pp-pp-p-ppp-p----p-----------",
-      "u-boot/uboot-clocks": "-pp-pp-p-ppp-p----p-----------",
-      "u-boot/uboot-dm-tree": "-pp-pp-p-ppp-p----p-----------",
-      "u-boot/uboot-efi-media": "-ff-ff-f-fff-f----f-----------",
-      "u-boot/uboot-reset": "-pp-pp-p-ppp-p----p-----------",
-      "u-boot/uboot-storage": "-ff-ff-f-fff-f----f-----------",
-      "u-boot/uboot-usb": "-pp-pp-p-ppp-p----p-----------",
-      "u-boot/uboot-version": "-pp-pp-p-ppp-p----p-----------"
+      "firmware-fingerprint-cold/u_boot_20": "----s-s-sss-s----s------------",
+      "firmware-fingerprint-reboot/u_boot_20": "ss-ss-s-sss-s----s------------",
+      "firmware-fingerprint-reset/u_boot_20": "pp-pp-p-ppp-p----p------------",
+      "firmware-fingerprint/u_boot_20": "pp-pp-p-ppp-p----p------------",
+      "linux-version/linux_version": "ff-ff-f-fff-f----f------------",
+      "u-boot/autoboot": "pp-pp-p-ppp-p----p------------",
+      "u-boot/u-boot-prompt": "pp-pp-p-ppp-p----p------------",
+      "u-boot/u-boot-sync": "pp-pp-p-ppp-p----p------------",
+      "u-boot/uboot-bdinfo": "pp-pp-p-ppp-p----p------------",
+      "u-boot/uboot-bootflow": "pp-pp-p-ppp-p----p------------",
+      "u-boot/uboot-clocks": "pp-pp-p-ppp-p----p------------",
+      "u-boot/uboot-dm-tree": "pp-pp-p-ppp-p----p------------",
+      "u-boot/uboot-efi-media": "ff-ff-f-fff-f----f------------",
+      "u-boot/uboot-reset": "pp-pp-p-ppp-p----p------------",
+      "u-boot/uboot-storage": "ff-ff-f-fff-f----f------------",
+      "u-boot/uboot-usb": "pp-pp-p-ppp-p----p------------",
+      "u-boot/uboot-version": "pp-pp-p-ppp-p----p------------"
      },
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -90570,54 +90008,54 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "rb3gen2/open": {
      "cases": {
-      "cold-poweroff/poweroff": "-----ppp-ppp-pp---p-----------",
-      "firmware-fingerprint-cold/bl2_v": "-----ppp-ppp-pp---p-----------",
-      "firmware-fingerprint-cold/bl31_v": "-----ppp-ppp-pp---p-----------",
-      "firmware-fingerprint-cold/op_tee_version": "-----ppp-ppp-pp---p-----------",
-      "firmware-fingerprint-cold/u_boot_20": "-----ppp-ppp-pp---p-----------",
-      "firmware-fingerprint-reboot/bl2_v": "ppp-pppp-ppp-pp---p-----------",
-      "firmware-fingerprint-reboot/bl31_v": "ppp-pppp-ppp-pp---p-----------",
-      "firmware-fingerprint-reboot/op_tee_version": "ppp-pppp-ppp-pp---p-----------",
-      "firmware-fingerprint-reboot/u_boot_20": "ppp-pppp-ppp-pp---p-----------",
-      "firmware-fingerprint-reset/bl2_v": "ppp-pppp-ppp-pp---p-----------",
-      "firmware-fingerprint-reset/bl31_v": "ppp-pppp-ppp-pp---p-----------",
-      "firmware-fingerprint-reset/op_tee_version": "ppp-pppp-ppp-pp---p-----------",
-      "firmware-fingerprint-reset/u_boot_20": "ppp-pppp-ppp-pp---p-----------",
-      "firmware-fingerprint/bl2_v": "ppp-pppp-ppp-pp---p-----------",
-      "firmware-fingerprint/bl31_v": "ppp-pppp-ppp-pp---p-----------",
-      "firmware-fingerprint/op_tee_version": "ppp-pppp-ppp-pp---p-----------",
-      "firmware-fingerprint/u_boot_20": "ppp-pppp-ppp-pp---p-----------",
-      "linux-version/linux_version": "ppp-pppp-ppp-pp---p-----------",
-      "poweroff/poweroff": "ppp-pppp-ppp-pp---p-----------",
-      "reboot/reboot": "ppp-pppp-ppp-pp---p-----------",
-      "smoke-after-reboot/linux-next-tag": "ppp-pppp-ppp-pp---p-----------",
-      "smoke/cpus-online": "ppp-pppp-ppp-pp---p-----------",
-      "smoke/dmesg-errors": "fff-ffff-fff-ff---f-----------",
-      "smoke/linux-next-tag": "ppp-pppp-ppp-pp---p-----------",
-      "smoke/modules-loaded": "ppp-pppp-ppp-pp---p-----------",
-      "smoke/network": "fff-ffff-fff-ff---f-----------",
-      "smoke/storage": "ppp-pppp-ppp-pp---p-----------",
-      "smoke/usb": "sss-ssss-sss-ss---s-----------",
-      "u-boot/autoboot": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/u-boot-prompt": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/u-boot-sync": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-bdinfo": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-bootflow": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-clocks": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-dm-tree": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-efi-media": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-reset": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-storage": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-usb": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-version": "ppp-pppp-ppp-pp---p-----------"
+      "cold-poweroff/poweroff": "----ppp-ppp-pp---p------------",
+      "firmware-fingerprint-cold/bl2_v": "----ppp-ppp-pp---p------------",
+      "firmware-fingerprint-cold/bl31_v": "----ppp-ppp-pp---p------------",
+      "firmware-fingerprint-cold/op_tee_version": "----ppp-ppp-pp---p------------",
+      "firmware-fingerprint-cold/u_boot_20": "----ppp-ppp-pp---p------------",
+      "firmware-fingerprint-reboot/bl2_v": "pp-pppp-ppp-pp---p------------",
+      "firmware-fingerprint-reboot/bl31_v": "pp-pppp-ppp-pp---p------------",
+      "firmware-fingerprint-reboot/op_tee_version": "pp-pppp-ppp-pp---p------------",
+      "firmware-fingerprint-reboot/u_boot_20": "pp-pppp-ppp-pp---p------------",
+      "firmware-fingerprint-reset/bl2_v": "pp-pppp-ppp-pp---p------------",
+      "firmware-fingerprint-reset/bl31_v": "pp-pppp-ppp-pp---p------------",
+      "firmware-fingerprint-reset/op_tee_version": "pp-pppp-ppp-pp---p------------",
+      "firmware-fingerprint-reset/u_boot_20": "pp-pppp-ppp-pp---p------------",
+      "firmware-fingerprint/bl2_v": "pp-pppp-ppp-pp---p------------",
+      "firmware-fingerprint/bl31_v": "pp-pppp-ppp-pp---p------------",
+      "firmware-fingerprint/op_tee_version": "pp-pppp-ppp-pp---p------------",
+      "firmware-fingerprint/u_boot_20": "pp-pppp-ppp-pp---p------------",
+      "linux-version/linux_version": "pp-pppp-ppp-pp---p------------",
+      "poweroff/poweroff": "pp-pppp-ppp-pp---p------------",
+      "reboot/reboot": "pp-pppp-ppp-pp---p------------",
+      "smoke-after-reboot/linux-next-tag": "pp-pppp-ppp-pp---p------------",
+      "smoke/cpus-online": "pp-pppp-ppp-pp---p------------",
+      "smoke/dmesg-errors": "ff-ffff-fff-ff---f------------",
+      "smoke/linux-next-tag": "pp-pppp-ppp-pp---p------------",
+      "smoke/modules-loaded": "pp-pppp-ppp-pp---p------------",
+      "smoke/network": "ff-ffff-fff-ff---f------------",
+      "smoke/storage": "pp-pppp-ppp-pp---p------------",
+      "smoke/usb": "ss-ssss-sss-ss---s------------",
+      "u-boot/autoboot": "pp-pppp-ppp-pp---p------------",
+      "u-boot/u-boot-prompt": "pp-pppp-ppp-pp---p------------",
+      "u-boot/u-boot-sync": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-bdinfo": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-bootflow": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-clocks": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-dm-tree": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-efi-media": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-reset": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-storage": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-usb": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-version": "pp-pppp-ppp-pp---p------------"
      },
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -90646,13 +90084,13 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "rb3gen2/spl": {
      "cases": {},
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -90681,42 +90119,42 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "rb3gen2/stock": {
      "cases": {
-      "cold-poweroff/poweroff": "-----ppp-ppp-pp---p-----------",
-      "firmware-fingerprint-cold/u_boot_20": "-----ppp-ppp-pp---p-----------",
-      "firmware-fingerprint-reboot/u_boot_20": "ppp-pppp-ppp-pp---p-----------",
-      "firmware-fingerprint-reset/u_boot_20": "ppp-pppp-ppp-pp---p-----------",
-      "firmware-fingerprint/u_boot_20": "ppp-pppp-ppp-pp---p-----------",
-      "linux-version/linux_version": "ppp-pppp-ppp-pp---p-----------",
-      "poweroff/poweroff": "ppp-pppp-ppp-pp---p-----------",
-      "reboot/reboot": "ppp-pppp-ppp-pp---p-----------",
-      "smoke-after-reboot/linux-next-tag": "ppp-pppp-ppp-pp---p-----------",
-      "smoke/cpus-online": "ppp-pppp-ppp-pp---p-----------",
-      "smoke/dmesg-errors": "fff-ffff-fff-ff---f-----------",
-      "smoke/linux-next-tag": "ppp-pppp-ppp-pp---p-----------",
-      "smoke/modules-loaded": "ppp-pppp-ppp-pp---p-----------",
-      "smoke/network": "fff-ffff-fff-ff---f-----------",
-      "smoke/storage": "ppp-pppp-ppp-pp---p-----------",
-      "smoke/usb": "sss-ssss-sss-ss---s-----------",
-      "u-boot/autoboot": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/u-boot-prompt": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/u-boot-sync": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-bdinfo": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-bootflow": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-clocks": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-dm-tree": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-efi-media": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-reset": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-storage": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-usb": "ppp-pppp-ppp-pp---p-----------",
-      "u-boot/uboot-version": "ppp-pppp-ppp-pp---p-----------"
+      "cold-poweroff/poweroff": "----ppp-ppp-pp---p------------",
+      "firmware-fingerprint-cold/u_boot_20": "----ppp-ppp-pp---p------------",
+      "firmware-fingerprint-reboot/u_boot_20": "pp-pppp-ppp-pp---p------------",
+      "firmware-fingerprint-reset/u_boot_20": "pp-pppp-ppp-pp---p------------",
+      "firmware-fingerprint/u_boot_20": "pp-pppp-ppp-pp---p------------",
+      "linux-version/linux_version": "pp-pppp-ppp-pp---p------------",
+      "poweroff/poweroff": "pp-pppp-ppp-pp---p------------",
+      "reboot/reboot": "pp-pppp-ppp-pp---p------------",
+      "smoke-after-reboot/linux-next-tag": "pp-pppp-ppp-pp---p------------",
+      "smoke/cpus-online": "pp-pppp-ppp-pp---p------------",
+      "smoke/dmesg-errors": "ff-ffff-fff-ff---f------------",
+      "smoke/linux-next-tag": "pp-pppp-ppp-pp---p------------",
+      "smoke/modules-loaded": "pp-pppp-ppp-pp---p------------",
+      "smoke/network": "ff-ffff-fff-ff---f------------",
+      "smoke/storage": "pp-pppp-ppp-pp---p------------",
+      "smoke/usb": "ss-ssss-sss-ss---s------------",
+      "u-boot/autoboot": "pp-pppp-ppp-pp---p------------",
+      "u-boot/u-boot-prompt": "pp-pppp-ppp-pp---p------------",
+      "u-boot/u-boot-sync": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-bdinfo": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-bootflow": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-clocks": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-dm-tree": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-efi-media": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-reset": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-storage": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-usb": "pp-pppp-ppp-pp---p------------",
+      "u-boot/uboot-version": "pp-pppp-ppp-pp---p------------"
      },
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -90745,13 +90183,13 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "shikra-iqs-evk/open": {
      "cases": {},
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -90780,13 +90218,13 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "shikra-iqs-evk/spl": {
      "cases": {},
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -90815,13 +90253,13 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "shikra-iqs-evk/stock": {
      "cases": {},
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -90850,7 +90288,8 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "sm8750-mtp/open": {
@@ -90883,7 +90322,8 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "sm8750-mtp/spl": {
@@ -90916,7 +90356,8 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "sm8750-mtp/stock": {
@@ -90949,32 +90390,32 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "uno-q/open": {
      "cases": {
-      "firmware-fingerprint-cold/bl2_v": "-----sss-sss-ss--ss-----------",
-      "firmware-fingerprint-cold/bl31_v": "-----sss-sss-ss--ss-----------",
-      "firmware-fingerprint-cold/op_tee_version": "-----sss-sss-ss--ss-----------",
-      "firmware-fingerprint-cold/u_boot_20": "-----sss-sss-ss--ss-----------",
-      "firmware-fingerprint-reboot/bl2_v": "----ssss-sss-ss--ss-----------",
-      "firmware-fingerprint-reboot/bl31_v": "----ssss-sss-ss--ss-----------",
-      "firmware-fingerprint-reboot/op_tee_version": "----ssss-sss-ss--ss-----------",
-      "firmware-fingerprint-reboot/u_boot_20": "----ssss-sss-ss--ss-----------",
-      "firmware-fingerprint-reset/bl2_v": "----ssss-sss-ss--ss-----------",
-      "firmware-fingerprint-reset/bl31_v": "----ssss-sss-ss--ss-----------",
-      "firmware-fingerprint-reset/op_tee_version": "----ssss-sss-ss--ss-----------",
-      "firmware-fingerprint-reset/u_boot_20": "----ssss-sss-ss--ss-----------",
-      "firmware-fingerprint/bl2_v": "----pppp-ppp-pp--pp-----------",
-      "firmware-fingerprint/bl31_v": "----pppp-ppp-pp--pp-----------",
-      "firmware-fingerprint/op_tee_version": "----pppp-ppp-pp--pp-----------",
-      "firmware-fingerprint/u_boot_20": "----ffff-fff-ff--ff-----------",
-      "linux-version/linux_version": "----ssss-sss-ss--ss-----------",
-      "u-boot/autoboot": "----ffff-fff-ff--ff-----------"
+      "firmware-fingerprint-cold/bl2_v": "----sss-sss-ss--ss------------",
+      "firmware-fingerprint-cold/bl31_v": "----sss-sss-ss--ss------------",
+      "firmware-fingerprint-cold/op_tee_version": "----sss-sss-ss--ss------------",
+      "firmware-fingerprint-cold/u_boot_20": "----sss-sss-ss--ss------------",
+      "firmware-fingerprint-reboot/bl2_v": "---ssss-sss-ss--ss------------",
+      "firmware-fingerprint-reboot/bl31_v": "---ssss-sss-ss--ss------------",
+      "firmware-fingerprint-reboot/op_tee_version": "---ssss-sss-ss--ss------------",
+      "firmware-fingerprint-reboot/u_boot_20": "---ssss-sss-ss--ss------------",
+      "firmware-fingerprint-reset/bl2_v": "---ssss-sss-ss--ss------------",
+      "firmware-fingerprint-reset/bl31_v": "---ssss-sss-ss--ss------------",
+      "firmware-fingerprint-reset/op_tee_version": "---ssss-sss-ss--ss------------",
+      "firmware-fingerprint-reset/u_boot_20": "---ssss-sss-ss--ss------------",
+      "firmware-fingerprint/bl2_v": "---pppp-ppp-pp--pp------------",
+      "firmware-fingerprint/bl31_v": "---pppp-ppp-pp--pp------------",
+      "firmware-fingerprint/op_tee_version": "---pppp-ppp-pp--pp------------",
+      "firmware-fingerprint/u_boot_20": "---ffff-fff-ff--ff------------",
+      "linux-version/linux_version": "---ssss-sss-ss--ss------------",
+      "u-boot/autoboot": "---ffff-fff-ff--ff------------"
      },
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -91003,13 +90444,13 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "uno-q/spl": {
      "cases": {},
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -91038,42 +90479,42 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "uno-q/stock": {
      "cases": {
-      "cold-poweroff/poweroff": "-----ppp-ppp-pp--p------------",
-      "firmware-fingerprint-cold/u_boot_20": "-----ppp-ppp-pp--ps-----------",
-      "firmware-fingerprint-reboot/u_boot_20": "ppp-pppp-ppp-pp--ps-----------",
-      "firmware-fingerprint-reset/u_boot_20": "ppp-pppp-ppp-pp--ps-----------",
-      "firmware-fingerprint/u_boot_20": "ppp-pppp-ppp-pp--pf-----------",
-      "linux-version/linux_version": "ppp-pppp-ppp-pp--ps-----------",
-      "poweroff/poweroff": "ppp-pppp-ppp-pp--p------------",
-      "reboot/reboot": "ppp-pppp-ppp-pp--p------------",
-      "smoke-after-reboot/linux-next-tag": "ppp-pppp-ppp-pp--p------------",
-      "smoke/cpus-online": "ppp-pppp-ppp-pp--p------------",
-      "smoke/dmesg-errors": "fff-ffff-fff-ff--f------------",
-      "smoke/linux-next-tag": "ppp-pppp-ppp-pp--p------------",
-      "smoke/modules-loaded": "ppp-pppp-ppp-pp--p------------",
-      "smoke/network": "fff-ffff-fff-ff--f------------",
-      "smoke/storage": "ppp-pppp-ppp-pp--p------------",
-      "smoke/usb": "fff-ffff-fff-ff--f------------",
-      "u-boot/autoboot": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/u-boot-prompt": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/u-boot-sync": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/uboot-bdinfo": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/uboot-bootflow": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/uboot-clocks": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/uboot-dm-tree": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/uboot-efi-media": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/uboot-reset": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/uboot-storage": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/uboot-usb": "ppp-pppp-ppp-pp--p------------",
-      "u-boot/uboot-version": "ppp-pppp-ppp-pp--p------------"
+      "cold-poweroff/poweroff": "----ppp-ppp-pp--p-------------",
+      "firmware-fingerprint-cold/u_boot_20": "----ppp-ppp-pp--ps------------",
+      "firmware-fingerprint-reboot/u_boot_20": "pp-pppp-ppp-pp--ps------------",
+      "firmware-fingerprint-reset/u_boot_20": "pp-pppp-ppp-pp--ps------------",
+      "firmware-fingerprint/u_boot_20": "pp-pppp-ppp-pp--pf------------",
+      "linux-version/linux_version": "pp-pppp-ppp-pp--ps------------",
+      "poweroff/poweroff": "pp-pppp-ppp-pp--p-------------",
+      "reboot/reboot": "pp-pppp-ppp-pp--p-------------",
+      "smoke-after-reboot/linux-next-tag": "pp-pppp-ppp-pp--p-------------",
+      "smoke/cpus-online": "pp-pppp-ppp-pp--p-------------",
+      "smoke/dmesg-errors": "ff-ffff-fff-ff--f-------------",
+      "smoke/linux-next-tag": "pp-pppp-ppp-pp--p-------------",
+      "smoke/modules-loaded": "pp-pppp-ppp-pp--p-------------",
+      "smoke/network": "ff-ffff-fff-ff--f-------------",
+      "smoke/storage": "pp-pppp-ppp-pp--p-------------",
+      "smoke/usb": "ff-ffff-fff-ff--f-------------",
+      "u-boot/autoboot": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/u-boot-prompt": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/u-boot-sync": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/uboot-bdinfo": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/uboot-bootflow": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/uboot-clocks": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/uboot-dm-tree": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/uboot-efi-media": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/uboot-reset": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/uboot-storage": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/uboot-usb": "pp-pppp-ppp-pp--p-------------",
+      "u-boot/uboot-version": "pp-pppp-ppp-pp--p-------------"
      },
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -91102,13 +90543,13 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "ventuno-q/open": {
      "cases": {},
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -91137,13 +90578,13 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "ventuno-q/spl": {
      "cases": {},
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -91172,13 +90613,13 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     },
     "ventuno-q/stock": {
      "cases": {},
      "runs": [
-      "ubci-41018953490-1-master",
       "ubci-41179101584-1-master",
       "ubci-41270316696-1-master",
       "ubci-41285545864-1-master",
@@ -91207,7 +90648,8 @@
       "ubci-47794749130-1-master",
       "ubci-48580340358-1-master",
       "ubci-49797021289-1-master",
-      "ubci-50242144753-1-master"
+      "ubci-50242144753-1-master",
+      "ubci-52074397550-1-master"
      ]
     }
    },
@@ -93140,6 +92582,74 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
+     },
+     {
+      "board": "kaanapali-mtp",
+      "boot": "not-run",
+      "boot_chain": [
+       {
+        "origin": "downstream",
+        "stage": "XBL"
+       },
+       {
+        "component": "tf-a bl2",
+        "detail": "internal integration build, pinned image",
+        "origin": "downstream",
+        "stage": "TF-A BL2"
+       },
+       {
+        "component": "tf-a",
+        "detail": "internal integration build, pinned image",
+        "origin": "downstream",
+        "stage": "TF-A BL31"
+       },
+       {
+        "component": "optee",
+        "detail": "internal integration build, pinned image",
+        "origin": "downstream",
+        "stage": "OP-TEE"
+       },
+       {
+        "origin": "none",
+        "stage": "hypervisor"
+       },
+       {
+        "component": "u-boot",
+        "detail": "BL33 in the FIP",
+        "origin": "upstream",
+        "stage": "U-Boot"
+       },
+       {
+        "component": "linux",
+        "detail": "EL2",
+        "origin": "upstream",
+        "stage": "Linux"
+       }
+      ],
+      "boot_stage": "not-reached",
+      "boot_time": null,
+      "boot_url": "",
+      "counts": {
+       "fail": 0,
+       "flaky": 0,
+       "pass": 0,
+       "skip": 0,
+       "unknown": 0
+      },
+      "distance": {},
+      "fingerprint": "ubci-52074397550-1-master-open-kaanapali-mtp",
+      "fragments_missing": [],
+      "gate": "not-run",
+      "job_url": "",
+      "new_fail": 0,
+      "no_spl": null,
+      "queue_position": null,
+      "run": "ubci-52074397550-1-master",
+      "spl_in_flight": [],
+      "stack": "open",
+      "state": "queued",
+      "state_detail": "",
+      "versus": "unknown"
      }
     ],
     "kaanapali-mtp/spl": [
@@ -93949,6 +93459,35 @@
       "no_spl": null,
       "queue_position": null,
       "run": "ubci-50242144753-1-master",
+      "spl_in_flight": [],
+      "stack": "spl",
+      "state": "queued",
+      "state_detail": "",
+      "versus": "unknown"
+     },
+     {
+      "board": "kaanapali-mtp",
+      "boot": "not-run",
+      "boot_chain": [],
+      "boot_stage": "not-reached",
+      "boot_time": null,
+      "boot_url": "",
+      "counts": {
+       "fail": 0,
+       "flaky": 0,
+       "pass": 0,
+       "skip": 0,
+       "unknown": 0
+      },
+      "distance": {},
+      "fingerprint": "ubci-52074397550-1-master-spl-kaanapali-mtp",
+      "fragments_missing": [],
+      "gate": "not-run",
+      "job_url": "",
+      "new_fail": 0,
+      "no_spl": null,
+      "queue_position": null,
+      "run": "ubci-52074397550-1-master",
       "spl_in_flight": [],
       "stack": "spl",
       "state": "queued",
@@ -94768,50 +94307,11 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "lemans-evk/open": [
+     },
      {
-      "board": "lemans-evk",
+      "board": "kaanapali-mtp",
       "boot": "not-run",
-      "boot_chain": [
-       {
-        "origin": "downstream",
-        "stage": "XBL"
-       },
-       {
-        "component": "u-boot spl",
-        "detail": "pre-built, not from a public commit",
-        "origin": "downstream",
-        "stage": "U-Boot SPL"
-       },
-       {
-        "component": "tf-a",
-        "origin": "upstream",
-        "stage": "TF-A BL31"
-       },
-       {
-        "component": "optee",
-        "origin": "upstream",
-        "stage": "OP-TEE"
-       },
-       {
-        "origin": "none",
-        "stage": "hypervisor"
-       },
-       {
-        "component": "u-boot",
-        "detail": "in the SPL FIT",
-        "origin": "upstream",
-        "stage": "U-Boot"
-       },
-       {
-        "component": "linux",
-        "detail": "EL2",
-        "origin": "upstream",
-        "stage": "Linux"
-       }
-      ],
+      "boot_chain": [],
       "boot_stage": "not-reached",
       "boot_time": null,
       "boot_url": "",
@@ -94822,24 +94322,23 @@
        "skip": 0,
        "unknown": 0
       },
-      "distance": {
-       "optee": 74,
-       "tf-a": 78
-      },
-      "fingerprint": "ubci-41018953490-1-master-open-lemans-evk",
+      "distance": {},
+      "fingerprint": "ubci-52074397550-1-master-stock-kaanapali-mtp",
       "fragments_missing": [],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
       "no_spl": null,
       "queue_position": null,
-      "run": "ubci-41018953490-1-master",
+      "run": "ubci-52074397550-1-master",
       "spl_in_flight": [],
-      "stack": "open",
-      "state": "skipped",
-      "state_detail": "BL2 pin not available: PIN_BL2_LEMANS_EVK is not set",
+      "stack": "stock",
+      "state": "queued",
+      "state_detail": "",
       "versus": "unknown"
-     },
+     }
+    ],
+    "lemans-evk/open": [
      {
       "board": "lemans-evk",
       "boot": "not-run",
@@ -96913,9 +96412,7 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "lemans-evk/spl": [
+     },
      {
       "board": "lemans-evk",
       "boot": "not-run",
@@ -96925,10 +96422,9 @@
         "stage": "XBL"
        },
        {
-        "component": "u-boot spl",
-        "detail": "from the tree under test, in place of tz",
+        "component": "tf-a bl2",
         "origin": "upstream",
-        "stage": "U-Boot SPL"
+        "stage": "TF-A BL2"
        },
        {
         "component": "tf-a",
@@ -96946,7 +96442,7 @@
        },
        {
         "component": "u-boot",
-        "detail": "in the SPL FIT",
+        "detail": "BL33 in the FIP",
         "origin": "upstream",
         "stage": "U-Boot"
        },
@@ -96968,60 +96464,25 @@
        "unknown": 0
       },
       "distance": {
-       "optee": 74,
-       "tf-a": 78
+       "optee": 93,
+       "tf-a": 99
       },
-      "fingerprint": "ubci-41018953490-1-master-spl-lemans-evk",
+      "fingerprint": "ubci-52074397550-1-master-open-lemans-evk",
       "fragments_missing": [],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
-      "no_spl": "upstream",
+      "no_spl": null,
       "queue_position": null,
-      "run": "ubci-41018953490-1-master",
-      "spl_in_flight": [
-       {
-        "link": "https://lore.kernel.org/r/20260928-spl-lemans-v4-0-007635cc4667@oss.qualcomm.com",
-        "message_id": "20260928-spl-lemans-v4-0-007635cc4667@oss.qualcomm.com",
-        "title": "Enable U-Boot SPL support for Lemans EVK",
-        "version": 4
-       },
-       {
-        "link": "https://lore.kernel.org/r/20261005-spl-v10-0-c4ca29bf27ed@oss.qualcomm.com",
-        "message_id": "20261005-spl-v10-0-c4ca29bf27ed@oss.qualcomm.com",
-        "title": "Qualcomm IPQ5210 SoC bringup (mach-snapdragon SPL)",
-        "version": 10
-       },
-       {
-        "link": "https://lore.kernel.org/r/20261019-spl_ufs-v4-0-61432d0b258c@oss.qualcomm.com",
-        "message_id": "20261019-spl_ufs-v4-0-61432d0b258c@oss.qualcomm.com",
-        "title": "spl: ufs: add UFS boot support for Qualcomm Snapdragon in SPL",
-        "version": 4
-       },
-       {
-        "link": "https://lore.kernel.org/r/20261019-spl_qcom_phase-v1-0-2d8f7a1e6730@oss.qualcomm.com",
-        "message_id": "20261019-spl_qcom_phase-v1-0-2d8f7a1e6730@oss.qualcomm.com",
-        "title": "spl: qcom: make Qualcomm drivers buildable in SPL",
-        "version": 1
-       },
-       {
-        "link": "https://lore.kernel.org/r/20261009181252.2334254-1-aswin.murugan@oss.qualcomm.com",
-        "message_id": "20261009181252.2334254-1-aswin.murugan@oss.qualcomm.com",
-        "title": "qcom: Add NVMEM bitfield support and reboot-mode",
-        "version": 5
-       },
-       {
-        "link": "https://lore.kernel.org/r/20261005060628.595146-1-aswin.murugan@oss.qualcomm.com",
-        "message_id": "20261005060628.595146-1-aswin.murugan@oss.qualcomm.com",
-        "title": "mach-snapdragon: fix OP-TEE SPL link failure",
-        "version": 1
-       }
-      ],
-      "stack": "spl",
-      "state": "skipped",
-      "state_detail": "no upstream SPL: qcom_lemans_spl_defconfig not in the tree; in flight: Enable U-Boot SPL support for Lemans EVK v4 <20260928-spl-lemans-v4-0-007635cc4667@oss.qualcomm.com>; Qualcomm IPQ5210 SoC bringup (mach-snapdragon SPL) v10 <20261005-spl-v10-0-c4ca29bf27ed@oss.qualcomm.com>; spl: ufs: add UFS boot support for Qualcomm Snapdragon in SPL v4 <20261019-spl_ufs-v4-0-61432d0b258c@oss.qualcomm.com>; spl: qcom: make Qualcomm drivers buildable in SPL v1 <20261019-spl_qcom_phase-v1-0-2d8f7a1e6730@oss.qualcomm.com>; qcom: Add NVMEM bitfield support and reboot-mode v5 <20261009181252.2334254-1-aswin.murugan@oss.qualcomm.com>; mach-snapdragon: fix OP-TEE SPL link failure v1 <20261005060628.595146-1-aswin.murugan@oss.qualcomm.com>",
+      "run": "ubci-52074397550-1-master",
+      "spl_in_flight": [],
+      "stack": "open",
+      "state": "queued",
+      "state_detail": "",
       "versus": "unknown"
-     },
+     }
+    ],
+    "lemans-evk/spl": [
      {
       "board": "lemans-evk",
       "boot": "not-run",
@@ -100095,71 +99556,115 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "lemans-evk/stock": [
+     },
      {
       "board": "lemans-evk",
-      "boot": "fail",
+      "boot": "not-run",
       "boot_chain": [
        {
         "origin": "downstream",
         "stage": "XBL"
        },
        {
-        "origin": "downstream",
-        "stage": "TZ (QTEE)"
+        "component": "u-boot spl",
+        "detail": "from the tree under test, in place of tz",
+        "origin": "upstream",
+        "stage": "U-Boot SPL"
        },
        {
-        "origin": "downstream",
-        "stage": "hypervisor (Gunyah)"
+        "component": "tf-a",
+        "origin": "upstream",
+        "stage": "TF-A BL31"
+       },
+       {
+        "component": "optee",
+        "origin": "upstream",
+        "stage": "OP-TEE"
+       },
+       {
+        "origin": "none",
+        "stage": "hypervisor"
        },
        {
         "component": "u-boot",
-        "detail": "in place of UEFI",
+        "detail": "in the SPL FIT",
         "origin": "upstream",
         "stage": "U-Boot"
        },
        {
         "component": "linux",
+        "detail": "EL2",
         "origin": "upstream",
         "stage": "Linux"
        }
       ],
-      "boot_stage": "nothing-booted",
-      "boot_time": {
-       "compared_stage": "uboot",
-       "delta": 0.003,
-       "kind": "warm-reset",
-       "last_stage": "uboot",
-       "linux": null,
-       "linux_replayed": false,
-       "threshold": 0.02,
-       "verdict": "same"
-      },
-      "boot_url": "https://lava.infra.foundries.io/scheduler/job/525957#L1367",
+      "boot_stage": "not-reached",
+      "boot_time": null,
+      "boot_url": "",
       "counts": {
-       "fail": 3,
+       "fail": 0,
        "flaky": 0,
-       "pass": 12,
-       "skip": 1,
+       "pass": 0,
+       "skip": 0,
        "unknown": 0
       },
-      "distance": {},
-      "fingerprint": "ubci-41018953490-1-master-stock-lemans-evk",
+      "distance": {
+       "optee": 93,
+       "tf-a": 99
+      },
+      "fingerprint": "ubci-52074397550-1-master-spl-lemans-evk",
       "fragments_missing": [],
-      "gate": "pass",
-      "job_url": "https://lava.infra.foundries.io/scheduler/job/525957",
+      "gate": "not-run",
+      "job_url": "",
       "new_fail": 0,
       "no_spl": null,
       "queue_position": null,
-      "run": "ubci-41018953490-1-master",
-      "spl_in_flight": [],
-      "stack": "stock",
-      "state": "done",
-      "state_detail": "LAVA job incomplete",
-      "versus": "upstream-gap"
-     },
+      "run": "ubci-52074397550-1-master",
+      "spl_in_flight": [
+       {
+        "link": "https://lore.kernel.org/r/20260928-spl-lemans-v4-0-007635cc4667@oss.qualcomm.com",
+        "message_id": "20260928-spl-lemans-v4-0-007635cc4667@oss.qualcomm.com",
+        "title": "Enable U-Boot SPL support for Lemans EVK",
+        "version": 4
+       },
+       {
+        "link": "https://lore.kernel.org/r/20261005-spl-v10-0-c4ca29bf27ed@oss.qualcomm.com",
+        "message_id": "20261005-spl-v10-0-c4ca29bf27ed@oss.qualcomm.com",
+        "title": "Qualcomm IPQ5210 SoC bringup (mach-snapdragon SPL)",
+        "version": 10
+       },
+       {
+        "link": "https://lore.kernel.org/r/20261019-spl_ufs-v4-0-61432d0b258c@oss.qualcomm.com",
+        "message_id": "20261019-spl_ufs-v4-0-61432d0b258c@oss.qualcomm.com",
+        "title": "spl: ufs: add UFS boot support for Qualcomm Snapdragon in SPL",
+        "version": 4
+       },
+       {
+        "link": "https://lore.kernel.org/r/20261019-spl_qcom_phase-v1-0-2d8f7a1e6730@oss.qualcomm.com",
+        "message_id": "20261019-spl_qcom_phase-v1-0-2d8f7a1e6730@oss.qualcomm.com",
+        "title": "spl: qcom: make Qualcomm drivers buildable in SPL",
+        "version": 1
+       },
+       {
+        "link": "https://lore.kernel.org/r/20261009181252.2334254-1-aswin.murugan@oss.qualcomm.com",
+        "message_id": "20261009181252.2334254-1-aswin.murugan@oss.qualcomm.com",
+        "title": "qcom: Add NVMEM bitfield support and reboot-mode",
+        "version": 5
+       },
+       {
+        "link": "https://lore.kernel.org/r/20261005060628.595146-1-aswin.murugan@oss.qualcomm.com",
+        "message_id": "20261005060628.595146-1-aswin.murugan@oss.qualcomm.com",
+        "title": "mach-snapdragon: fix OP-TEE SPL link failure",
+        "version": 1
+       }
+      ],
+      "stack": "spl",
+      "state": "queued",
+      "state_detail": "",
+      "versus": "unknown"
+     }
+    ],
+    "lemans-evk/stock": [
      {
       "board": "lemans-evk",
       "boot": "fail",
@@ -101804,11 +101309,9 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "qcs615-ride/open": [
+     },
      {
-      "board": "qcs615-ride",
+      "board": "lemans-evk",
       "boot": "not-run",
       "boot_chain": [
        {
@@ -101816,33 +101319,21 @@
         "stage": "XBL"
        },
        {
-        "component": "tf-a bl2",
-        "origin": "upstream",
-        "stage": "TF-A BL2"
+        "origin": "downstream",
+        "stage": "TZ (QTEE)"
        },
        {
-        "component": "tf-a",
-        "origin": "upstream",
-        "stage": "TF-A BL31"
-       },
-       {
-        "component": "optee",
-        "origin": "upstream",
-        "stage": "OP-TEE"
-       },
-       {
-        "origin": "none",
-        "stage": "hypervisor"
+        "origin": "downstream",
+        "stage": "hypervisor (Gunyah)"
        },
        {
         "component": "u-boot",
-        "detail": "BL33 in the FIP",
+        "detail": "in place of UEFI",
         "origin": "upstream",
         "stage": "U-Boot"
        },
        {
         "component": "linux",
-        "detail": "EL2",
         "origin": "upstream",
         "stage": "Linux"
        }
@@ -101858,20 +101349,22 @@
        "unknown": 0
       },
       "distance": {},
-      "fingerprint": "ubci-41018953490-1-master-open-qcs615-ride",
+      "fingerprint": "ubci-52074397550-1-master-stock-lemans-evk",
       "fragments_missing": [],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
       "no_spl": null,
       "queue_position": null,
-      "run": "ubci-41018953490-1-master",
+      "run": "ubci-52074397550-1-master",
       "spl_in_flight": [],
-      "stack": "open",
-      "state": "skipped",
-      "state_detail": "open-stack pin not public yet: tf-a f2b3d43e002c (gated qcom/integration snapshot, not pushed yet)",
+      "stack": "stock",
+      "state": "queued",
+      "state_detail": "",
       "versus": "unknown"
-     },
+     }
+    ],
+    "qcs615-ride/open": [
      {
       "board": "qcs615-ride",
       "boot": "not-run",
@@ -103936,13 +103429,47 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "qcs615-ride/spl": [
+     },
      {
       "board": "qcs615-ride",
       "boot": "not-run",
-      "boot_chain": [],
+      "boot_chain": [
+       {
+        "origin": "downstream",
+        "stage": "XBL"
+       },
+       {
+        "component": "tf-a bl2",
+        "origin": "upstream",
+        "stage": "TF-A BL2"
+       },
+       {
+        "component": "tf-a",
+        "origin": "upstream",
+        "stage": "TF-A BL31"
+       },
+       {
+        "component": "optee",
+        "origin": "upstream",
+        "stage": "OP-TEE"
+       },
+       {
+        "origin": "none",
+        "stage": "hypervisor"
+       },
+       {
+        "component": "u-boot",
+        "detail": "BL33 in the FIP",
+        "origin": "upstream",
+        "stage": "U-Boot"
+       },
+       {
+        "component": "linux",
+        "detail": "EL2",
+        "origin": "upstream",
+        "stage": "Linux"
+       }
+      ],
       "boot_stage": "not-reached",
       "boot_time": null,
       "boot_url": "",
@@ -103953,21 +103480,26 @@
        "skip": 0,
        "unknown": 0
       },
-      "distance": {},
-      "fingerprint": "ubci-41018953490-1-master-spl-qcs615-ride",
+      "distance": {
+       "optee": 93,
+       "tf-a": 99
+      },
+      "fingerprint": "ubci-52074397550-1-master-open-qcs615-ride",
       "fragments_missing": [],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
-      "no_spl": "board",
+      "no_spl": null,
       "queue_position": null,
-      "run": "ubci-41018953490-1-master",
+      "run": "ubci-52074397550-1-master",
       "spl_in_flight": [],
-      "stack": "spl",
-      "state": "skipped",
-      "state_detail": "no SPL stack for this board: no SPL in flight for this board",
+      "stack": "open",
+      "state": "queued",
+      "state_detail": "",
       "versus": "unknown"
-     },
+     }
+    ],
+    "qcs615-ride/spl": [
      {
       "board": "qcs615-ride",
       "boot": "not-run",
@@ -104808,37 +104340,11 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "qcs615-ride/stock": [
+     },
      {
       "board": "qcs615-ride",
       "boot": "not-run",
-      "boot_chain": [
-       {
-        "origin": "downstream",
-        "stage": "XBL"
-       },
-       {
-        "origin": "downstream",
-        "stage": "TZ (QTEE)"
-       },
-       {
-        "origin": "downstream",
-        "stage": "hypervisor (Gunyah)"
-       },
-       {
-        "component": "u-boot",
-        "detail": "in place of UEFI",
-        "origin": "upstream",
-        "stage": "U-Boot"
-       },
-       {
-        "component": "linux",
-        "origin": "upstream",
-        "stage": "Linux"
-       }
-      ],
+      "boot_chain": [],
       "boot_stage": "not-reached",
       "boot_time": null,
       "boot_url": "",
@@ -104850,20 +104356,22 @@
        "unknown": 0
       },
       "distance": {},
-      "fingerprint": "ubci-41018953490-1-master-stock-qcs615-ride",
+      "fingerprint": "ubci-52074397550-1-master-spl-qcs615-ride",
       "fragments_missing": [],
       "gate": "not-run",
-      "job_url": "https://lava.infra.foundries.io/scheduler/job/525956",
+      "job_url": "",
       "new_fail": 0,
       "no_spl": null,
-      "queue_position": 8,
-      "run": "ubci-41018953490-1-master",
+      "queue_position": null,
+      "run": "ubci-52074397550-1-master",
       "spl_in_flight": [],
-      "stack": "stock",
+      "stack": "spl",
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     },
+     }
+    ],
+    "qcs615-ride/stock": [
      {
       "board": "qcs615-ride",
       "boot": "fail",
@@ -106490,86 +105998,62 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "rb3gen2/open": [
+     },
      {
-      "board": "rb3gen2",
-      "boot": "pass",
+      "board": "qcs615-ride",
+      "boot": "not-run",
       "boot_chain": [
        {
         "origin": "downstream",
         "stage": "XBL"
        },
        {
-        "component": "tf-a bl2",
-        "origin": "upstream",
-        "stage": "TF-A BL2"
+        "origin": "downstream",
+        "stage": "TZ (QTEE)"
        },
        {
-        "component": "tf-a",
-        "origin": "upstream",
-        "stage": "TF-A BL31"
-       },
-       {
-        "component": "optee",
-        "origin": "upstream",
-        "stage": "OP-TEE"
-       },
-       {
-        "origin": "none",
-        "stage": "hypervisor"
+        "origin": "downstream",
+        "stage": "hypervisor (Gunyah)"
        },
        {
         "component": "u-boot",
-        "detail": "BL33 in the FIP",
+        "detail": "in place of UEFI",
         "origin": "upstream",
         "stage": "U-Boot"
        },
        {
         "component": "linux",
-        "detail": "EL2",
         "origin": "upstream",
         "stage": "Linux"
        }
       ],
-      "boot_stage": "login",
-      "boot_time": {
-       "compared_stage": "linux",
-       "delta": 0.0,
-       "kind": "warm-reset",
-       "last_stage": "login",
-       "linux": 4.956,
-       "linux_replayed": false,
-       "threshold": 0.101,
-       "verdict": "same"
-      },
-      "boot_url": "https://lava.infra.foundries.io/scheduler/job/525959#L2900",
+      "boot_stage": "not-reached",
+      "boot_time": null,
+      "boot_url": "",
       "counts": {
-       "fail": 2,
+       "fail": 0,
        "flaky": 0,
-       "pass": 32,
-       "skip": 1,
+       "pass": 0,
+       "skip": 0,
        "unknown": 0
       },
-      "distance": {
-       "optee": 0,
-       "tf-a": 10
-      },
-      "fingerprint": "ubci-41018953490-1-master-open-rb3gen2",
+      "distance": {},
+      "fingerprint": "ubci-52074397550-1-master-stock-qcs615-ride",
       "fragments_missing": [],
-      "gate": "pass",
-      "job_url": "https://lava.infra.foundries.io/scheduler/job/525959",
+      "gate": "not-run",
+      "job_url": "",
       "new_fail": 0,
       "no_spl": null,
       "queue_position": null,
-      "run": "ubci-41018953490-1-master",
+      "run": "ubci-52074397550-1-master",
       "spl_in_flight": [],
-      "stack": "open",
-      "state": "done",
+      "stack": "stock",
+      "state": "queued",
       "state_detail": "",
-      "versus": "same"
-     },
+      "versus": "unknown"
+     }
+    ],
+    "rb3gen2/open": [
      {
       "board": "rb3gen2",
       "boot": "pass",
@@ -108649,13 +108133,47 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "rb3gen2/spl": [
+     },
      {
       "board": "rb3gen2",
       "boot": "not-run",
-      "boot_chain": [],
+      "boot_chain": [
+       {
+        "origin": "downstream",
+        "stage": "XBL"
+       },
+       {
+        "component": "tf-a bl2",
+        "origin": "upstream",
+        "stage": "TF-A BL2"
+       },
+       {
+        "component": "tf-a",
+        "origin": "upstream",
+        "stage": "TF-A BL31"
+       },
+       {
+        "component": "optee",
+        "origin": "upstream",
+        "stage": "OP-TEE"
+       },
+       {
+        "origin": "none",
+        "stage": "hypervisor"
+       },
+       {
+        "component": "u-boot",
+        "detail": "BL33 in the FIP",
+        "origin": "upstream",
+        "stage": "U-Boot"
+       },
+       {
+        "component": "linux",
+        "detail": "EL2",
+        "origin": "upstream",
+        "stage": "Linux"
+       }
+      ],
       "boot_stage": "not-reached",
       "boot_time": null,
       "boot_url": "",
@@ -108666,21 +108184,26 @@
        "skip": 0,
        "unknown": 0
       },
-      "distance": {},
-      "fingerprint": "ubci-41018953490-1-master-spl-rb3gen2",
+      "distance": {
+       "optee": 93,
+       "tf-a": 99
+      },
+      "fingerprint": "ubci-52074397550-1-master-open-rb3gen2",
       "fragments_missing": [],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
-      "no_spl": "board",
+      "no_spl": null,
       "queue_position": null,
-      "run": "ubci-41018953490-1-master",
+      "run": "ubci-52074397550-1-master",
       "spl_in_flight": [],
-      "stack": "spl",
-      "state": "skipped",
-      "state_detail": "no SPL stack for this board: no SPL in flight for this board",
+      "stack": "open",
+      "state": "queued",
+      "state_detail": "",
       "versus": "unknown"
-     },
+     }
+    ],
+    "rb3gen2/spl": [
      {
       "board": "rb3gen2",
       "boot": "not-run",
@@ -109521,71 +109044,38 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "rb3gen2/stock": [
+     },
      {
       "board": "rb3gen2",
-      "boot": "pass",
-      "boot_chain": [
-       {
-        "origin": "downstream",
-        "stage": "XBL"
-       },
-       {
-        "origin": "downstream",
-        "stage": "TZ (QTEE)"
-       },
-       {
-        "origin": "downstream",
-        "stage": "hypervisor (Gunyah)"
-       },
-       {
-        "component": "u-boot",
-        "detail": "in place of UEFI",
-        "origin": "upstream",
-        "stage": "U-Boot"
-       },
-       {
-        "component": "linux",
-        "origin": "upstream",
-        "stage": "Linux"
-       }
-      ],
-      "boot_stage": "login",
-      "boot_time": {
-       "compared_stage": "linux",
-       "delta": 0.032,
-       "kind": "warm-reset",
-       "last_stage": "login",
-       "linux": 4.828,
-       "linux_replayed": false,
-       "threshold": 0.091,
-       "verdict": "same"
-      },
-      "boot_url": "https://lava.infra.foundries.io/scheduler/job/525954#L2860",
+      "boot": "not-run",
+      "boot_chain": [],
+      "boot_stage": "not-reached",
+      "boot_time": null,
+      "boot_url": "",
       "counts": {
-       "fail": 2,
+       "fail": 0,
        "flaky": 0,
-       "pass": 23,
-       "skip": 1,
+       "pass": 0,
+       "skip": 0,
        "unknown": 0
       },
       "distance": {},
-      "fingerprint": "ubci-41018953490-1-master-stock-rb3gen2",
+      "fingerprint": "ubci-52074397550-1-master-spl-rb3gen2",
       "fragments_missing": [],
-      "gate": "pass",
-      "job_url": "https://lava.infra.foundries.io/scheduler/job/525954",
+      "gate": "not-run",
+      "job_url": "",
       "new_fail": 0,
       "no_spl": null,
       "queue_position": null,
-      "run": "ubci-41018953490-1-master",
+      "run": "ubci-52074397550-1-master",
       "spl_in_flight": [],
-      "stack": "stock",
-      "state": "done",
+      "stack": "spl",
+      "state": "queued",
       "state_detail": "",
-      "versus": "same"
-     },
+      "versus": "unknown"
+     }
+    ],
+    "rb3gen2/stock": [
      {
       "board": "rb3gen2",
       "boot": "pass",
@@ -111230,13 +110720,35 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "shikra-iqs-evk/open": [
+     },
      {
-      "board": "shikra-iqs-evk",
+      "board": "rb3gen2",
       "boot": "not-run",
-      "boot_chain": [],
+      "boot_chain": [
+       {
+        "origin": "downstream",
+        "stage": "XBL"
+       },
+       {
+        "origin": "downstream",
+        "stage": "TZ (QTEE)"
+       },
+       {
+        "origin": "downstream",
+        "stage": "hypervisor (Gunyah)"
+       },
+       {
+        "component": "u-boot",
+        "detail": "in place of UEFI",
+        "origin": "upstream",
+        "stage": "U-Boot"
+       },
+       {
+        "component": "linux",
+        "origin": "upstream",
+        "stage": "Linux"
+       }
+      ],
       "boot_stage": "not-reached",
       "boot_time": null,
       "boot_url": "",
@@ -111248,20 +110760,22 @@
        "unknown": 0
       },
       "distance": {},
-      "fingerprint": "ubci-41018953490-1-master-open-shikra-iqs-evk",
+      "fingerprint": "ubci-52074397550-1-master-stock-rb3gen2",
       "fragments_missing": [],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
       "no_spl": null,
       "queue_position": null,
-      "run": "ubci-41018953490-1-master",
+      "run": "ubci-52074397550-1-master",
       "spl_in_flight": [],
-      "stack": "open",
-      "state": "skipped",
-      "state_detail": "no open stack for this board: the Shikra open stack boots through U-Boot SPL (the spl stack): TF-A shikra_evk builds BL31 only, there is no BL2 for a FIP flow",
+      "stack": "stock",
+      "state": "queued",
+      "state_detail": "",
       "versus": "unknown"
-     },
+     }
+    ],
+    "shikra-iqs-evk/open": [
      {
       "board": "shikra-iqs-evk",
       "boot": "not-run",
@@ -112102,9 +111616,7 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "shikra-iqs-evk/spl": [
+     },
      {
       "board": "shikra-iqs-evk",
       "boot": "not-run",
@@ -112120,81 +111632,22 @@
        "unknown": 0
       },
       "distance": {},
-      "fingerprint": "ubci-41018953490-1-master-spl-shikra-iqs-evk",
+      "fingerprint": "ubci-52074397550-1-master-open-shikra-iqs-evk",
       "fragments_missing": [],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
-      "no_spl": "board",
+      "no_spl": null,
       "queue_position": null,
-      "run": "ubci-41018953490-1-master",
-      "spl_in_flight": [
-       {
-        "link": "https://lore.kernel.org/r/20261021160916.3894471-1-aswin.murugan@oss.qualcomm.com",
-        "message_id": "20261021160916.3894471-1-aswin.murugan@oss.qualcomm.com",
-        "title": "Initial Shikra SoC support",
-        "version": 4
-       },
-       {
-        "link": "https://lore.kernel.org/r/20260902170559.3225833-1-aswin.murugan@oss.qualcomm.com",
-        "message_id": "20260902170559.3225833-1-aswin.murugan@oss.qualcomm.com",
-        "title": "Enable HS200/HS400 eMMC modes on Qualcomm",
-        "version": 2
-       },
-       {
-        "link": "https://lore.kernel.org/r/20261005-ipq5210-v3-0-e0ec14fb5796@oss.qualcomm.com",
-        "message_id": "20261005-ipq5210-v3-0-e0ec14fb5796@oss.qualcomm.com",
-        "title": "tools: qcom: mkmbn: ipq5210 and multi-elf",
-        "version": 3
-       },
-       {
-        "link": "https://lore.kernel.org/r/20261005-spl-v10-0-c4ca29bf27ed@oss.qualcomm.com",
-        "message_id": "20261005-spl-v10-0-c4ca29bf27ed@oss.qualcomm.com",
-        "title": "Qualcomm IPQ5210 SoC bringup (mach-snapdragon SPL)",
-        "version": 10
-       },
-       {
-        "link": "https://lore.kernel.org/r/20261019-spl_qcom_phase-v1-0-2d8f7a1e6730@oss.qualcomm.com",
-        "message_id": "20261019-spl_qcom_phase-v1-0-2d8f7a1e6730@oss.qualcomm.com",
-        "title": "spl: qcom: make Qualcomm drivers buildable in SPL",
-        "version": 1
-       },
-       {
-        "link": "https://lore.kernel.org/r/20261013053244.2954876-1-abhilash.v@oss.qualcomm.com",
-        "message_id": "20261013053244.2954876-1-abhilash.v@oss.qualcomm.com",
-        "title": "qcom: shikra: add eMMC SPL boot support",
-        "version": 2
-       },
-       {
-        "link": "https://lore.kernel.org/r/20261013053517.2955571-1-abhilash.v@oss.qualcomm.com",
-        "message_id": "20261013053517.2955571-1-abhilash.v@oss.qualcomm.com",
-        "title": "qcom: shikra: SPL SD card boot",
-        "version": 2
-       },
-       {
-        "link": "https://lore.kernel.org/r/20261023084019.3722376-1-abhilash.v@oss.qualcomm.com",
-        "message_id": "20261023084019.3722376-1-abhilash.v@oss.qualcomm.com",
-        "title": "qcom: spl: enable CDT for shikra",
-        "version": 2
-       },
-       {
-        "link": "https://lore.kernel.org/r/20261021102602.3815107-1-kr.sowmiya@oss.qualcomm.com",
-        "message_id": "20261021102602.3815107-1-kr.sowmiya@oss.qualcomm.com",
-        "title": "DDR training for Shikra SPL",
-        "version": 1
-       },
-       {
-        "link": "https://lore.kernel.org/r/20261005060628.595146-1-aswin.murugan@oss.qualcomm.com",
-        "message_id": "20261005060628.595146-1-aswin.murugan@oss.qualcomm.com",
-        "title": "mach-snapdragon: fix OP-TEE SPL link failure",
-        "version": 1
-       }
-      ],
-      "stack": "spl",
-      "state": "skipped",
-      "state_detail": "no SPL stack for this board: no posted Shikra SPL enablement (defconfig, config fragment or Kconfig select); no posted FIT template (the CI carries its own, ubci/fit.py); in flight: Initial Shikra SoC support v4 <20261021160916.3894471-1-aswin.murugan@oss.qualcomm.com>; Enable HS200/HS400 eMMC modes on Qualcomm v2 <20260902170559.3225833-1-aswin.murugan@oss.qualcomm.com>; tools: qcom: mkmbn: ipq5210 and multi-elf v3 <20261005-ipq5210-v3-0-e0ec14fb5796@oss.qualcomm.com>; Qualcomm IPQ5210 SoC bringup (mach-snapdragon SPL) v10 <20261005-spl-v10-0-c4ca29bf27ed@oss.qualcomm.com>; spl: qcom: make Qualcomm drivers buildable in SPL v1 <20261019-spl_qcom_phase-v1-0-2d8f7a1e6730@oss.qualcomm.com>; qcom: shikra: add eMMC SPL boot support v2 <20261013053244.2954876-1-abhilash.v@oss.qualcomm.com>; qcom: shikra: SPL SD card boot v2 <20261013053517.2955571-1-abhilash.v@oss.qualcomm.com>; qcom: spl: enable CDT for shikra v2 <20261023084019.3722376-1-abhilash.v@oss.qualcomm.com>; DDR training for Shikra SPL v1 <20261021102602.3815107-1-kr.sowmiya@oss.qualcomm.com>; mach-snapdragon: fix OP-TEE SPL link failure v1 <20261005060628.595146-1-aswin.murugan@oss.qualcomm.com>",
+      "run": "ubci-52074397550-1-master",
+      "spl_in_flight": [],
+      "stack": "open",
+      "state": "queued",
+      "state_detail": "",
       "versus": "unknown"
-     },
+     }
+    ],
+    "shikra-iqs-evk/spl": [
      {
       "board": "shikra-iqs-evk",
       "boot": "not-run",
@@ -114804,37 +114257,11 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "shikra-iqs-evk/stock": [
+     },
      {
       "board": "shikra-iqs-evk",
       "boot": "not-run",
-      "boot_chain": [
-       {
-        "origin": "downstream",
-        "stage": "XBL"
-       },
-       {
-        "origin": "downstream",
-        "stage": "TZ (QTEE)"
-       },
-       {
-        "origin": "downstream",
-        "stage": "hypervisor (Gunyah)"
-       },
-       {
-        "component": "u-boot",
-        "detail": "in place of UEFI",
-        "origin": "upstream",
-        "stage": "U-Boot"
-       },
-       {
-        "component": "linux",
-        "origin": "upstream",
-        "stage": "Linux"
-       }
-      ],
+      "boot_chain": [],
       "boot_stage": "not-reached",
       "boot_time": null,
       "boot_url": "",
@@ -114846,20 +114273,83 @@
        "unknown": 0
       },
       "distance": {},
-      "fingerprint": "ubci-41018953490-1-master-stock-shikra-iqs-evk",
+      "fingerprint": "ubci-52074397550-1-master-spl-shikra-iqs-evk",
       "fragments_missing": [],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
       "no_spl": null,
       "queue_position": null,
-      "run": "ubci-41018953490-1-master",
-      "spl_in_flight": [],
-      "stack": "stock",
-      "state": "skipped",
-      "state_detail": "board not in this base: no qcom/shikra-iqs-evk device tree",
+      "run": "ubci-52074397550-1-master",
+      "spl_in_flight": [
+       {
+        "link": "https://lore.kernel.org/r/20261021160916.3894471-1-aswin.murugan@oss.qualcomm.com",
+        "message_id": "20261021160916.3894471-1-aswin.murugan@oss.qualcomm.com",
+        "title": "Initial Shikra SoC support",
+        "version": 4
+       },
+       {
+        "link": "https://lore.kernel.org/r/20260902170559.3225833-1-aswin.murugan@oss.qualcomm.com",
+        "message_id": "20260902170559.3225833-1-aswin.murugan@oss.qualcomm.com",
+        "title": "Enable HS200/HS400 eMMC modes on Qualcomm",
+        "version": 2
+       },
+       {
+        "link": "https://lore.kernel.org/r/20261005-ipq5210-v3-0-e0ec14fb5796@oss.qualcomm.com",
+        "message_id": "20261005-ipq5210-v3-0-e0ec14fb5796@oss.qualcomm.com",
+        "title": "tools: qcom: mkmbn: ipq5210 and multi-elf",
+        "version": 3
+       },
+       {
+        "link": "https://lore.kernel.org/r/20261005-spl-v10-0-c4ca29bf27ed@oss.qualcomm.com",
+        "message_id": "20261005-spl-v10-0-c4ca29bf27ed@oss.qualcomm.com",
+        "title": "Qualcomm IPQ5210 SoC bringup (mach-snapdragon SPL)",
+        "version": 10
+       },
+       {
+        "link": "https://lore.kernel.org/r/20261019-spl_qcom_phase-v1-0-2d8f7a1e6730@oss.qualcomm.com",
+        "message_id": "20261019-spl_qcom_phase-v1-0-2d8f7a1e6730@oss.qualcomm.com",
+        "title": "spl: qcom: make Qualcomm drivers buildable in SPL",
+        "version": 1
+       },
+       {
+        "link": "https://lore.kernel.org/r/20261013053244.2954876-1-abhilash.v@oss.qualcomm.com",
+        "message_id": "20261013053244.2954876-1-abhilash.v@oss.qualcomm.com",
+        "title": "qcom: shikra: add eMMC SPL boot support",
+        "version": 2
+       },
+       {
+        "link": "https://lore.kernel.org/r/20261013053517.2955571-1-abhilash.v@oss.qualcomm.com",
+        "message_id": "20261013053517.2955571-1-abhilash.v@oss.qualcomm.com",
+        "title": "qcom: shikra: SPL SD card boot",
+        "version": 2
+       },
+       {
+        "link": "https://lore.kernel.org/r/20261023084019.3722376-1-abhilash.v@oss.qualcomm.com",
+        "message_id": "20261023084019.3722376-1-abhilash.v@oss.qualcomm.com",
+        "title": "qcom: spl: enable CDT for shikra",
+        "version": 2
+       },
+       {
+        "link": "https://lore.kernel.org/r/20261021102602.3815107-1-kr.sowmiya@oss.qualcomm.com",
+        "message_id": "20261021102602.3815107-1-kr.sowmiya@oss.qualcomm.com",
+        "title": "DDR training for Shikra SPL",
+        "version": 1
+       },
+       {
+        "link": "https://lore.kernel.org/r/20261005060628.595146-1-aswin.murugan@oss.qualcomm.com",
+        "message_id": "20261005060628.595146-1-aswin.murugan@oss.qualcomm.com",
+        "title": "mach-snapdragon: fix OP-TEE SPL link failure",
+        "version": 1
+       }
+      ],
+      "stack": "spl",
+      "state": "queued",
+      "state_detail": "",
       "versus": "unknown"
-     },
+     }
+    ],
+    "shikra-iqs-evk/stock": [
      {
       "board": "shikra-iqs-evk",
       "boot": "not-run",
@@ -116391,6 +115881,59 @@
       "no_spl": null,
       "queue_position": null,
       "run": "ubci-50242144753-1-master",
+      "spl_in_flight": [],
+      "stack": "stock",
+      "state": "queued",
+      "state_detail": "",
+      "versus": "unknown"
+     },
+     {
+      "board": "shikra-iqs-evk",
+      "boot": "not-run",
+      "boot_chain": [
+       {
+        "origin": "downstream",
+        "stage": "XBL"
+       },
+       {
+        "origin": "downstream",
+        "stage": "TZ (QTEE)"
+       },
+       {
+        "origin": "downstream",
+        "stage": "hypervisor (Gunyah)"
+       },
+       {
+        "component": "u-boot",
+        "detail": "in place of UEFI",
+        "origin": "upstream",
+        "stage": "U-Boot"
+       },
+       {
+        "component": "linux",
+        "origin": "upstream",
+        "stage": "Linux"
+       }
+      ],
+      "boot_stage": "not-reached",
+      "boot_time": null,
+      "boot_url": "",
+      "counts": {
+       "fail": 0,
+       "flaky": 0,
+       "pass": 0,
+       "skip": 0,
+       "unknown": 0
+      },
+      "distance": {},
+      "fingerprint": "ubci-52074397550-1-master-stock-shikra-iqs-evk",
+      "fragments_missing": [],
+      "gate": "not-run",
+      "job_url": "",
+      "new_fail": 0,
+      "no_spl": null,
+      "queue_position": null,
+      "run": "ubci-52074397550-1-master",
       "spl_in_flight": [],
       "stack": "stock",
       "state": "queued",
@@ -118326,6 +117869,74 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
+     },
+     {
+      "board": "sm8750-mtp",
+      "boot": "not-run",
+      "boot_chain": [
+       {
+        "origin": "downstream",
+        "stage": "XBL"
+       },
+       {
+        "component": "tf-a bl2",
+        "detail": "internal integration build, pinned image",
+        "origin": "downstream",
+        "stage": "TF-A BL2"
+       },
+       {
+        "component": "tf-a",
+        "detail": "internal integration build, pinned image",
+        "origin": "downstream",
+        "stage": "TF-A BL31"
+       },
+       {
+        "component": "optee",
+        "detail": "internal integration build, pinned image",
+        "origin": "downstream",
+        "stage": "OP-TEE"
+       },
+       {
+        "origin": "none",
+        "stage": "hypervisor"
+       },
+       {
+        "component": "u-boot",
+        "detail": "BL33 in the FIP",
+        "origin": "upstream",
+        "stage": "U-Boot"
+       },
+       {
+        "component": "linux",
+        "detail": "EL2",
+        "origin": "upstream",
+        "stage": "Linux"
+       }
+      ],
+      "boot_stage": "not-reached",
+      "boot_time": null,
+      "boot_url": "",
+      "counts": {
+       "fail": 0,
+       "flaky": 0,
+       "pass": 0,
+       "skip": 0,
+       "unknown": 0
+      },
+      "distance": {},
+      "fingerprint": "ubci-52074397550-1-master-open-sm8750-mtp",
+      "fragments_missing": [],
+      "gate": "not-run",
+      "job_url": "",
+      "new_fail": 0,
+      "no_spl": null,
+      "queue_position": null,
+      "run": "ubci-52074397550-1-master",
+      "spl_in_flight": [],
+      "stack": "open",
+      "state": "queued",
+      "state_detail": "",
+      "versus": "unknown"
      }
     ],
     "sm8750-mtp/spl": [
@@ -119135,6 +118746,35 @@
       "no_spl": null,
       "queue_position": null,
       "run": "ubci-50242144753-1-master",
+      "spl_in_flight": [],
+      "stack": "spl",
+      "state": "queued",
+      "state_detail": "",
+      "versus": "unknown"
+     },
+     {
+      "board": "sm8750-mtp",
+      "boot": "not-run",
+      "boot_chain": [],
+      "boot_stage": "not-reached",
+      "boot_time": null,
+      "boot_url": "",
+      "counts": {
+       "fail": 0,
+       "flaky": 0,
+       "pass": 0,
+       "skip": 0,
+       "unknown": 0
+      },
+      "distance": {},
+      "fingerprint": "ubci-52074397550-1-master-spl-sm8750-mtp",
+      "fragments_missing": [],
+      "gate": "not-run",
+      "job_url": "",
+      "new_fail": 0,
+      "no_spl": null,
+      "queue_position": null,
+      "run": "ubci-52074397550-1-master",
       "spl_in_flight": [],
       "stack": "spl",
       "state": "queued",
@@ -119954,49 +119594,11 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "uno-q/open": [
+     },
      {
-      "board": "uno-q",
+      "board": "sm8750-mtp",
       "boot": "not-run",
-      "boot_chain": [
-       {
-        "origin": "downstream",
-        "stage": "XBL"
-       },
-       {
-        "component": "tf-a bl2",
-        "origin": "upstream",
-        "stage": "TF-A BL2"
-       },
-       {
-        "component": "tf-a",
-        "origin": "upstream",
-        "stage": "TF-A BL31"
-       },
-       {
-        "component": "optee",
-        "origin": "upstream",
-        "stage": "OP-TEE"
-       },
-       {
-        "origin": "none",
-        "stage": "hypervisor"
-       },
-       {
-        "component": "u-boot",
-        "detail": "BL33 in the FIP",
-        "origin": "upstream",
-        "stage": "U-Boot"
-       },
-       {
-        "component": "linux",
-        "detail": "EL2",
-        "origin": "upstream",
-        "stage": "Linux"
-       }
-      ],
+      "boot_chain": [],
       "boot_stage": "not-reached",
       "boot_time": null,
       "boot_url": "",
@@ -120008,20 +119610,22 @@
        "unknown": 0
       },
       "distance": {},
-      "fingerprint": "ubci-41018953490-1-master-open-uno-q",
+      "fingerprint": "ubci-52074397550-1-master-stock-sm8750-mtp",
       "fragments_missing": [],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
       "no_spl": null,
       "queue_position": null,
-      "run": "ubci-41018953490-1-master",
+      "run": "ubci-52074397550-1-master",
       "spl_in_flight": [],
-      "stack": "open",
-      "state": "skipped",
-      "state_detail": "open-stack pin not public yet: tf-a f2b3d43e002c (gated qcom/integration snapshot, not pushed yet)",
+      "stack": "stock",
+      "state": "queued",
+      "state_detail": "",
       "versus": "unknown"
-     },
+     }
+    ],
+    "uno-q/open": [
      {
       "board": "uno-q",
       "boot": "not-run",
@@ -122014,13 +121618,47 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "uno-q/spl": [
+     },
      {
       "board": "uno-q",
       "boot": "not-run",
-      "boot_chain": [],
+      "boot_chain": [
+       {
+        "origin": "downstream",
+        "stage": "XBL"
+       },
+       {
+        "component": "tf-a bl2",
+        "origin": "upstream",
+        "stage": "TF-A BL2"
+       },
+       {
+        "component": "tf-a",
+        "origin": "upstream",
+        "stage": "TF-A BL31"
+       },
+       {
+        "component": "optee",
+        "origin": "upstream",
+        "stage": "OP-TEE"
+       },
+       {
+        "origin": "none",
+        "stage": "hypervisor"
+       },
+       {
+        "component": "u-boot",
+        "detail": "BL33 in the FIP",
+        "origin": "upstream",
+        "stage": "U-Boot"
+       },
+       {
+        "component": "linux",
+        "detail": "EL2",
+        "origin": "upstream",
+        "stage": "Linux"
+       }
+      ],
       "boot_stage": "not-reached",
       "boot_time": null,
       "boot_url": "",
@@ -122031,21 +121669,26 @@
        "skip": 0,
        "unknown": 0
       },
-      "distance": {},
-      "fingerprint": "ubci-41018953490-1-master-spl-uno-q",
+      "distance": {
+       "optee": 93,
+       "tf-a": 99
+      },
+      "fingerprint": "ubci-52074397550-1-master-open-uno-q",
       "fragments_missing": [],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
-      "no_spl": "board",
+      "no_spl": null,
       "queue_position": null,
-      "run": "ubci-41018953490-1-master",
+      "run": "ubci-52074397550-1-master",
       "spl_in_flight": [],
-      "stack": "spl",
-      "state": "skipped",
-      "state_detail": "no SPL stack for this board: no SPL in flight for this board",
+      "stack": "open",
+      "state": "queued",
+      "state_detail": "",
       "versus": "unknown"
-     },
+     }
+    ],
+    "uno-q/spl": [
      {
       "board": "uno-q",
       "boot": "not-run",
@@ -122886,75 +122529,38 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "uno-q/stock": [
+     },
      {
       "board": "uno-q",
-      "boot": "pass",
-      "boot_chain": [
-       {
-        "origin": "downstream",
-        "stage": "XBL"
-       },
-       {
-        "origin": "downstream",
-        "stage": "TZ (QTEE)"
-       },
-       {
-        "origin": "downstream",
-        "stage": "hypervisor (QTI hyp)"
-       },
-       {
-        "origin": "downstream",
-        "stage": "ABL"
-       },
-       {
-        "component": "u-boot",
-        "detail": "Android boot image chainloaded by ABL",
-        "origin": "upstream",
-        "stage": "U-Boot"
-       },
-       {
-        "component": "linux",
-        "origin": "upstream",
-        "stage": "Linux"
-       }
-      ],
-      "boot_stage": "login",
-      "boot_time": {
-       "compared_stage": "linux",
-       "delta": 0.064,
-       "kind": "warm-reset",
-       "last_stage": "login",
-       "linux": 10.231,
-       "linux_replayed": false,
-       "threshold": 0.245,
-       "verdict": "same"
-      },
-      "boot_url": "https://lava.infra.foundries.io/scheduler/job/525955#L1982",
+      "boot": "not-run",
+      "boot_chain": [],
+      "boot_stage": "not-reached",
+      "boot_time": null,
+      "boot_url": "",
       "counts": {
-       "fail": 3,
+       "fail": 0,
        "flaky": 0,
-       "pass": 23,
+       "pass": 0,
        "skip": 0,
        "unknown": 0
       },
       "distance": {},
-      "fingerprint": "ubci-41018953490-1-master-stock-uno-q",
+      "fingerprint": "ubci-52074397550-1-master-spl-uno-q",
       "fragments_missing": [],
-      "gate": "pass",
-      "job_url": "https://lava.infra.foundries.io/scheduler/job/525955",
+      "gate": "not-run",
+      "job_url": "",
       "new_fail": 0,
       "no_spl": null,
       "queue_position": null,
-      "run": "ubci-41018953490-1-master",
+      "run": "ubci-52074397550-1-master",
       "spl_in_flight": [],
-      "stack": "stock",
-      "state": "done",
+      "stack": "spl",
+      "state": "queued",
       "state_detail": "",
-      "versus": "same"
-     },
+      "versus": "unknown"
+     }
+    ],
+    "uno-q/stock": [
      {
       "board": "uno-q",
       "boot": "pass",
@@ -124715,11 +124321,9 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "ventuno-q/open": [
+     },
      {
-      "board": "ventuno-q",
+      "board": "uno-q",
       "boot": "not-run",
       "boot_chain": [
        {
@@ -124727,33 +124331,25 @@
         "stage": "XBL"
        },
        {
-        "component": "tf-a bl2",
-        "origin": "upstream",
-        "stage": "TF-A BL2"
+        "origin": "downstream",
+        "stage": "TZ (QTEE)"
        },
        {
-        "component": "tf-a",
-        "origin": "upstream",
-        "stage": "TF-A BL31"
+        "origin": "downstream",
+        "stage": "hypervisor (QTI hyp)"
        },
        {
-        "component": "optee",
-        "origin": "upstream",
-        "stage": "OP-TEE"
-       },
-       {
-        "origin": "none",
-        "stage": "hypervisor"
+        "origin": "downstream",
+        "stage": "ABL"
        },
        {
         "component": "u-boot",
-        "detail": "BL33 in the FIP",
+        "detail": "Android boot image chainloaded by ABL",
         "origin": "upstream",
         "stage": "U-Boot"
        },
        {
         "component": "linux",
-        "detail": "EL2",
         "origin": "upstream",
         "stage": "Linux"
        }
@@ -124768,24 +124364,23 @@
        "skip": 0,
        "unknown": 0
       },
-      "distance": {
-       "optee": 0,
-       "tf-a": 12
-      },
-      "fingerprint": "ubci-41018953490-1-master-open-ventuno-q",
+      "distance": {},
+      "fingerprint": "ubci-52074397550-1-master-stock-uno-q",
       "fragments_missing": [],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
       "no_spl": null,
       "queue_position": null,
-      "run": "ubci-41018953490-1-master",
+      "run": "ubci-52074397550-1-master",
       "spl_in_flight": [],
-      "stack": "open",
-      "state": "skipped",
-      "state_detail": "board not in this base: no qcom/monaco-arduino-monza device tree",
+      "stack": "stock",
+      "state": "queued",
+      "state_detail": "",
       "versus": "unknown"
-     },
+     }
+    ],
+    "ventuno-q/open": [
      {
       "board": "ventuno-q",
       "boot": "not-run",
@@ -126757,13 +126352,47 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "ventuno-q/spl": [
+     },
      {
       "board": "ventuno-q",
       "boot": "not-run",
-      "boot_chain": [],
+      "boot_chain": [
+       {
+        "origin": "downstream",
+        "stage": "XBL"
+       },
+       {
+        "component": "tf-a bl2",
+        "origin": "upstream",
+        "stage": "TF-A BL2"
+       },
+       {
+        "component": "tf-a",
+        "origin": "upstream",
+        "stage": "TF-A BL31"
+       },
+       {
+        "component": "optee",
+        "origin": "upstream",
+        "stage": "OP-TEE"
+       },
+       {
+        "origin": "none",
+        "stage": "hypervisor"
+       },
+       {
+        "component": "u-boot",
+        "detail": "BL33 in the FIP",
+        "origin": "upstream",
+        "stage": "U-Boot"
+       },
+       {
+        "component": "linux",
+        "detail": "EL2",
+        "origin": "upstream",
+        "stage": "Linux"
+       }
+      ],
       "boot_stage": "not-reached",
       "boot_time": null,
       "boot_url": "",
@@ -126774,21 +126403,26 @@
        "skip": 0,
        "unknown": 0
       },
-      "distance": {},
-      "fingerprint": "ubci-41018953490-1-master-spl-ventuno-q",
+      "distance": {
+       "optee": 93,
+       "tf-a": 99
+      },
+      "fingerprint": "ubci-52074397550-1-master-open-ventuno-q",
       "fragments_missing": [],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
-      "no_spl": "board",
+      "no_spl": null,
       "queue_position": null,
-      "run": "ubci-41018953490-1-master",
+      "run": "ubci-52074397550-1-master",
       "spl_in_flight": [],
-      "stack": "spl",
-      "state": "skipped",
-      "state_detail": "no SPL stack for this board: no SPL in flight for this board",
+      "stack": "open",
+      "state": "queued",
+      "state_detail": "",
       "versus": "unknown"
-     },
+     }
+    ],
+    "ventuno-q/spl": [
      {
       "board": "ventuno-q",
       "boot": "not-run",
@@ -127629,37 +127263,11 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
-     }
-    ],
-    "ventuno-q/stock": [
+     },
      {
       "board": "ventuno-q",
       "boot": "not-run",
-      "boot_chain": [
-       {
-        "origin": "downstream",
-        "stage": "XBL"
-       },
-       {
-        "origin": "downstream",
-        "stage": "TZ (QTEE)"
-       },
-       {
-        "origin": "downstream",
-        "stage": "hypervisor (Gunyah)"
-       },
-       {
-        "component": "u-boot",
-        "detail": "in place of UEFI",
-        "origin": "upstream",
-        "stage": "U-Boot"
-       },
-       {
-        "component": "linux",
-        "origin": "upstream",
-        "stage": "Linux"
-       }
-      ],
+      "boot_chain": [],
       "boot_stage": "not-reached",
       "boot_time": null,
       "boot_url": "",
@@ -127671,20 +127279,22 @@
        "unknown": 0
       },
       "distance": {},
-      "fingerprint": "ubci-41018953490-1-master-stock-ventuno-q",
+      "fingerprint": "ubci-52074397550-1-master-spl-ventuno-q",
       "fragments_missing": [],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
       "no_spl": null,
       "queue_position": null,
-      "run": "ubci-41018953490-1-master",
+      "run": "ubci-52074397550-1-master",
       "spl_in_flight": [],
-      "stack": "stock",
-      "state": "skipped",
-      "state_detail": "board not in this base: no qcom/monaco-arduino-monza device tree",
+      "stack": "spl",
+      "state": "queued",
+      "state_detail": "",
       "versus": "unknown"
-     },
+     }
+    ],
+    "ventuno-q/stock": [
      {
       "board": "ventuno-q",
       "boot": "not-run",
@@ -129221,11 +128831,64 @@
       "state": "queued",
       "state_detail": "",
       "versus": "unknown"
+     },
+     {
+      "board": "ventuno-q",
+      "boot": "not-run",
+      "boot_chain": [
+       {
+        "origin": "downstream",
+        "stage": "XBL"
+       },
+       {
+        "origin": "downstream",
+        "stage": "TZ (QTEE)"
+       },
+       {
+        "origin": "downstream",
+        "stage": "hypervisor (Gunyah)"
+       },
+       {
+        "component": "u-boot",
+        "detail": "in place of UEFI",
+        "origin": "upstream",
+        "stage": "U-Boot"
+       },
+       {
+        "component": "linux",
+        "origin": "upstream",
+        "stage": "Linux"
+       }
+      ],
+      "boot_stage": "not-reached",
+      "boot_time": null,
+      "boot_url": "",
+      "counts": {
+       "fail": 0,
+       "flaky": 0,
+       "pass": 0,
+       "skip": 0,
+       "unknown": 0
+      },
+      "distance": {},
+      "fingerprint": "ubci-52074397550-1-master-stock-ventuno-q",
+      "fragments_missing": [],
+      "gate": "not-run",
+      "job_url": "",
+      "new_fail": 0,
+      "no_spl": null,
+      "queue_position": null,
+      "run": "ubci-52074397550-1-master",
+      "spl_in_flight": [],
+      "stack": "stock",
+      "state": "queued",
+      "state_detail": "",
+      "versus": "unknown"
      }
     ]
    },
    "host_checks": [],
-   "latest_nightly": "ubci-50242144753-1-master",
+   "latest_nightly": "ubci-52074397550-1-master",
    "linux": null,
    "matrix": [
     {
@@ -129267,14 +128930,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-stock-rb3gen2",
+     "fingerprint": "ubci-52074397550-1-master-stock-rb3gen2",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "stock",
      "state": "queued",
@@ -129335,14 +128998,14 @@
       "optee": 93,
       "tf-a": 99
      },
-     "fingerprint": "ubci-50242144753-1-master-open-rb3gen2",
+     "fingerprint": "ubci-52074397550-1-master-open-rb3gen2",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "open",
      "state": "queued",
@@ -129364,14 +129027,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-spl-rb3gen2",
+     "fingerprint": "ubci-52074397550-1-master-spl-rb3gen2",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "spl",
      "state": "queued",
@@ -129417,14 +129080,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-stock-ventuno-q",
+     "fingerprint": "ubci-52074397550-1-master-stock-ventuno-q",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "stock",
      "state": "queued",
@@ -129485,14 +129148,14 @@
       "optee": 93,
       "tf-a": 99
      },
-     "fingerprint": "ubci-50242144753-1-master-open-ventuno-q",
+     "fingerprint": "ubci-52074397550-1-master-open-ventuno-q",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "open",
      "state": "queued",
@@ -129514,14 +129177,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-spl-ventuno-q",
+     "fingerprint": "ubci-52074397550-1-master-spl-ventuno-q",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "spl",
      "state": "queued",
@@ -129571,14 +129234,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-stock-uno-q",
+     "fingerprint": "ubci-52074397550-1-master-stock-uno-q",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "stock",
      "state": "queued",
@@ -129639,14 +129302,14 @@
       "optee": 93,
       "tf-a": 99
      },
-     "fingerprint": "ubci-50242144753-1-master-open-uno-q",
+     "fingerprint": "ubci-52074397550-1-master-open-uno-q",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "open",
      "state": "queued",
@@ -129668,14 +129331,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-spl-uno-q",
+     "fingerprint": "ubci-52074397550-1-master-spl-uno-q",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "spl",
      "state": "queued",
@@ -129721,14 +129384,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-stock-qcs615-ride",
+     "fingerprint": "ubci-52074397550-1-master-stock-qcs615-ride",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "stock",
      "state": "queued",
@@ -129789,14 +129452,14 @@
       "optee": 93,
       "tf-a": 99
      },
-     "fingerprint": "ubci-50242144753-1-master-open-qcs615-ride",
+     "fingerprint": "ubci-52074397550-1-master-open-qcs615-ride",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "open",
      "state": "queued",
@@ -129818,14 +129481,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-spl-qcs615-ride",
+     "fingerprint": "ubci-52074397550-1-master-spl-qcs615-ride",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "spl",
      "state": "queued",
@@ -129871,14 +129534,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-stock-lemans-evk",
+     "fingerprint": "ubci-52074397550-1-master-stock-lemans-evk",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "stock",
      "state": "queued",
@@ -129939,14 +129602,14 @@
       "optee": 93,
       "tf-a": 99
      },
-     "fingerprint": "ubci-50242144753-1-master-open-lemans-evk",
+     "fingerprint": "ubci-52074397550-1-master-open-lemans-evk",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "open",
      "state": "queued",
@@ -130008,14 +129671,14 @@
       "optee": 93,
       "tf-a": 99
      },
-     "fingerprint": "ubci-50242144753-1-master-spl-lemans-evk",
+     "fingerprint": "ubci-52074397550-1-master-spl-lemans-evk",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [
       {
        "link": "https://lore.kernel.org/r/20260928-spl-lemans-v4-0-007635cc4667@oss.qualcomm.com",
@@ -130098,14 +129761,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-stock-shikra-iqs-evk",
+     "fingerprint": "ubci-52074397550-1-master-stock-shikra-iqs-evk",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "stock",
      "state": "queued",
@@ -130127,14 +129790,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-open-shikra-iqs-evk",
+     "fingerprint": "ubci-52074397550-1-master-open-shikra-iqs-evk",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "open",
      "state": "queued",
@@ -130156,14 +129819,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-spl-shikra-iqs-evk",
+     "fingerprint": "ubci-52074397550-1-master-spl-shikra-iqs-evk",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [
       {
        "link": "https://lore.kernel.org/r/20261021160916.3894471-1-aswin.murugan@oss.qualcomm.com",
@@ -130246,14 +129909,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-stock-sm8750-mtp",
+     "fingerprint": "ubci-52074397550-1-master-stock-sm8750-mtp",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "stock",
      "state": "queued",
@@ -130314,14 +129977,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-open-sm8750-mtp",
+     "fingerprint": "ubci-52074397550-1-master-open-sm8750-mtp",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "open",
      "state": "queued",
@@ -130343,14 +130006,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-spl-sm8750-mtp",
+     "fingerprint": "ubci-52074397550-1-master-spl-sm8750-mtp",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "spl",
      "state": "queued",
@@ -130372,14 +130035,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-stock-kaanapali-mtp",
+     "fingerprint": "ubci-52074397550-1-master-stock-kaanapali-mtp",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "stock",
      "state": "queued",
@@ -130440,14 +130103,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-open-kaanapali-mtp",
+     "fingerprint": "ubci-52074397550-1-master-open-kaanapali-mtp",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "open",
      "state": "queued",
@@ -130469,14 +130132,14 @@
       "unknown": 0
      },
      "distance": {},
-     "fingerprint": "ubci-50242144753-1-master-spl-kaanapali-mtp",
+     "fingerprint": "ubci-52074397550-1-master-spl-kaanapali-mtp",
      "fragments_missing": [],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
-     "run": "ubci-50242144753-1-master",
+     "run": "ubci-52074397550-1-master",
      "spl_in_flight": [],
      "stack": "spl",
      "state": "queued",
@@ -171613,6 +171276,19 @@
  "runs": [
   {
    "base": {
+    "branch": "master",
+    "commit": "ece349ade2973e220f524ce59e59711cc919263f",
+    "repo": "https://git.u-boot-project.org/u-boot/u-boot.git",
+    "url": "https://git.u-boot-project.org/u-boot/u-boot/-/commit/ece349ade2973e220f524ce59e59711cc919263f"
+   },
+   "created": "2026-12-28T03:17:39Z",
+   "id": "ubci-52074397550-1-master",
+   "kind": "nightly",
+   "state": "building",
+   "title": "master ece349ade297"
+  },
+  {
+   "base": {
     "branch": "main",
     "commit": "af98660d5964864feb70e7a7b5d963725e11c1fd",
     "repo": "https://git.u-boot-project.org/u-boot/u-boot.git",
@@ -198373,5 +198049,5 @@
    }
   }
  },
- "updated": "2026-12-28T02:59:57Z"
+ "updated": "2026-12-28T03:17:51Z"
 }
