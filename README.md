@@ -7,8 +7,8 @@ firmware stacks (each board's downstream firmware, and an open stack of
 TF-A and OP-TEE), booting a pristine linux-next. The output is a public
 dashboard on GitHub Pages; nothing is posted to the mailing list.
 
-It runs nightly on `main` and on `master`, and on demand for series from
-the list stacked onto either ([ad-hoc runs](docs/adhoc-runs.md)), on these
+It runs nightly on upstream's default branch (`main`) and on demand for series from
+the list stacked onto `main` or `master` ([ad-hoc runs](docs/adhoc-runs.md)), on these
 boards:
 
 | board | SoC | LAVA device type | U-Boot on the downstream firmware |
@@ -19,8 +19,8 @@ boards:
 | Qualcomm QCS615 Ride | QCS615 (Talos) | `qcs615-ride` | replaces UEFI |
 | Qualcomm IQ-9075 EVK | QCS9075 (Lemans) | `lemans-evk` | replaces UEFI |
 
-The nightly is honest upstream: plain `main` and `master`, reported as
-they are. Nothing is patched in to make a board pass; a failure stays a
+The nightly tests upstream `main` as published.
+Nothing is patched in to make a board pass. A failure stays a
 failure until upstream fixes it.
 
 Automatic intake of every series from the list and U-Boot's own test.py

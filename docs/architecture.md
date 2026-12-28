@@ -5,8 +5,7 @@
 A run is `.github/workflows/run.yml`, a reusable workflow with the base
 branch (`main` or `master`), the kind (`nightly` or `adhoc`) and, for an
 ad-hoc run, the series to stack on the base
-([adhoc-runs.md](adhoc-runs.md)). `nightly.yml` calls it once per
-branch every night; `adhoc.yml` (workflow_dispatch) and `adhoc-issue.yml`
+([adhoc-runs.md](adhoc-runs.md)). `nightly.yml` calls it once each night on main; `adhoc.yml` (workflow_dispatch) and `adhoc-issue.yml`
 (an issue form, started by the `adhoc-approved` label) call it for
 ad-hoc runs.
 
@@ -84,7 +83,7 @@ device type in Good health, idle ones first, leaving out the devices
 boards, `*-production-*`, and boards with a known fault, each with the
 jobs that show it). The in-flight cap (`lava.max_in_flight` per
 device type) counts the whole lab's u-boot-ci jobs, queued and running,
-so the `main` and `master` nightlies and ad-hoc runs together never hold
+so the `main` nightly and ad-hoc runs together never hold
 more boards than that. The device list does not say which devices the
 LAVA user may submit to; LAVA refuses a job pinned to one it may not
 ("You do not have permission to submit jobs to device ..."), creating no

@@ -8,7 +8,7 @@ only the job that submits to LAVA declares one.
 
 | environment | deployment branches | reviewers | used by |
 |---|---|---|---|
-| `lava-hw` | `main` only | none | `submit` of `run.yml`: the nightly (`main` and `master`) and ad-hoc runs (`adhoc.yml`, `adhoc-issue.yml`) |
+| `lava-hw` | `main` only | none | `submit` of `run.yml`: the nightly (`main`) and ad-hoc runs (`adhoc.yml`, `adhoc-issue.yml`) |
 | `lava-pr` | any | Tyler (required) | `submit` of `pin-candidate.yml`, the one job that runs code from a PR branch with LAVA access |
 
 A job waiting on `lava-pr` shows "Waiting for review" in the run; nothing
@@ -97,12 +97,10 @@ uploads for at most 6 hours.)
 
 - Pages: source "Deploy from a branch", branch `gh-pages`, folder `/`.
   Until then the dashboard data is on the `gh-pages` branch only.
-- The CIL bridge concurrency cap of this repository. A run holds one CIL
-  runner at a time (ad-hoc request, `prepare`, `ci`, `submit`), so the
-  nightly holds two (one per branch); 4 covers the nightly and an ad-hoc
-  run side by side. Use a bridge that accepts `host-8` with
-  `arm64`. Allow for the submit jobs holding a slot while LAVA runs
-  (up to 6 h) and the pin watcher and tests sharing that runner host.
+- The bridge must support `arm64` with `host-8` and refresh package
+  lists before installing Docker. A nightly uses one runner at a time
+  for `prepare`, `ci` and `submit`. Allow additional capacity for ad hoc
+  runs, pin workflows and tests.
 
 ## The LAVA user
 

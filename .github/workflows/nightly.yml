@@ -1,6 +1,4 @@
-# Nightly run of U-Boot main and master on the Qualcomm boards
-# (docs/architecture.md). Each branch is one run of run.yml; the lab-wide
-# cap in ubci.run keeps the two from crowding the shared boards.
+# Test the upstream default branch once each night.
 name: nightly
 
 on:
@@ -23,12 +21,4 @@ jobs:
     with:
       kind: nightly
       base: main
-    secrets: inherit
-  master:
-    uses: ./.github/workflows/run.yml
-    permissions:
-      contents: write
-    with:
-      kind: nightly
-      base: master
     secrets: inherit

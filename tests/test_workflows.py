@@ -234,7 +234,7 @@ def test_the_ci_job_ends_before_its_lease():
     assert jobs("run.yml")["ci"]["timeout-minutes"] < LEASE_TTL_MIN
 
 
-@pytest.mark.parametrize("wf,job", [("nightly.yml", "main"), ("nightly.yml", "master"),
+@pytest.mark.parametrize("wf,job", [("nightly.yml", "main"),
                                     ("adhoc.yml", "run"), ("adhoc-issue.yml", "run")])
 def test_callers_hand_run_the_inputs_and_secrets(wf, job):
     j = jobs(wf)[job]
@@ -251,3 +251,8 @@ def test_nightly_gate_includes_missing_token():
     assert gate.get("if") == "inputs.kind == 'nightly'"
     assert "ubci.run gate" in gate["run"]
     assert "no LAVA_TOKEN" in run_text(sub)
+
+
+def test_nightly_only_runs_current_upstream_default():
+    assert list(jobs("nightly.yml")) == ["main"]
+    assert jobs("nightly.yml")["main"]["with"]["base"] == "main"
