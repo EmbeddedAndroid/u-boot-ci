@@ -367,6 +367,14 @@ async function refresh() {
 
 function refreshView() {
   renderBranches();
+  const health = view().health || {};
+  const good = health.last_good, result = health.last_result;
+  const ts = result ? Date.parse(result.updated) : NaN;
+  const days = Number.isFinite(ts) ? Math.max(0, Math.floor((Date.now() - ts) / 86400000)) : null;
+  document.getElementById("nightly-health").replaceChildren(
+    el("b", {}, "Last good nightly "), good ? link(good.ci_url, good.id) : "none recorded",
+    " · ", days === null ? "days without a result unknown" :
+      days + (days === 1 ? " day" : " days") + " without a result");
   const latest = (index.runs || []).find(r => r.id === view().latest_nightly);
   document.getElementById("run-title").textContent = latest ? latest.id : "(none yet)";
   const lx = view().linux;

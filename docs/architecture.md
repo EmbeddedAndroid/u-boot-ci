@@ -219,3 +219,20 @@ must finish, pass every expected banner check on first boot and reset,
 and reach Linux. Unconfigured combinations such as a board without an
 SPL config carry no boot requirement. Ad hoc runs retain their original
 completion rules.
+
+## Nightly changes
+
+Read `branches.main.health` in the dashboard index. The last good
+nightly passed all required boot and host checks. The result age
+counts full days since the latest completed nightly with a fingerprint result, even
+when the page has stopped publishing. Incomplete runs do not reset it.
+
+A notifier can seed its cursor from `last_report.created` without
+posting history. For each later entry in `changes` post `text` once,
+deduplicating by `id`. Persist the cursor after processing all changes
+for a run. Keep the cursor across restarts. The feed keeps the latest 50 changes.
+If the cursor predates that window, replay the run documents before
+advancing it. Report transitions for each required boot and one for CI
+itself (missing or failed host checks, cancellation or workflow error).
+A closed error or cancellation leaves prior board results intact. Ignore late results from
+older runs and keep notification credentials outside the repository.

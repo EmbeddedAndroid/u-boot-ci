@@ -191,12 +191,15 @@ def base_of(r):
     return dict(b, url=links.commit_url(b["repo"], b["commit"]))
 
 
-def build(runs, default_branch="main"):
+def build(runs, default_branch="main", health=None):
     by_branch = {}
     for r in runs:
         if r["run"]["kind"] == "nightly":
             by_branch.setdefault(r["run"]["base"].get("branch", default_branch), []).append(r)
     branches = {b: nightly(rs) for b, rs in by_branch.items()}
+    if health:
+        for branch, docs in by_branch.items():
+            branches[branch]["health"] = health(docs)
     candidates = {}
     for r in runs:
         if r["run"]["kind"] == "pin-candidate":
@@ -232,8 +235,8 @@ def build(runs, default_branch="main"):
     return idx
 
 
-def write(site_dir):
-    idx = build(load_runs(os.path.join(site_dir, "runs")))
+def write(site_dir, health=None):
+    idx = build(load_runs(os.path.join(site_dir, "runs")), health=health)
     tmp = os.path.join(site_dir, "index.json.tmp")
     with open(tmp, "w") as f:
         json.dump(idx, f, indent=1, sort_keys=True)

@@ -653,6 +653,45 @@ def boot_results(run, expected):
     return results
 
 
+REQUIRED_HOST_CHECKS = {"buildman", "fragments", "checkpatch", "docs", "sandbox", "qemu_arm64", "size"}
+
+
+def health(docs, expected):
+    """Replay closed nightlies in reporting order. Ignore late older runs."""
+    previous, changes = {}, []
+    latest = good = measured = None
+    for doc in sorted(docs, key=lambda d: d["run"]["updated"]):
+        meta = doc["run"]
+        if doc["state"] not in CLOSED or (latest and meta["created"] <= latest["created"]):
+            continue
+        latest = {key: meta.get(key) for key in ("id", "created", "updated", "ci_url")}
+        results = {"ci": doc["state"]}
+        if doc["state"] == "done":
+            if any(t["state"] == "done" and (t["board"], t["stack"]) in expected and
+                   t.get("fingerprint_gate") in ("pass", "fail") for t in doc["targets"]):
+                measured = latest
+            checks = [h for h in doc["host_checks"] if h["name"] != "carry"]
+            if REQUIRED_HOST_CHECKS <= {h["name"] for h in checks} and all(h["result"] == "pass" for h in checks):
+                results["ci"] = "pass"
+            else:
+                results["ci"] = "failed or missing host checks"
+            boots = boot_results(doc, expected)
+            results.update({"/".join(pair): result for pair, result in boots.items()})
+            if boots and set(results.values()) == {"pass"}:
+                good = latest
+        for name, result in results.items():
+            ok = result == "pass"
+            if name in previous and previous[name] != ok:
+                # Keep raw build logs and device errors out of notifications.
+                reason = "missing device" if result.startswith("error: missing:") else result.split(":")[0]
+                status = "recovered" if ok else "failed (%s)" % reason
+                changes.append({"id": meta["id"] + "/" + name, "created": meta["created"],
+                                "text": "U-Boot %s %s %s %s" % (
+                                    meta["base"].get("branch", "main"), name, status, meta.get("ci_url") or meta["id"])})
+            previous[name] = ok
+    return {"last_good": good, "last_result": measured, "last_report": latest, "changes": changes[-50:]}
+
+
 def gate(args):
     doc = load(args.run)
     results = boot_results(doc, required_boots())
@@ -800,7 +839,8 @@ def main(argv=None):
     a.add_argument("site_dir")
     args = ap.parse_args(argv)
     if args.cmd == "site":
-        site.write(args.site_dir)
+        expected = required_boots()
+        site.write(args.site_dir, health=lambda docs: health(docs, expected))
     else:
         {"gate": gate, "new": new, "host": host, "render": render, "submit": submit, "skip": skip, "summary": summary, "finished": finished, "linux": set_linux,
          "collect": collect, "close": close, "built": built, "stockref": stockref, "backfill": backfill}[args.cmd](args)

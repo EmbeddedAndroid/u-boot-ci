@@ -17,6 +17,7 @@ import threading
 import pytest
 
 from fwci import site
+from ubci import run as urun
 
 import boottime_samples
 
@@ -49,9 +50,11 @@ def url(tmp_path_factory):
     nodate = json.loads(json.dumps(runs[0]["boot_time_reference"]["boards"]["qcs615-ride"]["boots"][0]))
     nodate.update(job=52, job_url="https://lava.example/scheduler/job/52", end_time=None)
     runs[0]["boot_time_reference"]["boards"]["qcs615-ride"]["boots"].append(nodate)
+    runs[-1]["run"]["ci_url"] = "https://example.org/n2"
+    runs[-1]["host_checks"] = [{"name": c, "result": "pass"} for c in sorted(urun.REQUIRED_HOST_CHECKS)]
     for r in runs + [m]:
         (d / "runs" / (r["run"]["id"] + ".json")).write_text(json.dumps(r))
-    site.write(str(d))
+    site.write(str(d), health=lambda docs: urun.health(docs, {("rb3gen2", "open"): set()}))
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(d)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     yield "http://127.0.0.1:%d/index.html" % srv.server_address[1]
@@ -206,3 +209,22 @@ def test_no_boot_data_at_all(browser, url):
     assert pg.locator("#boottime").inner_text() == "No boot times yet."
     assert pg.locator("#bt-filters button").count() == 0
     assert errors == []
+
+
+def test_nightly_health_at_top(browser, url):
+    pg, errors = open_page(browser, url)
+    status = pg.locator("#nightly-health")
+    assert status.count() == 1
+    assert status.locator("a").count() == 1
+    assert status.locator("a").inner_text() == "n2"
+    assert status.locator("a").get_attribute("href") == "https://example.org/n2"
+    for days, text in [(0, "0 days"), (1, "1 day"), (2, "2 days")]:
+        pg.evaluate("""days => {
+            view().health.last_result.updated = new Date(Date.now() - days * 86400000).toISOString();
+            refreshView();
+        }""", days)
+        assert status.inner_text().endswith(text + " without a result")
+    pg.evaluate("view().health.last_result.updated = 'bad'; refreshView()")
+    assert "days without a result unknown" in status.inner_text()
+    assert not errors
+    pg.close()

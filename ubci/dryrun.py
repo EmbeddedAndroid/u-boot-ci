@@ -158,7 +158,8 @@ def main(out):
         json.dump(r, open(os.path.join(s, "runs", r["run"]["id"] + ".json"), "w"), indent=1)
     for f in os.listdir(os.path.join(config.ROOT, "dashboard")):
         shutil.copy(os.path.join(config.ROOT, "dashboard", f), s)
-    idx = site.write(s)
+    expected = urun.required_boots()
+    idx = site.write(s, health=lambda docs: urun.health(docs, expected))
     print("site: %s (%d matrix cells, latest %s)" % (s, len(idx["matrix"]), idx["latest_nightly"]))
     return failed + ci_jobs(out)
 
