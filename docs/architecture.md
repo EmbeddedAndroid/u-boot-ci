@@ -11,28 +11,28 @@ branch every night; `adhoc.yml` (workflow_dispatch) and `adhoc-issue.yml`
 ad-hoc runs.
 
 A run is three jobs (four when it ends early, see `finalize`), one after
-the other, each on its own self-hosted CIL runner
-(`runs-on: [self-hosted, cil, [arm64,] <cpu>c-<ram>g-<disk>g]`):
-one ephemeral VM per job, sized from the label; fork pull requests are
-dropped before they reach a runner. Only `ci`, which does all the work on
-the code under test, leases from the xeon pool (at most 32 CPUs, 32 GB,
-750 GB per lease, one host). `prepare` and `submit`, and the request jobs
-of the ad-hoc workflows, carry the `arm64` label and lease small VMs from
-the arm64 pool (at most 4 CPUs, 8 GB, 200 GB per lease; one host, two
-leases at a time), which keeps their load and power draw off the xeons.
+the other, each on its own self-hosted CIL runner.
+The shape label selects CPUs, RAM and disk. Fork pull requests are
+dropped before they reach a runner. The two build jobs (`run.yml`'s
+`ci` and `pin-candidate.yml`'s `build`) use x86 runners. The request,
+prepare, submit, finalize, pin watcher and test jobs use `arm64` and
+`host-8` together. The bridge must support `host-<id>` before enabling
+these workflows. A busy host queues the request.
+
 Every job builds a container from `docker/` and runs the repository's
 commands in it (`scripts/in-container.sh`), the same container used
 locally: the CI image for `ci`, the control image (`--target control`:
 git, curl, b4 and the Python of the run document and the LAVA client)
-for `prepare`, `submit` and `finalize`. Both images build on x86_64 and
-arm64.
+for `prepare`, `submit`, `finalize` and the pin watcher. Both pin
+workflows install the native GitHub CLI with `scripts/ensure-gh.sh`.
+The tests use the full CI and dashboard images on arm64.
 
 | job | runner | runs U-Boot code | secrets | does |
 |---|---|---|---|---|
-| prepare | CIL arm64, `2c-4g-20g` | no | none (writes gh-pages) | resolves the branch commit, the newest linux-next tag and the latest nightly of that branch (the baseline); for an ad-hoc run fetches the series with b4 and applies them with `git am` (`ubci.stack`); creates the run document (`ubci.run new`) and publishes it, state `building` |
+| prepare | CIL arm64, `host-8`, `2c-4g-20g` | no | none (writes gh-pages) | resolves the branch commit, the newest linux-next tag and the latest nightly of that branch (the baseline); for an ad-hoc run fetches the series with b4 and applies them with `git am` (`ubci.stack`); creates the run document (`ubci.run new`) and publishes it, state `building` |
 | ci | CIL xeon, `32c-32g-200g` | yes | none | builds pristine linux-next and the initramfs once per tag and config (Actions cache, [linux-payload.md](linux-payload.md)) and uploads them, then `scripts/run-all.sh`: applies the stack of an ad-hoc run, runs the host checks (`scripts/host-check.sh`: carry, buildman, fragments, checkpatch, docs, sandbox and QEMU test.py), builds every queued board and stack (`scripts/build-target.sh`: U-Boot with the run fingerprint, for the open stack TF-A BL31 + OP-TEE from the pins and the FIP, the ESP with the UKI, the qcomflash package) and sizes every build |
-| submit | CIL arm64, `2c-4g-20g` | no | environment `lava-hw`: `LAVA_TOKEN`, BL2 pins, the private store token (writes gh-pages) | records the Linux payload and the host checks, adds the BL2 to the open-stack packages (and for a private board BL2, BL31 and OP-TEE with the FIP around U-Boot, [private-firmware.md](private-firmware.md)), uploads each package to the LAVA artifact store, submits the jobs (device choice and cap below), collects results every 5 minutes and republishes the dashboard until the run is done |
-| finalize | CIL arm64, `2c-4g-20g`, only when the run ended before `submit` did | no | none (writes gh-pages) | closes the published run document (`ubci.run close`): the run and its unfinished targets become `cancelled` after a cancel, `error` after a failure, with the reason |
+| submit | CIL arm64, `host-8`, `2c-4g-20g` | no | environment `lava-hw`: `LAVA_TOKEN`, BL2 pins, the private store token (writes gh-pages) | records the Linux payload and the host checks, adds the BL2 to the open-stack packages (and for a private board BL2, BL31 and OP-TEE with the FIP around U-Boot, [private-firmware.md](private-firmware.md)), uploads each package to the LAVA artifact store, submits the jobs (device choice and cap below), collects results every 5 minutes and republishes the dashboard until the run is done |
+| finalize | CIL arm64, `host-8`, `2c-4g-20g`, only when the run ended before `submit` did | no | none (writes gh-pages) | closes the published run document (`ubci.run close`): the run and its unfinished targets become `cancelled` after a cancel, `error` after a failure, with the reason |
 
 `run-all.sh` runs every step whatever the earlier ones did: a failing check,
 a check that could not run or a failed build is recorded and the next step

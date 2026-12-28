@@ -100,10 +100,9 @@ uploads for at most 6 hours.)
 - The CIL bridge concurrency cap of this repository. A run holds one CIL
   runner at a time (ad-hoc request, `prepare`, `ci`, `submit`), so the
   nightly holds two (one per branch); 4 covers the nightly and an ad-hoc
-  run side by side. Only `ci` is a xeon lease. The arm64 pool takes two
-  leases at a time, and a `submit` holds its lease while LAVA runs (up to
-  6 h): while both nightly submits run, an ad-hoc run waits for an arm64
-  slot before it starts.
+  run side by side. Use a bridge that accepts `host-8` with
+  `arm64`. Allow for the submit jobs holding a slot while LAVA runs
+  (up to 6 h) and the pin watcher and tests sharing that runner host.
 
 ## The LAVA user
 

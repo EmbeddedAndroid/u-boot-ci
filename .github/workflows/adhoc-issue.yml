@@ -16,7 +16,7 @@ jobs:
     if: github.event.label.name == 'adhoc-approved'
     # Only parses the form (standard library Python) and comments: a small
     # arm64 lease.
-    runs-on: [self-hosted, cil, arm64, 2c-4g-20g]
+    runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
     permissions:
       contents: read
       issues: write

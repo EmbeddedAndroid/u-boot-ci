@@ -12,10 +12,7 @@ import yaml
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORKFLOWS = os.path.join(REPO, ".github", "workflows")
 
-# The largest lease of each CIL pool, GET /api/v1/pools (2026-10-24):
-# cpu, RAM GB, disk GB. A xeon host gives 38 CPUs and 56 GB, so the xeon
-# limit fits one host; the arm64 pool is one host (the VENTUNO Q,
-# max_concurrent 2). The bridge sends a job with the `arm64` label there.
+# Bounds for the runner shapes used by these workflows.
 POOLS = {"xeon": (32, 32, 750), "arm64": (4, 8, 200)}
 # cil-gha-bridge generic profile: a lease lives 6 h.
 LEASE_TTL_MIN = 360
@@ -27,9 +24,9 @@ LEASED = {
     "adhoc.yml": {"request": "arm64"},
     "adhoc-issue.yml": {"request": "arm64"},
     "nightly.yml": {},
-    "tests.yml": {"tests": "xeon"},
-    "pin-watch.yml": {"stock": "xeon"},
-    "pin-candidate.yml": {"build": "xeon", "submit": "xeon"},
+    "tests.yml": {"tests": "arm64"},
+    "pin-watch.yml": {"stock": "arm64"},
+    "pin-candidate.yml": {"build": "xeon", "submit": "arm64"},
 }
 # What runs U-Boot or patch code.
 PATCH_CODE = re.compile(r"scripts/(run-all|host-check|build-target|build-uboot|build-open-stack)\.sh")
@@ -116,6 +113,9 @@ def test_every_job_leases_from_its_pool(wf):
     assert pools == LEASED[wf]
     for n, j in jobs(wf).items():
         assert n in pools or "uses" in j, (wf, n)
+        if n in pools:
+            hosts = [lb for lb in j["runs-on"] if lb.startswith("host-")]
+            assert hosts == (["host-8"] if pools[n] == "arm64" else []), (wf, n, hosts)
 
 
 def test_a_run_is_one_xeon_lease_and_two_arm64_leases():
@@ -135,15 +135,21 @@ def test_every_lease_fits_its_pool(wf):
 
 
 @pytest.mark.parametrize("wf", sorted(LEASED))
-def test_arm64_jobs_use_only_the_control_image_and_no_gh(wf):
-    # The CI image (toolchains, QEMU, Sphinx) is for the xeon job; the
-    # runner image has curl, jq and docker but no gh.
+def test_arm64_tools(wf):
     for n, j in jobs(wf).items():
-        if lease(j) and lease(j)[0] == "arm64":
-            text = run_text(j)
-            for line in text.splitlines():
-                if "docker build" in line:
-                    assert "--target control" in line, (wf, n, line)
+        if not lease(j) or lease(j)[0] != "arm64":
+            continue
+        text = run_text(j)
+        if wf == "tests.yml":
+            assert "Dockerfile.dashboard" in text and "scripts/dry-run.sh" in text
+            continue
+        for line in text.splitlines():
+            if "docker build" in line:
+                assert '--target control -t "$UBCI_IMAGE"' in line, (wf, n, line)
+                assert j["env"]["UBCI_IMAGE"] == "u-boot-ci-control:1"
+        if wf.startswith("pin-"):
+            assert text.index("scripts/ensure-gh.sh") < text.index("gh ")
+        else:
             assert not re.search(r"(^|[\s;|&(])gh ", text, re.M), (wf, n)
 
 

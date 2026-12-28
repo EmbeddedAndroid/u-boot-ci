@@ -58,7 +58,7 @@ env:
 jobs:
   prepare:
     # No U-Boot code runs here, so it may write gh-pages.
-    runs-on: [self-hosted, cil, arm64, 2c-4g-20g]
+    runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
     permissions:
       contents: write
     env:
@@ -242,7 +242,7 @@ jobs:
     # Holds LAVA_TOKEN; runs no U-Boot code.
     needs: [prepare, ci]
     if: ${{ !cancelled() && needs.prepare.result == 'success' }}
-    runs-on: [self-hosted, cil, arm64, 2c-4g-20g]
+    runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
     environment: lava-hw
     timeout-minutes: 360
     permissions:
@@ -315,7 +315,7 @@ jobs:
     # code; writes gh-pages.
     needs: [prepare, ci, submit]
     if: ${{ cancelled() || (failure() && needs.submit.result != 'success') }}
-    runs-on: [self-hosted, cil, arm64, 2c-4g-20g]
+    runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
     timeout-minutes: 30
     permissions:
       contents: write

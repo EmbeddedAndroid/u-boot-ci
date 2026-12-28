@@ -91,13 +91,14 @@ jobs:
     # Holds LAVA_TOKEN and runs this job from the PR branch, so it waits
     # in the lava-pr environment for a required reviewer before it starts.
     needs: build
-    runs-on: [self-hosted, cil, 2c-4g-20g]
+    runs-on: [self-hosted, cil, arm64, host-8, 2c-4g-20g]
     environment: lava-pr
     timeout-minutes: 300
     permissions:
       contents: write
       pull-requests: write
     env:
+      UBCI_IMAGE: u-boot-ci-control:1
       LAVA_TOKEN: ${{ secrets.LAVA_TOKEN }}
       PIN_BL2_RB3GEN2: ${{ secrets.PIN_BL2_RB3GEN2 }}
       PIN_BL2_VENTUNO_Q: ${{ secrets.PIN_BL2_VENTUNO_Q }}
@@ -115,7 +116,7 @@ jobs:
           path: work/artifacts
       - name: Submit, collect, publish and summarize in the PR
         run: |
-          docker build --network host -q -t u-boot-ci:1 docker
+          docker build --network host -q --target control -t "$UBCI_IMAGE" docker
           run="work/artifacts/$FINGERPRINT.json"
           $CI_RUN scripts/site-checkout.sh site
           if [ -z "$LAVA_TOKEN" ]; then
