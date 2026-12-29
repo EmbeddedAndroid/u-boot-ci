@@ -88,3 +88,74 @@ def test_read_carry_once(tmp_path, monkeypatch):
     monkeypatch.setattr(run, "open", record, raising=False)
     run.main(["new", str(tmp_path / "n"), "--id", "n", "--commit", "a" * 40, "--fingerprint", "n"])
     assert len(files) == 1
+
+
+@pytest.mark.parametrize("stage,reason", [
+    ("first", "first boot fingerprint not verified"),
+    ("before-reset", "first boot verified, reset check not reached"),
+    ("reset", "first boot verified, reset fingerprint not verified"),
+    ("partial", "first boot verified, reset fingerprint not verified"),
+    ("missing", "first boot verified, reset fingerprint not verified"),
+    ("hang-before-console", "EFI stub ran without kernel console output"),
+    ("early-panic", "kernel panic or oops before login"),
+    ("no-login", "Linux started without a login prompt"),
+    ("nothing-booted", "bootloader returned to its prompt"),
+    ("no-efi-stub", "no EFI stub or kernel output"),
+])
+def test_gate_reports_the_unverified_boot(green, stage, reason, capsys):
+    from fwci.collect import NOT_REACHED
+
+    path, doc = green
+    t = doc["targets"][1]
+    reset = [c for c in t["cases"] if c["suite"].endswith("-reset")]
+    if stage == "first":
+        t["cases"][0]["result"] = "fail"
+        t["fingerprint_gate"] = "fail"
+    elif stage == "before-reset":
+        for c in reset:
+            c.update(result="skip", note=NOT_REACHED)
+    elif stage == "reset":
+        for c in reset:
+            c["result"] = "fail"
+        t["fingerprint_gate"] = "fail"
+    elif stage == "partial":
+        reset[0].update(result="skip", note=NOT_REACHED)
+    elif stage == "missing":
+        t["cases"] = [c for c in t["cases"] if c not in reset]
+    else:
+        t["linux_boot"].update(verdict="fail", stage=stage)
+    with open(path, "w") as f:
+        json.dump(doc, f)
+    with pytest.raises(SystemExit) as e:
+        run.main(["gate", path])
+    assert e.value.code == 1
+    assert "rb3gen2/open: " + reason in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("board,reset,gate,error", [
+    ("uno-q", "skip", "pass", "first boot verified, reset check not reached"),
+    ("ventuno-q", "fail", "fail", "first boot verified, reset fingerprint not verified"),
+    ("rb3gen2", "pass", "pass", None),
+])
+def test_site_reset_verdict(tmp_path, board, reset, gate, error):
+    import samples
+    from fwci.collect import NOT_REACHED
+
+    first, second = run.GATE_SUITES
+    cases = [samples.case("u_boot_20", "pass", first), samples.case("u_boot_20", reset, second)]
+    if reset == "skip":
+        cases[1]["note"] = NOT_REACHED
+    target = samples.target(board, "open", gate=gate, cases=cases)
+    if error:
+        target["linux_boot"].update(verdict="not-run", stage="not-reached")
+    (tmp_path / "runs").mkdir()
+    (tmp_path / "runs" / "n1.json").write_text(json.dumps(samples.run(targets=[target])))
+    expected = {(board, "open"): {(s, "u_boot_20") for s in run.GATE_SUITES}}
+    run.write_site(str(tmp_path), expected)
+    cell, = json.loads((tmp_path / "index.json").read_text())["matrix"]
+    if error:
+        assert cell["gate"] == "fail"
+        assert cell["gate_error"] == error
+    else:
+        assert cell["gate"] == "pass"
+        assert "gate_error" not in cell

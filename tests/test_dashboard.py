@@ -16,7 +16,7 @@ import threading
 
 import pytest
 
-from fwci import site
+from fwci.collect import NOT_REACHED
 from ubci import run as urun
 
 import boottime_samples
@@ -37,7 +37,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 
 @pytest.fixture(scope="module")
-def url(tmp_path_factory):
+def url(tmp_path_factory, request):
     d = tmp_path_factory.mktemp("www") / "site"
     shutil.copytree(DASHBOARD, d)
     (d / "runs").mkdir()
@@ -52,9 +52,21 @@ def url(tmp_path_factory):
     runs[0]["boot_time_reference"]["boards"]["qcs615-ride"]["boots"].append(nodate)
     runs[-1]["run"]["ci_url"] = "https://example.org/n2"
     runs[-1]["host_checks"] = [{"name": c, "result": "pass"} for c in sorted(urun.REQUIRED_HOST_CHECKS)]
+    expected = {("rb3gen2", "open"): set()}
+    if getattr(request, "param", None) == "reset":
+        expected = {}
+        for board in ("uno-q", "ventuno-q"):
+            reset = samples.case("u_boot_20", "fail", "firmware-fingerprint-reset")
+            if board == "uno-q":
+                reset.update(result="skip", note=NOT_REACHED)
+            cases = [samples.case("u_boot_20", "pass", "firmware-fingerprint"), reset]
+            runs[-1]["targets"].append(samples.target(
+                board, "open", boot="not-run", stage="not-reached", cases=cases,
+                gate="pass" if board == "uno-q" else "fail"))
+            expected[board, "open"] = {(suite, "u_boot_20") for suite in urun.GATE_SUITES}
     for r in runs + [m]:
         (d / "runs" / (r["run"]["id"] + ".json")).write_text(json.dumps(r))
-    site.write(str(d), health=lambda docs: urun.health(docs, {("rb3gen2", "open"): set()}))
+    urun.write_site(str(d), expected)
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(d)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     yield "http://127.0.0.1:%d/index.html" % srv.server_address[1]
@@ -226,5 +238,19 @@ def test_nightly_health_at_top(browser, url):
         assert status.inner_text().endswith(text + " without a result")
     pg.evaluate("view().health.last_result.updated = 'bad'; refreshView()")
     assert "days without a result unknown" in status.inner_text()
+    assert not errors
+    pg.close()
+
+
+@pytest.mark.parametrize("url", ["reset"], indirect=True)
+def test_unverified_reset_does_not_imply_a_stale_flash(browser, url):
+    pg, errors = open_page(browser, url)
+    alerts = pg.locator("#alerts").inner_text()
+    assert "first boot verified, reset check not reached" in alerts
+    assert "first boot verified, reset fingerprint not verified" in alerts
+    assert "console did not show this build" not in alerts
+    for board in ("uno-q", "ventuno-q"):
+        row = pg.locator("#matrix tr", has=pg.get_by_text(board, exact=True))
+        assert row.locator(".row", has_text="fingerprint").get_by_text("fail", exact=True).count() == 1
     assert not errors
     pg.close()

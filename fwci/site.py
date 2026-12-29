@@ -127,7 +127,8 @@ def boottime_view(nightlies):
     return {"history": hist, "stages": boottime.STAGES, "headline_stage": boottime.HEADLINE_STAGE}
 
 
-def cell(run, t):
+def cell(run, t, gate_error=None):
+    error = gate_error(t) if gate_error else None
     boot = t.get("linux_boot", {})
     return {
         "run": run["run"]["id"],
@@ -135,7 +136,8 @@ def cell(run, t):
         "state": t["state"], "state_detail": t.get("state_detail", ""),
         "queue_position": t.get("queue_position"),
         "fingerprint": t.get("fingerprint", ""),
-        "gate": t.get("fingerprint_gate", "not-run"),
+        "gate": "fail" if error else t.get("fingerprint_gate", "not-run"),
+        **({"gate_error": error} if error else {}),
         "boot": boot.get("verdict", "not-run"),
         "boot_stage": boot.get("stage", "not-reached"),
         "versus": boot.get("versus_baseline", "unknown"),
@@ -152,7 +154,7 @@ def cell(run, t):
     }
 
 
-def nightly(nightlies):
+def nightly(nightlies, gate_error=None):
     """The view of one base branch: its latest nightly, the history and
     the per-case history of its recent nightlies."""
     latest = nightlies[0] if nightlies else None
@@ -160,7 +162,7 @@ def nightly(nightlies):
     for r in reversed(nightlies[:HISTORY]):
         for t in r["targets"]:
             k = "%s/%s" % (t["board"], t["stack"])
-            history.setdefault(k, []).append(cell(r, t))
+            history.setdefault(k, []).append(cell(r, t, gate_error))
             ch = case_history.setdefault(k, {"runs": [], "cases": {}})
             n = len(ch["runs"])
             ch["runs"].append(r["run"]["id"])
@@ -170,7 +172,7 @@ def nightly(nightlies):
                 ch["cases"][cid] = ch["cases"].get(cid, "-" * n) + now.get(cid, "-")
     return {
         "latest_nightly": latest["run"]["id"] if latest else None,
-        "matrix": [cell(latest, t) for t in latest["targets"]] if latest else [],
+        "matrix": [cell(latest, t, gate_error) for t in latest["targets"]] if latest else [],
         "host_checks": latest["host_checks"] if latest else [],
         "linux": latest.get("linux") if latest else None,
         "history": history,
@@ -191,12 +193,12 @@ def base_of(r):
     return dict(b, url=links.commit_url(b["repo"], b["commit"]))
 
 
-def build(runs, default_branch="main", health=None):
+def build(runs, default_branch="main", health=None, gate_error=None):
     by_branch = {}
     for r in runs:
         if r["run"]["kind"] == "nightly":
             by_branch.setdefault(r["run"]["base"].get("branch", default_branch), []).append(r)
-    branches = {b: nightly(rs) for b, rs in by_branch.items()}
+    branches = {b: nightly(rs, gate_error) for b, rs in by_branch.items()}
     if health:
         for branch, docs in by_branch.items():
             branches[branch]["health"] = health(docs)
@@ -235,8 +237,8 @@ def build(runs, default_branch="main", health=None):
     return idx
 
 
-def write(site_dir, health=None):
-    idx = build(load_runs(os.path.join(site_dir, "runs")), health=health)
+def write(site_dir, health=None, gate_error=None):
+    idx = build(load_runs(os.path.join(site_dir, "runs")), health=health, gate_error=gate_error)
     tmp = os.path.join(site_dir, "index.json.tmp")
     with open(tmp, "w") as f:
         json.dump(idx, f, indent=1, sort_keys=True)

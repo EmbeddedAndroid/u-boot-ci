@@ -220,6 +220,13 @@ and reach Linux. Unconfigured combinations such as a board without an
 SPL config carry no boot requirement. Ad hoc runs retain their original
 completion rules.
 
+The collector records the fingerprint checks that ran. A job that
+stops in U-Boot before reset can therefore record a first-boot pass.
+The nightly gate and the latest matrix require both boots. They report
+an unreached reset only when LAVA marked every required reset check as
+never started. A missing or partial reset result still fails verification.
+A verified reset followed by a Linux failure reports the boot stage.
+
 ## Nightly changes
 
 Read `branches.main.health` in the dashboard index. The last good

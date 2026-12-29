@@ -45,8 +45,9 @@ nightly of the branch selected above it (`main` or `master`):
   job passes this gate only when the board's console shows U-Boot (and, on
   the open stack, TF-A BL31 and OP-TEE) with this cell's fingerprint, and
   the pinned BL2 with its own, on the first boot and on the boot that
-  starts Linux. A cell whose gate failed ran something else; its results
-  are not counted and it raises no regression.
+  starts Linux. The nightly matrix reports which boot lacked verification.
+  A missing banner can mean the board stopped before printing it. Check
+  the console for a different fingerprint before diagnosing a stale flash.
 - *boots Linux*: the first-class verdict. Yes means the board reached a
   login prompt on the pristine linux-next payload. No comes with where it
   stopped (no kernel output after the bootloader handed off, kernel

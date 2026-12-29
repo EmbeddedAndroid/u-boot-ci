@@ -15,7 +15,7 @@ import sys
 
 import yaml
 
-from fwci import lava_jobs, schema, site
+from fwci import lava_jobs, schema
 
 from . import config, jobs
 from . import run as urun
@@ -159,7 +159,7 @@ def main(out):
     for f in os.listdir(os.path.join(config.ROOT, "dashboard")):
         shutil.copy(os.path.join(config.ROOT, "dashboard", f), s)
     expected = urun.required_boots()
-    idx = site.write(s, health=lambda docs: urun.health(docs, expected))
+    idx = urun.write_site(s, expected)
     print("site: %s (%d matrix cells, latest %s)" % (s, len(idx["matrix"]), idx["latest_nightly"]))
     return failed + ci_jobs(out)
 

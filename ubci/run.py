@@ -633,6 +633,35 @@ def required_boots():
     return expected
 
 
+def fingerprint_error(t, required):
+    if t["state"] != "done":
+        return None
+    first, reset = GATE_SUITES
+    seen = {(c["suite"], c["name"]) for c in t["cases"] if c["result"] == "pass"}
+    missing = required - seen
+    if any(s == first for s, _ in missing):
+        return "first boot fingerprint not verified"
+    if missing:
+        checks = [c for c in t["cases"] if c["suite"] == reset]
+        if (checks and all(c["result"] == "skip" and c.get("note") == fcollect.NOT_REACHED
+                           for c in checks)
+                and {(reset, c["name"]) for c in checks} == missing):
+            return "first boot verified, reset check not reached"
+        return "first boot verified, reset fingerprint not verified"
+    if t.get("fingerprint_gate") != "pass":
+        return "fingerprint not verified"
+    return None
+
+
+BOOT_FAILURES = {
+    "nothing-booted": "bootloader returned to its prompt",
+    "no-efi-stub": "no EFI stub or kernel output",
+    "hang-before-console": "EFI stub ran without kernel console output",
+    "early-panic": "kernel panic or oops before login",
+    "no-login": "Linux started without a login prompt",
+}
+
+
 def boot_results(run, expected):
     results = {}
     for key, required in expected.items():
@@ -641,13 +670,14 @@ def boot_results(run, expected):
             results[key] = "missing" if not targets else "duplicate"
             continue
         t = targets[0]
-        seen = {(c["suite"], c["name"]) for c in t["cases"] if c["result"] == "pass"}
+        error = fingerprint_error(t, required)
+        boot = t.get("linux_boot", {})
         if t["state"] != "done":
             results[key] = "%s: %s" % (t["state"], t.get("state_detail", "missing result"))
-        elif t.get("fingerprint_gate") != "pass" or not required <= seen:
-            results[key] = "fingerprint not verified"
-        elif t.get("linux_boot", {}).get("verdict") != "pass":
-            results[key] = "Linux did not boot"
+        elif error:
+            results[key] = error
+        elif boot.get("verdict") != "pass":
+            results[key] = BOOT_FAILURES.get(boot.get("stage"), "Linux did not boot")
         else:
             results[key] = "pass"
     return results
@@ -690,6 +720,14 @@ def health(docs, expected):
                                     meta["base"].get("branch", "main"), name, status, meta.get("ci_url") or meta["id"])})
             previous[name] = ok
     return {"last_good": good, "last_result": measured, "last_report": latest, "changes": changes[-50:]}
+
+
+def write_site(path, expected):
+    def gate_error(t):
+        required = expected.get((t["board"], t["stack"]))
+        return fingerprint_error(t, required) if required else None
+
+    return site.write(path, health=lambda docs: health(docs, expected), gate_error=gate_error)
 
 
 def gate(args):
@@ -839,8 +877,7 @@ def main(argv=None):
     a.add_argument("site_dir")
     args = ap.parse_args(argv)
     if args.cmd == "site":
-        expected = required_boots()
-        site.write(args.site_dir, health=lambda docs: health(docs, expected))
+        write_site(args.site_dir, required_boots())
     else:
         {"gate": gate, "new": new, "host": host, "render": render, "submit": submit, "skip": skip, "summary": summary, "finished": finished, "linux": set_linux,
          "collect": collect, "close": close, "built": built, "stockref": stockref, "backfill": backfill}[args.cmd](args)
