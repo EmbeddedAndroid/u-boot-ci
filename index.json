@@ -37739,7 +37739,9 @@
       },
       "distance": {},
       "fingerprint": "ubci-53113415856-1-main-open-kaanapali-mtp",
-      "fragments_missing": [],
+      "fragments_missing": [
+       "kaanapali-mtp.config"
+      ],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
@@ -48744,7 +48746,9 @@
        "tf-a": 99
       },
       "fingerprint": "ubci-53113415856-1-main-open-qcs615-ride",
-      "fragments_missing": [],
+      "fragments_missing": [
+       "qcs615-ride.config"
+      ],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
@@ -54378,13 +54382,13 @@
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
-      "no_spl": null,
+      "no_spl": "board",
       "queue_position": null,
       "run": "ubci-53113415856-1-main",
       "spl_in_flight": [],
       "stack": "spl",
-      "state": "queued",
-      "state_detail": "",
+      "state": "skipped",
+      "state_detail": "no SPL stack for this board: no SPL in flight for this board",
       "versus": "unknown"
      }
     ],
@@ -56103,7 +56107,7 @@
       "fingerprint": "ubci-53113415856-1-main-stock-rb3gen2",
       "fragments_missing": [],
       "gate": "not-run",
-      "job_url": "",
+      "job_url": "https://lava.infra.foundries.io/scheduler/job/777553",
       "new_fail": 0,
       "no_spl": null,
       "queue_position": null,
@@ -63341,7 +63345,9 @@
       },
       "distance": {},
       "fingerprint": "ubci-53113415856-1-main-open-sm8750-mtp",
-      "fragments_missing": [],
+      "fragments_missing": [
+       "sm8750-mtp.config"
+      ],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
@@ -67159,7 +67165,9 @@
        "tf-a": 99
       },
       "fingerprint": "ubci-53113415856-1-main-open-uno-q",
-      "fragments_missing": [],
+      "fragments_missing": [
+       "arduino-uno-q.config"
+      ],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
@@ -68035,13 +68043,13 @@
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
-      "no_spl": null,
+      "no_spl": "board",
       "queue_position": null,
       "run": "ubci-53113415856-1-main",
       "spl_in_flight": [],
       "stack": "spl",
-      "state": "queued",
-      "state_detail": "",
+      "state": "skipped",
+      "state_detail": "no SPL stack for this board: no SPL in flight for this board",
       "versus": "unknown"
      }
     ],
@@ -69889,7 +69897,7 @@
       "fingerprint": "ubci-53113415856-1-main-stock-uno-q",
       "fragments_missing": [],
       "gate": "not-run",
-      "job_url": "",
+      "job_url": "https://lava.infra.foundries.io/scheduler/job/777555",
       "new_fail": 0,
       "no_spl": null,
       "queue_position": null,
@@ -71961,7 +71969,9 @@
        "tf-a": 99
       },
       "fingerprint": "ubci-53113415856-1-main-open-ventuno-q",
-      "fragments_missing": [],
+      "fragments_missing": [
+       "arduino-ventuno-q.config"
+      ],
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
@@ -72837,13 +72847,13 @@
       "gate": "not-run",
       "job_url": "",
       "new_fail": 0,
-      "no_spl": null,
+      "no_spl": "board",
       "queue_position": null,
       "run": "ubci-53113415856-1-main",
       "spl_in_flight": [],
       "stack": "spl",
-      "state": "queued",
-      "state_detail": "",
+      "state": "skipped",
+      "state_detail": "no SPL stack for this board: no SPL in flight for this board",
       "versus": "unknown"
      }
     ],
@@ -74562,7 +74572,7 @@
       "fingerprint": "ubci-53113415856-1-main-stock-ventuno-q",
       "fragments_missing": [],
       "gate": "not-run",
-      "job_url": "",
+      "job_url": "https://lava.infra.foundries.io/scheduler/job/777554",
       "new_fail": 0,
       "no_spl": null,
       "queue_position": null,
@@ -74575,9 +74585,59 @@
      }
     ]
    },
-   "host_checks": [],
+   "host_checks": [
+    {
+     "name": "buildman",
+     "result": "pass",
+     "summary": "every snapdragon board built without warnings"
+    },
+    {
+     "name": "carry",
+     "result": "fail",
+     "summary": "urllib.error.URLError: <urlopen error _ssl.c:984: The handshake operation timed out>"
+    },
+    {
+     "name": "checkpatch",
+     "result": "pass",
+     "summary": "3 new commits: 0 with errors, 1 with warnings only"
+    },
+    {
+     "name": "docs",
+     "result": "pass",
+     "summary": "htmldocs built without warnings"
+    },
+    {
+     "name": "fragments",
+     "result": "pass",
+     "summary": "1 combinations built"
+    },
+    {
+     "name": "qemu_arm64",
+     "result": "pass",
+     "summary": "262 passed, 613 skipped, 2 deselected in 123.01s (0:02:03)"
+    },
+    {
+     "name": "sandbox",
+     "result": "pass",
+     "summary": "1469 passed, 229 skipped, 3 deselected, 1 xfailed in 945.08s (0:15:45)"
+    },
+    {
+     "name": "size",
+     "result": "pass",
+     "summary": "kaanapali-mtp-open 1688616 B, lemans-evk-open 1712912 B, lemans-evk-stock 1716800 B, qcs615-ride-open 1652136 B, qcs615-ride-stock 1622168 B, rb3gen2-open 1708296 B, rb3gen2-stock 1703648 B, sm8750-mtp-open 1684936 B, uno-q-open 1611664 B, uno-q-stock 0 B, ventuno-q-open 1693952 B, ventuno-q-stock 1704968 B"
+    }
+   ],
    "latest_nightly": "ubci-53113415856-1-main",
-   "linux": null,
+   "linux": {
+    "commit": "7fb701e686ca2395cb196a473617499557d0e56c",
+    "config": "arch/arm64/configs/defconfig",
+    "image_sha256": "6e82d546d3a56871186b2fc0e28d15fe0de78deec5cd071f031147d2adadc3db",
+    "modules_sha256": "6f29e9997ee26748b2235e219afb846edca78d1c458de80fd51d9d1743ffc8d8",
+    "release": "7.4.0-next-20261229",
+    "tag": "next-20261229",
+    "tag_url": "https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tag/?h=next-20261229",
+    "url": "https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=7fb701e686ca2395cb196a473617499557d0e56c"
+   },
    "matrix": [
     {
      "board": "rb3gen2",
@@ -74621,7 +74681,7 @@
      "fingerprint": "ubci-53113415856-1-main-stock-rb3gen2",
      "fragments_missing": [],
      "gate": "not-run",
-     "job_url": "",
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/777553",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
@@ -74720,13 +74780,13 @@
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
-     "no_spl": null,
+     "no_spl": "board",
      "queue_position": null,
      "run": "ubci-53113415856-1-main",
      "spl_in_flight": [],
      "stack": "spl",
-     "state": "queued",
-     "state_detail": "",
+     "state": "skipped",
+     "state_detail": "no SPL stack for this board: no SPL in flight for this board",
      "versus": "unknown"
     },
     {
@@ -74771,7 +74831,7 @@
      "fingerprint": "ubci-53113415856-1-main-stock-ventuno-q",
      "fragments_missing": [],
      "gate": "not-run",
-     "job_url": "",
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/777554",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
@@ -74837,7 +74897,9 @@
       "tf-a": 99
      },
      "fingerprint": "ubci-53113415856-1-main-open-ventuno-q",
-     "fragments_missing": [],
+     "fragments_missing": [
+      "arduino-ventuno-q.config"
+     ],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
@@ -74870,13 +74932,13 @@
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
-     "no_spl": null,
+     "no_spl": "board",
      "queue_position": null,
      "run": "ubci-53113415856-1-main",
      "spl_in_flight": [],
      "stack": "spl",
-     "state": "queued",
-     "state_detail": "",
+     "state": "skipped",
+     "state_detail": "no SPL stack for this board: no SPL in flight for this board",
      "versus": "unknown"
     },
     {
@@ -74925,7 +74987,7 @@
      "fingerprint": "ubci-53113415856-1-main-stock-uno-q",
      "fragments_missing": [],
      "gate": "not-run",
-     "job_url": "",
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/777555",
      "new_fail": 0,
      "no_spl": null,
      "queue_position": null,
@@ -74991,7 +75053,9 @@
       "tf-a": 99
      },
      "fingerprint": "ubci-53113415856-1-main-open-uno-q",
-     "fragments_missing": [],
+     "fragments_missing": [
+      "arduino-uno-q.config"
+     ],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
@@ -75024,13 +75088,13 @@
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
-     "no_spl": null,
+     "no_spl": "board",
      "queue_position": null,
      "run": "ubci-53113415856-1-main",
      "spl_in_flight": [],
      "stack": "spl",
-     "state": "queued",
-     "state_detail": "",
+     "state": "skipped",
+     "state_detail": "no SPL stack for this board: no SPL in flight for this board",
      "versus": "unknown"
     },
     {
@@ -75141,7 +75205,9 @@
       "tf-a": 99
      },
      "fingerprint": "ubci-53113415856-1-main-open-qcs615-ride",
-     "fragments_missing": [],
+     "fragments_missing": [
+      "qcs615-ride.config"
+     ],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
@@ -75666,7 +75732,9 @@
      },
      "distance": {},
      "fingerprint": "ubci-53113415856-1-main-open-sm8750-mtp",
-     "fragments_missing": [],
+     "fragments_missing": [
+      "sm8750-mtp.config"
+     ],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
@@ -75792,7 +75860,9 @@
      },
      "distance": {},
      "fingerprint": "ubci-53113415856-1-main-open-kaanapali-mtp",
-     "fragments_missing": [],
+     "fragments_missing": [
+      "kaanapali-mtp.config"
+     ],
      "gate": "not-run",
      "job_url": "",
      "new_fail": 0,
@@ -131587,7 +131657,9 @@
     },
     "distance": {},
     "fingerprint": "ubci-53113415856-1-main-open-kaanapali-mtp",
-    "fragments_missing": [],
+    "fragments_missing": [
+     "kaanapali-mtp.config"
+    ],
     "gate": "not-run",
     "job_url": "",
     "new_fail": 0,
@@ -142592,7 +142664,9 @@
      "tf-a": 99
     },
     "fingerprint": "ubci-53113415856-1-main-open-qcs615-ride",
-    "fragments_missing": [],
+    "fragments_missing": [
+     "qcs615-ride.config"
+    ],
     "gate": "not-run",
     "job_url": "",
     "new_fail": 0,
@@ -148226,13 +148300,13 @@
     "gate": "not-run",
     "job_url": "",
     "new_fail": 0,
-    "no_spl": null,
+    "no_spl": "board",
     "queue_position": null,
     "run": "ubci-53113415856-1-main",
     "spl_in_flight": [],
     "stack": "spl",
-    "state": "queued",
-    "state_detail": "",
+    "state": "skipped",
+    "state_detail": "no SPL stack for this board: no SPL in flight for this board",
     "versus": "unknown"
    }
   ],
@@ -149951,7 +150025,7 @@
     "fingerprint": "ubci-53113415856-1-main-stock-rb3gen2",
     "fragments_missing": [],
     "gate": "not-run",
-    "job_url": "",
+    "job_url": "https://lava.infra.foundries.io/scheduler/job/777553",
     "new_fail": 0,
     "no_spl": null,
     "queue_position": null,
@@ -157189,7 +157263,9 @@
     },
     "distance": {},
     "fingerprint": "ubci-53113415856-1-main-open-sm8750-mtp",
-    "fragments_missing": [],
+    "fragments_missing": [
+     "sm8750-mtp.config"
+    ],
     "gate": "not-run",
     "job_url": "",
     "new_fail": 0,
@@ -161007,7 +161083,9 @@
      "tf-a": 99
     },
     "fingerprint": "ubci-53113415856-1-main-open-uno-q",
-    "fragments_missing": [],
+    "fragments_missing": [
+     "arduino-uno-q.config"
+    ],
     "gate": "not-run",
     "job_url": "",
     "new_fail": 0,
@@ -161883,13 +161961,13 @@
     "gate": "not-run",
     "job_url": "",
     "new_fail": 0,
-    "no_spl": null,
+    "no_spl": "board",
     "queue_position": null,
     "run": "ubci-53113415856-1-main",
     "spl_in_flight": [],
     "stack": "spl",
-    "state": "queued",
-    "state_detail": "",
+    "state": "skipped",
+    "state_detail": "no SPL stack for this board: no SPL in flight for this board",
     "versus": "unknown"
    }
   ],
@@ -163737,7 +163815,7 @@
     "fingerprint": "ubci-53113415856-1-main-stock-uno-q",
     "fragments_missing": [],
     "gate": "not-run",
-    "job_url": "",
+    "job_url": "https://lava.infra.foundries.io/scheduler/job/777555",
     "new_fail": 0,
     "no_spl": null,
     "queue_position": null,
@@ -165809,7 +165887,9 @@
      "tf-a": 99
     },
     "fingerprint": "ubci-53113415856-1-main-open-ventuno-q",
-    "fragments_missing": [],
+    "fragments_missing": [
+     "arduino-ventuno-q.config"
+    ],
     "gate": "not-run",
     "job_url": "",
     "new_fail": 0,
@@ -166685,13 +166765,13 @@
     "gate": "not-run",
     "job_url": "",
     "new_fail": 0,
-    "no_spl": null,
+    "no_spl": "board",
     "queue_position": null,
     "run": "ubci-53113415856-1-main",
     "spl_in_flight": [],
     "stack": "spl",
-    "state": "queued",
-    "state_detail": "",
+    "state": "skipped",
+    "state_detail": "no SPL stack for this board: no SPL in flight for this board",
     "versus": "unknown"
    }
   ],
@@ -168410,7 +168490,7 @@
     "fingerprint": "ubci-53113415856-1-main-stock-ventuno-q",
     "fragments_missing": [],
     "gate": "not-run",
-    "job_url": "",
+    "job_url": "https://lava.infra.foundries.io/scheduler/job/777554",
     "new_fail": 0,
     "no_spl": null,
     "queue_position": null,
@@ -168423,9 +168503,59 @@
    }
   ]
  },
- "host_checks": [],
+ "host_checks": [
+  {
+   "name": "buildman",
+   "result": "pass",
+   "summary": "every snapdragon board built without warnings"
+  },
+  {
+   "name": "carry",
+   "result": "fail",
+   "summary": "urllib.error.URLError: <urlopen error _ssl.c:984: The handshake operation timed out>"
+  },
+  {
+   "name": "checkpatch",
+   "result": "pass",
+   "summary": "3 new commits: 0 with errors, 1 with warnings only"
+  },
+  {
+   "name": "docs",
+   "result": "pass",
+   "summary": "htmldocs built without warnings"
+  },
+  {
+   "name": "fragments",
+   "result": "pass",
+   "summary": "1 combinations built"
+  },
+  {
+   "name": "qemu_arm64",
+   "result": "pass",
+   "summary": "262 passed, 613 skipped, 2 deselected in 123.01s (0:02:03)"
+  },
+  {
+   "name": "sandbox",
+   "result": "pass",
+   "summary": "1469 passed, 229 skipped, 3 deselected, 1 xfailed in 945.08s (0:15:45)"
+  },
+  {
+   "name": "size",
+   "result": "pass",
+   "summary": "kaanapali-mtp-open 1688616 B, lemans-evk-open 1712912 B, lemans-evk-stock 1716800 B, qcs615-ride-open 1652136 B, qcs615-ride-stock 1622168 B, rb3gen2-open 1708296 B, rb3gen2-stock 1703648 B, sm8750-mtp-open 1684936 B, uno-q-open 1611664 B, uno-q-stock 0 B, ventuno-q-open 1693952 B, ventuno-q-stock 1704968 B"
+  }
+ ],
  "latest_nightly": "ubci-53113415856-1-main",
- "linux": null,
+ "linux": {
+  "commit": "7fb701e686ca2395cb196a473617499557d0e56c",
+  "config": "arch/arm64/configs/defconfig",
+  "image_sha256": "6e82d546d3a56871186b2fc0e28d15fe0de78deec5cd071f031147d2adadc3db",
+  "modules_sha256": "6f29e9997ee26748b2235e219afb846edca78d1c458de80fd51d9d1743ffc8d8",
+  "release": "7.4.0-next-20261229",
+  "tag": "next-20261229",
+  "tag_url": "https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tag/?h=next-20261229",
+  "url": "https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=7fb701e686ca2395cb196a473617499557d0e56c"
+ },
  "matrix": [
   {
    "board": "rb3gen2",
@@ -168469,7 +168599,7 @@
    "fingerprint": "ubci-53113415856-1-main-stock-rb3gen2",
    "fragments_missing": [],
    "gate": "not-run",
-   "job_url": "",
+   "job_url": "https://lava.infra.foundries.io/scheduler/job/777553",
    "new_fail": 0,
    "no_spl": null,
    "queue_position": null,
@@ -168568,13 +168698,13 @@
    "gate": "not-run",
    "job_url": "",
    "new_fail": 0,
-   "no_spl": null,
+   "no_spl": "board",
    "queue_position": null,
    "run": "ubci-53113415856-1-main",
    "spl_in_flight": [],
    "stack": "spl",
-   "state": "queued",
-   "state_detail": "",
+   "state": "skipped",
+   "state_detail": "no SPL stack for this board: no SPL in flight for this board",
    "versus": "unknown"
   },
   {
@@ -168619,7 +168749,7 @@
    "fingerprint": "ubci-53113415856-1-main-stock-ventuno-q",
    "fragments_missing": [],
    "gate": "not-run",
-   "job_url": "",
+   "job_url": "https://lava.infra.foundries.io/scheduler/job/777554",
    "new_fail": 0,
    "no_spl": null,
    "queue_position": null,
@@ -168685,7 +168815,9 @@
     "tf-a": 99
    },
    "fingerprint": "ubci-53113415856-1-main-open-ventuno-q",
-   "fragments_missing": [],
+   "fragments_missing": [
+    "arduino-ventuno-q.config"
+   ],
    "gate": "not-run",
    "job_url": "",
    "new_fail": 0,
@@ -168718,13 +168850,13 @@
    "gate": "not-run",
    "job_url": "",
    "new_fail": 0,
-   "no_spl": null,
+   "no_spl": "board",
    "queue_position": null,
    "run": "ubci-53113415856-1-main",
    "spl_in_flight": [],
    "stack": "spl",
-   "state": "queued",
-   "state_detail": "",
+   "state": "skipped",
+   "state_detail": "no SPL stack for this board: no SPL in flight for this board",
    "versus": "unknown"
   },
   {
@@ -168773,7 +168905,7 @@
    "fingerprint": "ubci-53113415856-1-main-stock-uno-q",
    "fragments_missing": [],
    "gate": "not-run",
-   "job_url": "",
+   "job_url": "https://lava.infra.foundries.io/scheduler/job/777555",
    "new_fail": 0,
    "no_spl": null,
    "queue_position": null,
@@ -168839,7 +168971,9 @@
     "tf-a": 99
    },
    "fingerprint": "ubci-53113415856-1-main-open-uno-q",
-   "fragments_missing": [],
+   "fragments_missing": [
+    "arduino-uno-q.config"
+   ],
    "gate": "not-run",
    "job_url": "",
    "new_fail": 0,
@@ -168872,13 +169006,13 @@
    "gate": "not-run",
    "job_url": "",
    "new_fail": 0,
-   "no_spl": null,
+   "no_spl": "board",
    "queue_position": null,
    "run": "ubci-53113415856-1-main",
    "spl_in_flight": [],
    "stack": "spl",
-   "state": "queued",
-   "state_detail": "",
+   "state": "skipped",
+   "state_detail": "no SPL stack for this board: no SPL in flight for this board",
    "versus": "unknown"
   },
   {
@@ -168989,7 +169123,9 @@
     "tf-a": 99
    },
    "fingerprint": "ubci-53113415856-1-main-open-qcs615-ride",
-   "fragments_missing": [],
+   "fragments_missing": [
+    "qcs615-ride.config"
+   ],
    "gate": "not-run",
    "job_url": "",
    "new_fail": 0,
@@ -169514,7 +169650,9 @@
    },
    "distance": {},
    "fingerprint": "ubci-53113415856-1-main-open-sm8750-mtp",
-   "fragments_missing": [],
+   "fragments_missing": [
+    "sm8750-mtp.config"
+   ],
    "gate": "not-run",
    "job_url": "",
    "new_fail": 0,
@@ -169640,7 +169778,9 @@
    },
    "distance": {},
    "fingerprint": "ubci-53113415856-1-main-open-kaanapali-mtp",
-   "fragments_missing": [],
+   "fragments_missing": [
+    "kaanapali-mtp.config"
+   ],
    "gate": "not-run",
    "job_url": "",
    "new_fail": 0,
@@ -171387,266 +171527,6 @@
  "stock_boottime": {
   "history": {
    "kaanapali-mtp": [
-    {
-     "device": "kaanapali-mtp-08",
-     "end_time": "2026-11-18T12:41:31.683246Z",
-     "fastboot": false,
-     "job": 584018,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/584018",
-     "last_stage": "login",
-     "linux": 5.815,
-     "ref_line": 5935,
-     "stages": {
-      "ebs": [
-       5.434,
-       6805,
-       0
-      ],
-      "hyp": [
-       3.431,
-       6502,
-       0
-      ],
-      "init": [
-       11.545,
-       7643,
-       0
-      ],
-      "linux": [
-       5.815,
-       6821,
-       0
-      ],
-      "loader": [
-       2.312,
-       5996,
-       1
-      ],
-      "loader_end": [
-       2.316,
-       6155,
-       1
-      ],
-      "login": [
-       17.866,
-       7895,
-       0
-      ],
-      "uefi": [
-       3.514,
-       6510,
-       0
-      ]
-     }
-    },
-    {
-     "device": "kaanapali-mtp-09",
-     "end_time": "2026-11-18T12:41:55.200089Z",
-     "fastboot": false,
-     "job": 584019,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/584019",
-     "last_stage": "login",
-     "linux": 5.856,
-     "ref_line": 5921,
-     "stages": {
-      "ebs": [
-       5.504,
-       6791,
-       0
-      ],
-      "hyp": [
-       3.473,
-       6488,
-       0
-      ],
-      "init": [
-       11.504,
-       7619,
-       0
-      ],
-      "linux": [
-       5.856,
-       6807,
-       0
-      ],
-      "loader": [
-       2.342,
-       5982,
-       1
-      ],
-      "loader_end": [
-       2.346,
-       6141,
-       1
-      ],
-      "login": [
-       18.147,
-       7871,
-       0
-      ],
-      "uefi": [
-       3.568,
-       6496,
-       0
-      ]
-     }
-    },
-    {
-     "device": "kaanapali-mtp-06",
-     "end_time": "2026-11-18T12:42:09.019951Z",
-     "fastboot": false,
-     "job": 584017,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/584017",
-     "last_stage": "login",
-     "linux": 5.85,
-     "ref_line": 5949,
-     "stages": {
-      "ebs": [
-       5.485,
-       6819,
-       0
-      ],
-      "hyp": [
-       3.466,
-       6516,
-       0
-      ],
-      "init": [
-       11.625,
-       7662,
-       0
-      ],
-      "linux": [
-       5.85,
-       6835,
-       0
-      ],
-      "loader": [
-       2.327,
-       6010,
-       1
-      ],
-      "loader_end": [
-       2.331,
-       6169,
-       1
-      ],
-      "login": [
-       18.38,
-       7914,
-       0
-      ],
-      "uefi": [
-       3.562,
-       6524,
-       0
-      ]
-     }
-    },
-    {
-     "device": "kaanapali-mtp-04",
-     "end_time": "2026-11-18T13:36:44.028262Z",
-     "fastboot": false,
-     "job": 584122,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/584122",
-     "last_stage": "login",
-     "linux": 6.083,
-     "ref_line": 5941,
-     "stages": {
-      "ebs": [
-       5.728,
-       6810,
-       0
-      ],
-      "hyp": [
-       3.712,
-       6508,
-       0
-      ],
-      "init": [
-       11.888,
-       7658,
-       0
-      ],
-      "linux": [
-       6.083,
-       6826,
-       0
-      ],
-      "loader": [
-       2.324,
-       6002,
-       1
-      ],
-      "loader_end": [
-       2.328,
-       6161,
-       1
-      ],
-      "login": [
-       18.675,
-       7911,
-       0
-      ],
-      "uefi": [
-       3.81,
-       6516,
-       0
-      ]
-     }
-    },
-    {
-     "device": "kaanapali-mtp-05",
-     "end_time": "2026-11-18T13:51:17.146489Z",
-     "fastboot": false,
-     "job": 584163,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/584163",
-     "last_stage": "login",
-     "linux": 6.097,
-     "ref_line": 5148,
-     "stages": {
-      "ebs": [
-       5.746,
-       6018,
-       0
-      ],
-      "hyp": [
-       3.714,
-       5715,
-       0
-      ],
-      "init": [
-       11.761,
-       6846,
-       0
-      ],
-      "linux": [
-       6.097,
-       6034,
-       0
-      ],
-      "loader": [
-       2.349,
-       5209,
-       1
-      ],
-      "loader_end": [
-       2.358,
-       5368,
-       1
-      ],
-      "login": [
-       18.404,
-       7098,
-       0
-      ],
-      "uefi": [
-       3.794,
-       5723,
-       0
-      ]
-     }
-    },
     {
      "device": "kaanapali-mtp-06",
      "end_time": "2026-11-19T12:42:16.254467Z",
@@ -174606,269 +174486,289 @@
        0
       ]
      }
+    },
+    {
+     "device": "kaanapali-mtp-05",
+     "end_time": "2026-12-31T09:05:52.636828Z",
+     "fastboot": false,
+     "job": 774676,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/774676",
+     "last_stage": "login",
+     "linux": 7.203,
+     "ref_line": 287,
+     "stages": {
+      "bl2": [
+       3.504,
+       630,
+       0
+      ],
+      "bl31": [
+       3.52,
+       633,
+       0
+      ],
+      "init": [
+       10.865,
+       1294,
+       0
+      ],
+      "linux": [
+       7.203,
+       743,
+       0
+      ],
+      "loader": [
+       2.333,
+       302,
+       1
+      ],
+      "loader_end": [
+       3.472,
+       626,
+       0
+      ],
+      "login": [
+       10.945,
+       1307,
+       0
+      ],
+      "optee": [
+       3.776,
+       637,
+       0
+      ],
+      "uboot": [
+       4.755,
+       645,
+       0
+      ]
+     }
+    },
+    {
+     "device": "kaanapali-mtp-09",
+     "end_time": "2026-12-31T11:04:30.631924Z",
+     "fastboot": false,
+     "job": 774926,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/774926",
+     "last_stage": "login",
+     "linux": 7.0,
+     "ref_line": 287,
+     "stages": {
+      "bl2": [
+       3.288,
+       630,
+       0
+      ],
+      "bl31": [
+       3.307,
+       633,
+       0
+      ],
+      "init": [
+       10.664,
+       1305,
+       0
+      ],
+      "linux": [
+       7.0,
+       743,
+       0
+      ],
+      "loader": [
+       2.363,
+       302,
+       1
+      ],
+      "loader_end": [
+       3.256,
+       626,
+       0
+      ],
+      "login": [
+       10.488,
+       1268,
+       0
+      ],
+      "optee": [
+       3.576,
+       637,
+       0
+      ],
+      "uboot": [
+       4.552,
+       645,
+       0
+      ]
+     }
+    },
+    {
+     "device": "kaanapali-mtp-06",
+     "end_time": "2026-12-31T11:29:54.994605Z",
+     "fastboot": false,
+     "job": 774948,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/774948",
+     "last_stage": "login",
+     "linux": 6.988,
+     "ref_line": 274,
+     "stages": {
+      "bl2": [
+       3.304,
+       617,
+       0
+      ],
+      "bl31": [
+       3.336,
+       620,
+       0
+      ],
+      "linux": [
+       6.988,
+       730,
+       0
+      ],
+      "loader": [
+       2.343,
+       289,
+       1
+      ],
+      "loader_end": [
+       3.275,
+       613,
+       0
+      ],
+      "login": [
+       10.296,
+       1231,
+       0
+      ],
+      "optee": [
+       3.593,
+       624,
+       0
+      ],
+      "uboot": [
+       4.568,
+       632,
+       0
+      ]
+     }
+    },
+    {
+     "device": "kaanapali-mtp-03",
+     "end_time": "2026-12-31T11:32:19.999779Z",
+     "fastboot": false,
+     "job": 774949,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/774949",
+     "last_stage": "login",
+     "linux": 6.881,
+     "ref_line": 274,
+     "stages": {
+      "bl2": [
+       3.217,
+       617,
+       0
+      ],
+      "bl31": [
+       3.233,
+       620,
+       0
+      ],
+      "init": [
+       10.529,
+       1283,
+       0
+      ],
+      "linux": [
+       6.881,
+       730,
+       0
+      ],
+      "loader": [
+       2.346,
+       289,
+       1
+      ],
+      "loader_end": [
+       3.185,
+       613,
+       0
+      ],
+      "login": [
+       10.881,
+       1336,
+       0
+      ],
+      "optee": [
+       3.505,
+       624,
+       0
+      ],
+      "uboot": [
+       4.481,
+       632,
+       0
+      ]
+     }
+    },
+    {
+     "device": "kaanapali-mtp-08",
+     "end_time": "2026-12-31T18:08:42.198538Z",
+     "fastboot": false,
+     "job": 775591,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/775591",
+     "last_stage": "login",
+     "linux": 6.942,
+     "ref_line": 274,
+     "stages": {
+      "bl2": [
+       3.229,
+       617,
+       0
+      ],
+      "bl31": [
+       3.261,
+       620,
+       0
+      ],
+      "init": [
+       10.558,
+       1279,
+       0
+      ],
+      "linux": [
+       6.942,
+       730,
+       0
+      ],
+      "loader": [
+       2.328,
+       289,
+       1
+      ],
+      "loader_end": [
+       3.201,
+       613,
+       0
+      ],
+      "login": [
+       10.99,
+       1346,
+       0
+      ],
+      "optee": [
+       3.518,
+       624,
+       0
+      ],
+      "uboot": [
+       4.494,
+       632,
+       0
+      ]
+     }
     }
    ],
    "lemans-evk": [
-    {
-     "device": "rb8-03",
-     "end_time": "2026-11-19T00:03:02.824889Z",
-     "fastboot": false,
-     "job": 586314,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/586314",
-     "last_stage": "login",
-     "linux": 4.76,
-     "ref_line": 6066,
-     "stages": {
-      "ebs": [
-       4.171,
-       6603,
-       0
-      ],
-      "hyp": [
-       1.691,
-       6372,
-       0
-      ],
-      "init": [
-       11.464,
-       7569,
-       0
-      ],
-      "linux": [
-       4.76,
-       6627,
-       0
-      ],
-      "loader": [
-       0.165,
-       6105,
-       1
-      ],
-      "loader_end": [
-       1.595,
-       6368,
-       0
-      ],
-      "login": [
-       20.091,
-       7990,
-       0
-      ],
-      "uefi": [
-       1.803,
-       6383,
-       0
-      ]
-     }
-    },
-    {
-     "device": "rb8-hyd-08",
-     "end_time": "2026-11-19T05:05:20.831197Z",
-     "fastboot": false,
-     "job": 587195,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/587195",
-     "last_stage": "login",
-     "linux": 4.604,
-     "ref_line": 6085,
-     "stages": {
-      "ebs": [
-       4.047,
-       6625,
-       0
-      ],
-      "hyp": [
-       1.68,
-       6394,
-       0
-      ],
-      "init": [
-       11.179,
-       7575,
-       0
-      ],
-      "linux": [
-       4.604,
-       6649,
-       0
-      ],
-      "loader": [
-       0.09,
-       6127,
-       1
-      ],
-      "loader_end": [
-       1.58,
-       6390,
-       0
-      ],
-      "login": [
-       19.214,
-       7953,
-       0
-      ],
-      "uefi": [
-       1.789,
-       6405,
-       0
-      ]
-     }
-    },
-    {
-     "device": "rb8-hyd-03",
-     "end_time": "2026-11-19T06:02:24.338210Z",
-     "fastboot": false,
-     "job": 587311,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/587311",
-     "last_stage": "login",
-     "linux": 4.718,
-     "ref_line": 6081,
-     "stages": {
-      "ebs": [
-       4.11,
-       6618,
-       0
-      ],
-      "hyp": [
-       1.665,
-       6387,
-       0
-      ],
-      "init": [
-       11.377,
-       7578,
-       0
-      ],
-      "linux": [
-       4.718,
-       6642,
-       0
-      ],
-      "loader": [
-       0.093,
-       6120,
-       1
-      ],
-      "loader_end": [
-       1.57,
-       6383,
-       0
-      ],
-      "login": [
-       20.224,
-       7998,
-       0
-      ],
-      "uefi": [
-       1.79,
-       6398,
-       0
-      ]
-     }
-    },
-    {
-     "device": "rb8-03",
-     "end_time": "2026-11-19T07:20:18.743695Z",
-     "fastboot": false,
-     "job": 587402,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/587402",
-     "last_stage": "login",
-     "linux": 4.672,
-     "ref_line": 6069,
-     "stages": {
-      "ebs": [
-       4.112,
-       6606,
-       0
-      ],
-      "hyp": [
-       1.699,
-       6375,
-       0
-      ],
-      "init": [
-       11.312,
-       7562,
-       0
-      ],
-      "linux": [
-       4.672,
-       6630,
-       0
-      ],
-      "loader": [
-       0.169,
-       6108,
-       1
-      ],
-      "loader_end": [
-       1.603,
-       6371,
-       0
-      ],
-      "login": [
-       20.099,
-       7982,
-       0
-      ],
-      "uefi": [
-       1.811,
-       6386,
-       0
-      ]
-     }
-    },
-    {
-     "device": "rb8-02",
-     "end_time": "2026-11-19T07:20:59.309602Z",
-     "fastboot": false,
-     "job": 587408,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/587408",
-     "last_stage": "login",
-     "linux": 4.72,
-     "ref_line": 6055,
-     "stages": {
-      "ebs": [
-       4.128,
-       6597,
-       0
-      ],
-      "hyp": [
-       1.696,
-       6366,
-       0
-      ],
-      "init": [
-       11.436,
-       7562,
-       0
-      ],
-      "linux": [
-       4.72,
-       6621,
-       0
-      ],
-      "loader": [
-       0.167,
-       6099,
-       1
-      ],
-      "loader_end": [
-       1.6,
-       6362,
-       0
-      ],
-      "login": [
-       19.455,
-       7939,
-       0
-      ],
-      "uefi": [
-       1.808,
-       6377,
-       0
-      ]
-     }
-    },
     {
      "device": "rb8-hyd-07",
      "end_time": "2026-11-19T14:12:23.179932Z",
@@ -177828,269 +177728,284 @@
        0
       ]
      }
+    },
+    {
+     "device": "rb8-hyd-02",
+     "end_time": "2026-12-31T14:59:57.443604Z",
+     "fastboot": false,
+     "job": 775378,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/775378",
+     "last_stage": "login",
+     "linux": 7.323,
+     "ref_line": 246,
+     "stages": {
+      "bl2": [
+       1.688,
+       469,
+       0
+      ],
+      "bl31": [
+       1.723,
+       472,
+       0
+      ],
+      "init": [
+       10.808,
+       1009,
+       0
+      ],
+      "linux": [
+       7.323,
+       530,
+       0
+      ],
+      "loader": [
+       0.392,
+       261,
+       0
+      ],
+      "loader_end": [
+       1.656,
+       465,
+       0
+      ],
+      "login": [
+       13.435,
+       1377,
+       0
+      ],
+      "optee": [
+       2.2,
+       476,
+       0
+      ],
+      "uboot": [
+       5.368,
+       485,
+       0
+      ]
+     }
+    },
+    {
+     "device": "rb8-hyd-08",
+     "end_time": "2026-12-31T15:53:25.572484Z",
+     "fastboot": false,
+     "job": 775465,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/775465",
+     "last_stage": "login",
+     "linux": 7.256,
+     "ref_line": 246,
+     "stages": {
+      "bl2": [
+       1.608,
+       469,
+       0
+      ],
+      "bl31": [
+       1.64,
+       472,
+       0
+      ],
+      "init": [
+       10.759,
+       1012,
+       0
+      ],
+      "linux": [
+       7.256,
+       530,
+       0
+      ],
+      "loader": [
+       0.389,
+       261,
+       0
+      ],
+      "loader_end": [
+       1.589,
+       465,
+       0
+      ],
+      "login": [
+       13.337,
+       1375,
+       0
+      ],
+      "optee": [
+       2.133,
+       476,
+       0
+      ],
+      "uboot": [
+       5.3,
+       485,
+       0
+      ]
+     }
+    },
+    {
+     "device": "rb8-hyd-06",
+     "end_time": "2026-12-31T20:50:51.546151Z",
+     "fastboot": false,
+     "job": 775949,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/775949",
+     "last_stage": "login",
+     "linux": 7.255,
+     "ref_line": 245,
+     "stages": {
+      "bl2": [
+       1.606,
+       468,
+       0
+      ],
+      "bl31": [
+       1.642,
+       471,
+       0
+      ],
+      "init": [
+       10.742,
+       1014,
+       0
+      ],
+      "linux": [
+       7.255,
+       529,
+       0
+      ],
+      "loader": [
+       0.375,
+       260,
+       0
+      ],
+      "loader_end": [
+       1.575,
+       464,
+       0
+      ],
+      "login": [
+       13.291,
+       1376,
+       0
+      ],
+      "optee": [
+       2.119,
+       475,
+       0
+      ],
+      "uboot": [
+       5.286,
+       484,
+       0
+      ]
+     }
+    },
+    {
+     "device": "rb8-hyd-10",
+     "end_time": "2026-12-31T21:34:35.558320Z",
+     "fastboot": false,
+     "job": 776035,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/776035",
+     "last_stage": "linux",
+     "linux": 7.397,
+     "ref_line": 259,
+     "stages": {
+      "bl2": [
+       1.67,
+       482,
+       0
+      ],
+      "bl31": [
+       1.702,
+       485,
+       0
+      ],
+      "linux": [
+       7.397,
+       543,
+       0
+      ],
+      "loader": [
+       0.361,
+       274,
+       0
+      ],
+      "loader_end": [
+       1.641,
+       478,
+       0
+      ],
+      "optee": [
+       2.184,
+       489,
+       0
+      ],
+      "uboot": [
+       5.349,
+       498,
+       0
+      ]
+     }
+    },
+    {
+     "device": "rb8-hyd-07",
+     "end_time": "2027-01-01T05:39:15.118391Z",
+     "fastboot": false,
+     "job": 776930,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/776930",
+     "last_stage": "login",
+     "linux": 7.259,
+     "ref_line": 246,
+     "stages": {
+      "bl2": [
+       1.611,
+       469,
+       0
+      ],
+      "bl31": [
+       1.646,
+       472,
+       0
+      ],
+      "init": [
+       10.734,
+       1020,
+       0
+      ],
+      "linux": [
+       7.259,
+       530,
+       0
+      ],
+      "loader": [
+       0.396,
+       261,
+       0
+      ],
+      "loader_end": [
+       1.595,
+       465,
+       0
+      ],
+      "login": [
+       13.136,
+       1359,
+       0
+      ],
+      "optee": [
+       2.14,
+       476,
+       0
+      ],
+      "uboot": [
+       5.295,
+       485,
+       0
+      ]
+     }
     }
    ],
    "qcs615-ride": [
-    {
-     "device": "qcs615-adp-air-03",
-     "end_time": "2026-11-10T16:03:23.180375Z",
-     "fastboot": false,
-     "job": 553285,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/553285",
-     "last_stage": "login",
-     "linux": 4.725,
-     "ref_line": 4464,
-     "stages": {
-      "ebs": [
-       4.288,
-       4824,
-       0
-      ],
-      "hyp": [
-       2.845,
-       4711,
-       0
-      ],
-      "init": [
-       9.683,
-       5537,
-       0
-      ],
-      "linux": [
-       4.725,
-       4836,
-       0
-      ],
-      "loader": [
-       2.415,
-       4489,
-       1
-      ],
-      "loader_end": [
-       2.764,
-       4707,
-       0
-      ],
-      "login": [
-       20.231,
-       5954,
-       0
-      ],
-      "uefi": [
-       2.921,
-       4721,
-       0
-      ]
-     }
-    },
-    {
-     "device": "qcs615-adp-air-01",
-     "end_time": "2026-11-10T19:00:48.644418Z",
-     "fastboot": false,
-     "job": 553904,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/553904",
-     "last_stage": "login",
-     "linux": 4.677,
-     "ref_line": 4443,
-     "stages": {
-      "ebs": [
-       4.236,
-       4803,
-       0
-      ],
-      "hyp": [
-       2.774,
-       4690,
-       0
-      ],
-      "init": [
-       9.704,
-       5512,
-       0
-      ],
-      "linux": [
-       4.677,
-       4815,
-       0
-      ],
-      "loader": [
-       2.401,
-       4468,
-       1
-      ],
-      "loader_end": [
-       2.694,
-       4686,
-       0
-      ],
-      "login": [
-       20.113,
-       5949,
-       0
-      ],
-      "uefi": [
-       2.85,
-       4700,
-       0
-      ]
-     }
-    },
-    {
-     "device": "qcs615-adp-air-03",
-     "end_time": "2026-11-11T16:06:41.670729Z",
-     "fastboot": false,
-     "job": 557866,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/557866",
-     "last_stage": "login",
-     "linux": 4.726,
-     "ref_line": 4437,
-     "stages": {
-      "ebs": [
-       4.287,
-       4797,
-       0
-      ],
-      "hyp": [
-       2.857,
-       4684,
-       0
-      ],
-      "init": [
-       9.656,
-       5502,
-       0
-      ],
-      "linux": [
-       4.726,
-       4809,
-       0
-      ],
-      "loader": [
-       2.413,
-       4462,
-       1
-      ],
-      "loader_end": [
-       2.776,
-       4680,
-       0
-      ],
-      "login": [
-       20.032,
-       5916,
-       0
-      ],
-      "uefi": [
-       2.933,
-       4694,
-       0
-      ]
-     }
-    },
-    {
-     "device": "qcs615-adp-air-01",
-     "end_time": "2026-11-11T18:58:54.700034Z",
-     "fastboot": false,
-     "job": 558169,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/558169",
-     "last_stage": "login",
-     "linux": 4.641,
-     "ref_line": 4443,
-     "stages": {
-      "ebs": [
-       4.193,
-       4803,
-       0
-      ],
-      "hyp": [
-       2.731,
-       4690,
-       0
-      ],
-      "init": [
-       9.558,
-       5506,
-       0
-      ],
-      "linux": [
-       4.641,
-       4815,
-       0
-      ],
-      "loader": [
-       2.408,
-       4468,
-       1
-      ],
-      "loader_end": [
-       2.65,
-       4686,
-       0
-      ],
-      "login": [
-       20.034,
-       5921,
-       0
-      ],
-      "uefi": [
-       2.807,
-       4700,
-       0
-      ]
-     }
-    },
-    {
-     "device": "qcs615-adp-air-03",
-     "end_time": "2026-11-13T16:07:56.556800Z",
-     "fastboot": false,
-     "job": 565938,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/565938",
-     "last_stage": "login",
-     "linux": 4.67,
-     "ref_line": 4437,
-     "stages": {
-      "ebs": [
-       4.242,
-       4798,
-       0
-      ],
-      "hyp": [
-       2.767,
-       4685,
-       0
-      ],
-      "init": [
-       9.726,
-       5512,
-       0
-      ],
-      "linux": [
-       4.67,
-       4810,
-       0
-      ],
-      "loader": [
-       2.411,
-       4463,
-       1
-      ],
-      "loader_end": [
-       2.686,
-       4681,
-       0
-      ],
-      "login": [
-       20.031,
-       5931,
-       0
-      ],
-      "uefi": [
-       2.842,
-       4695,
-       0
-      ]
-     }
-    },
     {
      "device": "qcs615-adp-air-01",
      "end_time": "2026-11-14T13:52:30.333939Z",
@@ -181065,269 +180980,294 @@
        0
       ]
      }
+    },
+    {
+     "device": "qcs615-adp-air-01",
+     "end_time": "2026-12-30T12:46:44.347167Z",
+     "fastboot": false,
+     "job": 771588,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/771588",
+     "last_stage": "login",
+     "linux": 8.039,
+     "ref_line": 236,
+     "stages": {
+      "bl2": [
+       2.615,
+       424,
+       0
+      ],
+      "bl31": [
+       2.646,
+       427,
+       0
+      ],
+      "init": [
+       10.902,
+       951,
+       0
+      ],
+      "linux": [
+       8.039,
+       518,
+       0
+      ],
+      "loader": [
+       2.412,
+       251,
+       1
+      ],
+      "loader_end": [
+       2.614,
+       420,
+       0
+      ],
+      "login": [
+       14.425,
+       1268,
+       0
+      ],
+      "optee": [
+       2.851,
+       431,
+       0
+      ],
+      "uboot": [
+       4.201,
+       439,
+       0
+      ]
+     }
+    },
+    {
+     "device": "qcs615-adp-air-03",
+     "end_time": "2026-12-31T07:38:57.471048Z",
+     "fastboot": false,
+     "job": 774422,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/774422",
+     "last_stage": "login",
+     "linux": 8.055,
+     "ref_line": 248,
+     "stages": {
+      "bl2": [
+       2.613,
+       436,
+       0
+      ],
+      "bl31": [
+       2.644,
+       439,
+       0
+      ],
+      "init": [
+       10.918,
+       964,
+       0
+      ],
+      "linux": [
+       8.055,
+       530,
+       0
+      ],
+      "loader": [
+       2.41,
+       263,
+       1
+      ],
+      "loader_end": [
+       2.612,
+       432,
+       0
+      ],
+      "login": [
+       14.39,
+       1270,
+       0
+      ],
+      "optee": [
+       2.849,
+       443,
+       0
+      ],
+      "uboot": [
+       4.199,
+       451,
+       0
+      ]
+     }
+    },
+    {
+     "device": "qcs615-adp-air-01",
+     "end_time": "2026-12-31T12:46:36.835129Z",
+     "fastboot": false,
+     "job": 775081,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/775081",
+     "last_stage": "login",
+     "linux": 8.129,
+     "ref_line": 235,
+     "stages": {
+      "bl2": [
+       2.69,
+       423,
+       0
+      ],
+      "bl31": [
+       2.721,
+       426,
+       0
+      ],
+      "init": [
+       11.004,
+       952,
+       0
+      ],
+      "linux": [
+       8.129,
+       517,
+       0
+      ],
+      "loader": [
+       2.414,
+       250,
+       1
+      ],
+      "loader_end": [
+       2.689,
+       419,
+       0
+      ],
+      "login": [
+       14.231,
+       1224,
+       0
+      ],
+      "optee": [
+       2.926,
+       430,
+       0
+      ],
+      "uboot": [
+       4.277,
+       438,
+       0
+      ]
+     }
+    },
+    {
+     "device": "qcs615-adp-air-03",
+     "end_time": "2027-01-01T07:39:19.806107Z",
+     "fastboot": false,
+     "job": 777153,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/777153",
+     "last_stage": "login",
+     "linux": 8.168,
+     "ref_line": 235,
+     "stages": {
+      "bl2": [
+       2.713,
+       423,
+       0
+      ],
+      "bl31": [
+       2.745,
+       426,
+       0
+      ],
+      "init": [
+       11.036,
+       951,
+       0
+      ],
+      "linux": [
+       8.168,
+       517,
+       0
+      ],
+      "loader": [
+       2.411,
+       250,
+       1
+      ],
+      "loader_end": [
+       2.713,
+       419,
+       0
+      ],
+      "login": [
+       13.613,
+       1248,
+       0
+      ],
+      "optee": [
+       2.95,
+       430,
+       0
+      ],
+      "uboot": [
+       4.301,
+       438,
+       0
+      ]
+     }
+    },
+    {
+     "device": "qcs615-adp-air-01",
+     "end_time": "2027-01-01T08:15:51.178156Z",
+     "fastboot": false,
+     "job": 777257,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/777257",
+     "last_stage": "login",
+     "linux": 8.129,
+     "ref_line": 235,
+     "stages": {
+      "bl2": [
+       2.709,
+       423,
+       0
+      ],
+      "bl31": [
+       2.741,
+       426,
+       0
+      ],
+      "init": [
+       10.997,
+       951,
+       0
+      ],
+      "linux": [
+       8.129,
+       517,
+       0
+      ],
+      "loader": [
+       2.445,
+       250,
+       1
+      ],
+      "loader_end": [
+       2.708,
+       419,
+       0
+      ],
+      "login": [
+       14.615,
+       1278,
+       0
+      ],
+      "optee": [
+       2.946,
+       430,
+       0
+      ],
+      "uboot": [
+       4.296,
+       438,
+       0
+      ]
+     }
     }
    ],
    "rb3gen2": [
-    {
-     "device": "rb3g2-01",
-     "end_time": "2026-11-16T08:01:42.196168Z",
-     "fastboot": true,
-     "job": 574572,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/574572",
-     "last_stage": "login",
-     "linux": 18.319,
-     "ref_line": 2604,
-     "stages": {
-      "ebs": [
-       18.025,
-       3234,
-       1
-      ],
-      "hyp": [
-       18.015,
-       3121,
-       1
-      ],
-      "init": [
-       22.527,
-       3814,
-       0
-      ],
-      "linux": [
-       18.319,
-       3240,
-       0
-      ],
-      "loader": [
-       17.957,
-       2633,
-       1
-      ],
-      "loader_end": [
-       17.999,
-       2936,
-       1
-      ],
-      "login": [
-       29.695,
-       3993,
-       0
-      ],
-      "uefi": [
-       18.016,
-       3131,
-       1
-      ]
-     }
-    },
-    {
-     "device": "rb3g2-02",
-     "end_time": "2026-11-17T11:42:58.231270Z",
-     "fastboot": true,
-     "job": 579910,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/579910",
-     "last_stage": "login",
-     "linux": 8.405,
-     "ref_line": 2440,
-     "stages": {
-      "ebs": [
-       8.119,
-       2830,
-       1
-      ],
-      "hyp": [
-       8.064,
-       2717,
-       1
-      ],
-      "init": [
-       12.551,
-       3410,
-       0
-      ],
-      "linux": [
-       8.405,
-       2836,
-       0
-      ],
-      "loader": [
-       8.058,
-       2469,
-       1
-      ],
-      "loader_end": [
-       8.063,
-       2713,
-       1
-      ],
-      "login": [
-       19.479,
-       3589,
-       0
-      ],
-      "uefi": [
-       8.064,
-       2727,
-       1
-      ]
-     }
-    },
-    {
-     "device": "rb3g2-hyd-01",
-     "end_time": "2026-11-17T12:46:31.370670Z",
-     "fastboot": true,
-     "job": 580048,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/580048",
-     "last_stage": "login",
-     "linux": 16.382,
-     "ref_line": 2613,
-     "stages": {
-      "ebs": [
-       16.11,
-       3227,
-       1
-      ],
-      "hyp": [
-       16.076,
-       3114,
-       1
-      ],
-      "init": [
-       20.589,
-       3807,
-       0
-      ],
-      "linux": [
-       16.382,
-       3233,
-       0
-      ],
-      "loader": [
-       16.059,
-       2642,
-       1
-      ],
-      "loader_end": [
-       16.069,
-       2928,
-       1
-      ],
-      "login": [
-       27.726,
-       3984,
-       0
-      ],
-      "uefi": [
-       16.076,
-       3124,
-       1
-      ]
-     }
-    },
-    {
-     "device": "rb3g2-04",
-     "end_time": "2026-11-17T15:31:56.048257Z",
-     "fastboot": true,
-     "job": 580347,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/580347",
-     "last_stage": "login",
-     "linux": 6.127,
-     "ref_line": 2437,
-     "stages": {
-      "ebs": [
-       5.855,
-       2827,
-       1
-      ],
-      "hyp": [
-       5.796,
-       2714,
-       1
-      ],
-      "init": [
-       10.299,
-       3407,
-       0
-      ],
-      "linux": [
-       6.127,
-       2833,
-       0
-      ],
-      "loader": [
-       5.787,
-       2466,
-       1
-      ],
-      "loader_end": [
-       5.796,
-       2710,
-       1
-      ],
-      "login": [
-       17.359,
-       3586,
-       0
-      ],
-      "uefi": [
-       5.796,
-       2724,
-       1
-      ]
-     }
-    },
-    {
-     "device": "rb3g2-03",
-     "end_time": "2026-11-18T02:12:01.624865Z",
-     "fastboot": true,
-     "job": 582148,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/582148",
-     "last_stage": "login",
-     "linux": 18.759,
-     "ref_line": 2604,
-     "stages": {
-      "ebs": [
-       18.514,
-       3247,
-       1
-      ],
-      "hyp": [
-       18.504,
-       3140,
-       1
-      ],
-      "init": [
-       22.938,
-       3827,
-       0
-      ],
-      "linux": [
-       18.759,
-       3253,
-       0
-      ],
-      "loader": [
-       18.457,
-       2635,
-       1
-      ],
-      "loader_end": [
-       18.486,
-       2955,
-       1
-      ],
-      "login": [
-       29.962,
-       4006,
-       0
-      ],
-      "uefi": [
-       18.505,
-       3150,
-       1
-      ]
-     }
-    },
     {
      "device": "rb3g2-01",
      "end_time": "2026-11-18T07:37:34.107916Z",
@@ -184317,269 +184257,294 @@
        0
       ]
      }
+    },
+    {
+     "device": "rb3g2-06",
+     "end_time": "2026-12-31T19:03:12.396085Z",
+     "fastboot": false,
+     "job": 775748,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/775748",
+     "last_stage": "login",
+     "linux": 6.847,
+     "ref_line": 244,
+     "stages": {
+      "bl2": [
+       3.583,
+       462,
+       0
+      ],
+      "bl31": [
+       3.615,
+       465,
+       0
+      ],
+      "init": [
+       10.079,
+       981,
+       0
+      ],
+      "linux": [
+       6.847,
+       519,
+       0
+      ],
+      "loader": [
+       2.402,
+       259,
+       1
+      ],
+      "loader_end": [
+       3.567,
+       458,
+       0
+      ],
+      "login": [
+       16.324,
+       1431,
+       0
+      ],
+      "optee": [
+       3.999,
+       469,
+       0
+      ],
+      "uboot": [
+       4.559,
+       477,
+       0
+      ]
+     }
+    },
+    {
+     "device": "rb3g2-hyd-01",
+     "end_time": "2027-01-01T05:18:20.605576Z",
+     "fastboot": false,
+     "job": 776860,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/776860",
+     "last_stage": "login",
+     "linux": 6.392,
+     "ref_line": 244,
+     "stages": {
+      "bl2": [
+       3.128,
+       459,
+       0
+      ],
+      "bl31": [
+       3.16,
+       462,
+       0
+      ],
+      "init": [
+       9.624,
+       979,
+       0
+      ],
+      "linux": [
+       6.392,
+       516,
+       0
+      ],
+      "loader": [
+       2.351,
+       259,
+       1
+      ],
+      "loader_end": [
+       3.112,
+       455,
+       0
+      ],
+      "login": [
+       15.74,
+       1449,
+       0
+      ],
+      "optee": [
+       3.544,
+       466,
+       0
+      ],
+      "uboot": [
+       4.104,
+       474,
+       0
+      ]
+     }
+    },
+    {
+     "device": "rb3g2-04",
+     "end_time": "2027-01-01T06:36:33.079845Z",
+     "fastboot": false,
+     "job": 777081,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/777081",
+     "last_stage": "login",
+     "linux": 6.403,
+     "ref_line": 244,
+     "stages": {
+      "bl2": [
+       3.139,
+       459,
+       0
+      ],
+      "bl31": [
+       3.171,
+       462,
+       0
+      ],
+      "init": [
+       9.67,
+       984,
+       0
+      ],
+      "linux": [
+       6.403,
+       516,
+       0
+      ],
+      "loader": [
+       2.329,
+       259,
+       1
+      ],
+      "loader_end": [
+       3.111,
+       455,
+       0
+      ],
+      "login": [
+       29.558,
+       1483,
+       0
+      ],
+      "optee": [
+       3.555,
+       466,
+       0
+      ],
+      "uboot": [
+       4.115,
+       474,
+       0
+      ]
+     }
+    },
+    {
+     "device": "rb3g2-05",
+     "end_time": "2027-01-01T06:45:15.865840Z",
+     "fastboot": false,
+     "job": 777082,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/777082",
+     "last_stage": "login",
+     "linux": 6.325,
+     "ref_line": 244,
+     "stages": {
+      "bl2": [
+       3.092,
+       459,
+       0
+      ],
+      "bl31": [
+       3.124,
+       462,
+       0
+      ],
+      "init": [
+       9.557,
+       979,
+       0
+      ],
+      "linux": [
+       6.325,
+       516,
+       0
+      ],
+      "loader": [
+       2.333,
+       259,
+       1
+      ],
+      "loader_end": [
+       3.076,
+       455,
+       0
+      ],
+      "login": [
+       11.749,
+       1300,
+       0
+      ],
+      "optee": [
+       3.509,
+       466,
+       0
+      ],
+      "uboot": [
+       4.068,
+       474,
+       0
+      ]
+     }
+    },
+    {
+     "device": "rb3g2-01",
+     "end_time": "2027-01-01T07:26:05.930420Z",
+     "fastboot": false,
+     "job": 777122,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/777122",
+     "last_stage": "login",
+     "linux": 6.642,
+     "ref_line": 244,
+     "stages": {
+      "bl2": [
+       3.282,
+       459,
+       0
+      ],
+      "bl31": [
+       3.314,
+       462,
+       0
+      ],
+      "init": [
+       9.921,
+       986,
+       0
+      ],
+      "linux": [
+       6.642,
+       516,
+       0
+      ],
+      "loader": [
+       2.421,
+       259,
+       1
+      ],
+      "loader_end": [
+       3.267,
+       455,
+       0
+      ],
+      "login": [
+       35.684,
+       1569,
+       0
+      ],
+      "optee": [
+       3.698,
+       466,
+       0
+      ],
+      "uboot": [
+       4.258,
+       474,
+       0
+      ]
+     }
     }
    ],
    "shikra-iqs-evk": [
-    {
-     "device": "shikra-hyd-05",
-     "end_time": "2026-11-18T12:41:52.870546Z",
-     "fastboot": false,
-     "job": 584033,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/584033",
-     "last_stage": "login",
-     "linux": 8.044,
-     "ref_line": 1537,
-     "stages": {
-      "ebs": [
-       7.407,
-       1842,
-       0
-      ],
-      "hyp": [
-       3.948,
-       1701,
-       0
-      ],
-      "init": [
-       12.78,
-       2521,
-       0
-      ],
-      "linux": [
-       8.044,
-       1850,
-       0
-      ],
-      "loader": [
-       2.344,
-       1553,
-       1
-      ],
-      "loader_end": [
-       3.788,
-       1696,
-       0
-      ],
-      "login": [
-       36.942,
-       3244,
-       0
-      ],
-      "uefi": [
-       4.063,
-       1709,
-       0
-      ]
-     }
-    },
-    {
-     "device": "shikra-hyd-07",
-     "end_time": "2026-11-18T12:42:02.697033Z",
-     "fastboot": false,
-     "job": 584011,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/584011",
-     "last_stage": "login",
-     "linux": 9.074,
-     "ref_line": 1537,
-     "stages": {
-      "ebs": [
-       8.479,
-       1841,
-       0
-      ],
-      "hyp": [
-       5.759,
-       1698,
-       0
-      ],
-      "init": [
-       13.666,
-       2512,
-       0
-      ],
-      "linux": [
-       9.074,
-       1849,
-       0
-      ],
-      "loader": [
-       2.334,
-       1553,
-       1
-      ],
-      "loader_end": [
-       5.584,
-       1693,
-       0
-      ],
-      "login": [
-       38.13,
-       3165,
-       0
-      ],
-      "uefi": [
-       5.872,
-       1706,
-       0
-      ]
-     }
-    },
-    {
-     "device": "shikra-cmb-02",
-     "end_time": "2026-11-18T14:19:56.499250Z",
-     "fastboot": false,
-     "job": 584217,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/584217",
-     "last_stage": "login",
-     "linux": 7.296,
-     "ref_line": 1538,
-     "stages": {
-      "ebs": [
-       6.691,
-       1840,
-       0
-      ],
-      "hyp": [
-       3.904,
-       1703,
-       0
-      ],
-      "init": [
-       11.936,
-       2516,
-       0
-      ],
-      "linux": [
-       7.296,
-       1848,
-       0
-      ],
-      "loader": [
-       2.319,
-       1555,
-       1
-      ],
-      "loader_end": [
-       3.731,
-       1698,
-       0
-      ],
-      "login": [
-       33.714,
-       3097,
-       0
-      ],
-      "uefi": [
-       4.016,
-       1711,
-       0
-      ]
-     }
-    },
-    {
-     "device": "shikra-cmb-01",
-     "end_time": "2026-11-18T20:57:46.809820Z",
-     "fastboot": false,
-     "job": 585077,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/585077",
-     "last_stage": "login",
-     "linux": 9.892,
-     "ref_line": 1536,
-     "stages": {
-      "ebs": [
-       9.281,
-       1840,
-       0
-      ],
-      "hyp": [
-       5.633,
-       1698,
-       0
-      ],
-      "init": [
-       14.528,
-       2517,
-       0
-      ],
-      "linux": [
-       9.892,
-       1848,
-       0
-      ],
-      "loader": [
-       2.313,
-       1553,
-       1
-      ],
-      "loader_end": [
-       5.457,
-       1693,
-       0
-      ],
-      "login": [
-       38.371,
-       3108,
-       0
-      ],
-      "uefi": [
-       5.745,
-       1706,
-       0
-      ]
-     }
-    },
-    {
-     "device": "shikra-cmb-01",
-     "end_time": "2026-11-19T07:16:36.166697Z",
-     "fastboot": false,
-     "job": 587405,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/587405",
-     "last_stage": "login",
-     "linux": 9.346,
-     "ref_line": 1536,
-     "stages": {
-      "ebs": [
-       8.709,
-       1840,
-       0
-      ],
-      "hyp": [
-       5.618,
-       1698,
-       0
-      ],
-      "init": [
-       13.954,
-       2512,
-       0
-      ],
-      "linux": [
-       9.346,
-       1848,
-       0
-      ],
-      "loader": [
-       2.313,
-       1553,
-       1
-      ],
-      "loader_end": [
-       5.446,
-       1693,
-       0
-      ],
-      "login": [
-       38.148,
-       3094,
-       0
-      ],
-      "uefi": [
-       5.733,
-       1706,
-       0
-      ]
-     }
-    },
     {
      "device": "shikra-hyd-05",
      "end_time": "2026-11-19T12:41:18.143145Z",
@@ -187439,269 +187404,269 @@
        0
       ]
      }
-    }
-   ],
-   "sm8750-mtp": [
+    },
     {
-     "device": "pakala-hyd-05",
-     "end_time": "2026-11-17T12:40:30.482352Z",
+     "device": "shikra-hyd-04",
+     "end_time": "2026-12-31T12:59:53.373435Z",
      "fastboot": false,
-     "job": 580008,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/580008",
+     "job": 775096,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/775096",
      "last_stage": "login",
-     "linux": 6.003,
-     "ref_line": 2739,
+     "linux": 22.997,
+     "ref_line": 1121,
      "stages": {
       "ebs": [
-       5.699,
-       3266,
+       22.39,
+       1450,
        0
       ],
       "hyp": [
-       4.179,
-       3021,
+       19.669,
+       1307,
        0
       ],
       "init": [
-       10.995,
-       3988,
+       27.656,
+       2127,
        0
       ],
       "linux": [
-       6.003,
-       3282,
+       22.997,
+       1458,
        0
       ],
       "loader": [
        2.336,
-       2754,
+       1137,
        1
       ],
       "loader_end": [
-       3.988,
-       3017,
+       19.509,
+       1302,
        0
       ],
       "login": [
-       21.286,
-       4347,
+       53.543,
+       3044,
        0
       ],
       "uefi": [
-       4.244,
-       3029,
+       19.797,
+       1315,
        0
       ]
      }
     },
     {
-     "device": "pakala-hyd-06",
-     "end_time": "2026-11-18T12:39:48.601667Z",
+     "device": "shikra-hyd-03",
+     "end_time": "2026-12-31T13:22:01.376808Z",
      "fastboot": false,
-     "job": 584038,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/584038",
+     "job": 775170,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/775170",
      "last_stage": "login",
-     "linux": 6.345,
-     "ref_line": 2739,
+     "linux": 23.003,
+     "ref_line": 1121,
      "stages": {
       "ebs": [
-       6.041,
-       3266,
+       22.392,
+       1450,
        0
       ],
       "hyp": [
-       4.508,
-       3021,
+       19.643,
+       1307,
        0
       ],
       "init": [
-       11.337,
-       3988,
+       27.659,
+       2127,
        0
       ],
       "linux": [
-       6.345,
-       3282,
-       0
-      ],
-      "loader": [
-       2.521,
-       2754,
-       0
-      ],
-      "loader_end": [
-       4.329,
-       3017,
-       0
-      ],
-      "login": [
-       18.219,
-       4352,
-       0
-      ],
-      "uefi": [
-       4.585,
-       3029,
-       0
-      ]
-     }
-    },
-    {
-     "device": "pakala-hyd-02",
-     "end_time": "2026-11-18T12:39:54.560809Z",
-     "fastboot": false,
-     "job": 584034,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/584034",
-     "last_stage": "login",
-     "linux": 6.404,
-     "ref_line": 2739,
-     "stages": {
-      "ebs": [
-       6.084,
-       3261,
-       0
-      ],
-      "hyp": [
-       4.516,
-       3021,
-       0
-      ],
-      "init": [
-       11.332,
-       3972,
-       0
-      ],
-      "linux": [
-       6.404,
-       3277,
-       0
-      ],
-      "loader": [
-       2.596,
-       2754,
-       0
-      ],
-      "loader_end": [
-       4.327,
-       3017,
-       0
-      ],
-      "login": [
-       20.903,
-       4347,
-       0
-      ],
-      "uefi": [
-       4.583,
-       3029,
-       0
-      ]
-     }
-    },
-    {
-     "device": "pakala-hyd-04",
-     "end_time": "2026-11-18T12:40:00.123289Z",
-     "fastboot": false,
-     "job": 584036,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/584036",
-     "last_stage": "login",
-     "linux": 6.31,
-     "ref_line": 2739,
-     "stages": {
-      "ebs": [
-       6.006,
-       3268,
-       0
-      ],
-      "hyp": [
-       4.486,
-       3023,
-       0
-      ],
-      "init": [
-       12.249,
-       4115,
-       0
-      ],
-      "linux": [
-       6.31,
-       3284,
+       23.003,
+       1458,
        0
       ],
       "loader": [
        2.34,
-       2754,
+       1137,
        1
       ],
       "loader_end": [
-       4.294,
-       3019,
+       19.48,
+       1302,
        0
       ],
       "login": [
-       24.697,
-       4366,
+       52.38,
+       2974,
        0
       ],
       "uefi": [
-       4.55,
-       3031,
+       19.768,
+       1315,
        0
       ]
      }
     },
     {
-     "device": "pakala-hyd-05",
-     "end_time": "2026-11-18T12:40:01.488040Z",
+     "device": "shikra-hyd-02",
+     "end_time": "2026-12-31T16:38:16.743358Z",
      "fastboot": false,
-     "job": 584037,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/584037",
+     "job": 775525,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/775525",
      "last_stage": "login",
-     "linux": 6.104,
-     "ref_line": 2739,
+     "linux": 22.978,
+     "ref_line": 1121,
      "stages": {
       "ebs": [
-       5.797,
-       3266,
+       22.385,
+       1450,
        0
       ],
       "hyp": [
-       4.293,
-       3021,
+       19.711,
+       1307,
        0
       ],
       "init": [
-       11.096,
-       3988,
+       27.585,
+       2121,
        0
       ],
       "linux": [
-       6.104,
-       3282,
+       22.978,
+       1458,
        0
       ],
       "loader": [
-       2.323,
-       2754,
+       2.377,
+       1137,
        1
       ],
       "loader_end": [
-       4.101,
-       3017,
+       19.538,
+       1302,
        0
       ],
       "login": [
-       22.2,
-       4379,
+       52.081,
+       2772,
        0
       ],
       "uefi": [
-       4.357,
-       3029,
+       19.826,
+       1315,
        0
       ]
      }
     },
+    {
+     "device": "shikra-hyd-07",
+     "end_time": "2027-01-01T04:54:23.219485Z",
+     "fastboot": false,
+     "job": 776814,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/776814",
+     "last_stage": "login",
+     "linux": 22.98,
+     "ref_line": 1121,
+     "stages": {
+      "ebs": [
+       22.356,
+       1450,
+       0
+      ],
+      "hyp": [
+       19.668,
+       1307,
+       0
+      ],
+      "init": [
+       27.587,
+       2120,
+       0
+      ],
+      "linux": [
+       22.98,
+       1458,
+       0
+      ],
+      "loader": [
+       2.343,
+       1137,
+       1
+      ],
+      "loader_end": [
+       19.508,
+       1302,
+       0
+      ],
+      "login": [
+       51.269,
+       2793,
+       0
+      ],
+      "uefi": [
+       19.784,
+       1315,
+       0
+      ]
+     }
+    },
+    {
+     "device": "shikra-cmb-02",
+     "end_time": "2027-01-01T06:46:53.481186Z",
+     "fastboot": false,
+     "job": 777083,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/777083",
+     "last_stage": "login",
+     "linux": 7.866,
+     "ref_line": 1123,
+     "stages": {
+      "ebs": [
+       7.275,
+       1429,
+       0
+      ],
+      "hyp": [
+       3.946,
+       1288,
+       0
+      ],
+      "init": [
+       12.541,
+       2108,
+       0
+      ],
+      "linux": [
+       7.866,
+       1437,
+       0
+      ],
+      "loader": [
+       2.327,
+       1140,
+       1
+      ],
+      "loader_end": [
+       3.773,
+       1283,
+       0
+      ],
+      "login": [
+       34.492,
+       2696,
+       0
+      ],
+      "uefi": [
+       4.059,
+       1296,
+       0
+      ]
+     }
+    }
+   ],
+   "sm8750-mtp": [
     {
      "device": "pakala-hyd-03",
      "end_time": "2026-11-18T12:40:06.069880Z",
@@ -190656,269 +190621,284 @@
        0
       ]
      }
+    },
+    {
+     "device": "pakala-hyd-04",
+     "end_time": "2026-12-31T10:56:22.859838Z",
+     "fastboot": false,
+     "job": 774901,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/774901",
+     "last_stage": "login",
+     "linux": 7.789,
+     "ref_line": 256,
+     "stages": {
+      "bl2": [
+       4.272,
+       540,
+       0
+      ],
+      "bl31": [
+       4.304,
+       543,
+       0
+      ],
+      "linux": [
+       7.789,
+       640,
+       0
+      ],
+      "loader": [
+       2.339,
+       271,
+       1
+      ],
+      "loader_end": [
+       4.256,
+       536,
+       0
+      ],
+      "login": [
+       11.021,
+       1085,
+       0
+      ],
+      "optee": [
+       4.544,
+       547,
+       0
+      ],
+      "uboot": [
+       5.552,
+       555,
+       0
+      ]
+     }
+    },
+    {
+     "device": "pakala-hyd-05",
+     "end_time": "2026-12-31T11:11:07.270081Z",
+     "fastboot": false,
+     "job": 774930,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/774930",
+     "last_stage": "login",
+     "linux": 7.545,
+     "ref_line": 256,
+     "stages": {
+      "bl2": [
+       4.015,
+       538,
+       0
+      ],
+      "bl31": [
+       4.047,
+       541,
+       0
+      ],
+      "linux": [
+       7.545,
+       638,
+       0
+      ],
+      "loader": [
+       2.34,
+       271,
+       1
+      ],
+      "loader_end": [
+       4.0,
+       534,
+       0
+      ],
+      "login": [
+       10.892,
+       1109,
+       0
+      ],
+      "optee": [
+       4.288,
+       545,
+       0
+      ],
+      "uboot": [
+       5.299,
+       553,
+       0
+      ]
+     }
+    },
+    {
+     "device": "pakala-hyd-06",
+     "end_time": "2026-12-31T12:23:54.220391Z",
+     "fastboot": false,
+     "job": 775056,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/775056",
+     "last_stage": "login",
+     "linux": 7.778,
+     "ref_line": 256,
+     "stages": {
+      "bl2": [
+       4.255,
+       538,
+       0
+      ],
+      "bl31": [
+       4.274,
+       541,
+       0
+      ],
+      "init": [
+       11.746,
+       1199,
+       0
+      ],
+      "linux": [
+       7.778,
+       638,
+       0
+      ],
+      "loader": [
+       2.528,
+       271,
+       0
+      ],
+      "loader_end": [
+       4.226,
+       534,
+       0
+      ],
+      "login": [
+       12.565,
+       1325,
+       0
+      ],
+      "optee": [
+       4.527,
+       545,
+       0
+      ],
+      "uboot": [
+       5.535,
+       553,
+       0
+      ]
+     }
+    },
+    {
+     "device": "pakala-hyd-08",
+     "end_time": "2027-01-01T04:31:00.544318Z",
+     "fastboot": false,
+     "job": 776778,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/776778",
+     "last_stage": "login",
+     "linux": 7.871,
+     "ref_line": 269,
+     "stages": {
+      "bl2": [
+       4.355,
+       552,
+       0
+      ],
+      "bl31": [
+       4.371,
+       555,
+       0
+      ],
+      "init": [
+       11.791,
+       1230,
+       0
+      ],
+      "linux": [
+       7.871,
+       652,
+       0
+      ],
+      "loader": [
+       2.611,
+       285,
+       0
+      ],
+      "loader_end": [
+       4.323,
+       548,
+       0
+      ],
+      "login": [
+       11.343,
+       1144,
+       0
+      ],
+      "optee": [
+       4.611,
+       559,
+       0
+      ],
+      "uboot": [
+       5.622,
+       567,
+       0
+      ]
+     }
+    },
+    {
+     "device": "pakala-hyd-07",
+     "end_time": "2027-01-01T04:48:02.210203Z",
+     "fastboot": false,
+     "job": 776811,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/776811",
+     "last_stage": "login",
+     "linux": 7.807,
+     "ref_line": 256,
+     "stages": {
+      "bl2": [
+       4.278,
+       539,
+       0
+      ],
+      "bl31": [
+       4.295,
+       542,
+       0
+      ],
+      "init": [
+       11.727,
+       1195,
+       0
+      ],
+      "linux": [
+       7.807,
+       639,
+       0
+      ],
+      "loader": [
+       2.567,
+       272,
+       0
+      ],
+      "loader_end": [
+       4.246,
+       535,
+       0
+      ],
+      "login": [
+       12.546,
+       1321,
+       0
+      ],
+      "optee": [
+       4.551,
+       546,
+       0
+      ],
+      "uboot": [
+       5.559,
+       554,
+       0
+      ]
+     }
     }
    ],
    "uno-q": [
-    {
-     "device": "unoq-05",
-     "end_time": "2026-11-18T12:45:12.598258Z",
-     "fastboot": false,
-     "job": 584031,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/584031",
-     "last_stage": "login",
-     "linux": 8.213,
-     "ref_line": 3292,
-     "stages": {
-      "ebs": [
-       1.991,
-       3588,
-       0
-      ],
-      "init": [
-       10.207,
-       3950,
-       0
-      ],
-      "linux": [
-       8.213,
-       3617,
-       0
-      ],
-      "loader": [
-       0.198,
-       3309,
-       1
-      ],
-      "loader_end": [
-       1.262,
-       3496,
-       0
-      ],
-      "login": [
-       26.393,
-       4323,
-       0
-      ],
-      "uboot": [
-       2.482,
-       3594,
-       0
-      ],
-      "uefi": [
-       1.461,
-       3502,
-       0
-      ]
-     }
-    },
-    {
-     "device": "unoq-08",
-     "end_time": "2026-11-18T12:47:16.927251Z",
-     "fastboot": false,
-     "job": 584032,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/584032",
-     "last_stage": "login",
-     "linux": 8.409,
-     "ref_line": 3242,
-     "stages": {
-      "ebs": [
-       2.024,
-       3541,
-       0
-      ],
-      "init": [
-       10.402,
-       3903,
-       0
-      ],
-      "linux": [
-       8.409,
-       3570,
-       0
-      ],
-      "loader": [
-       0.217,
-       3258,
-       1
-      ],
-      "loader_end": [
-       1.398,
-       3447,
-       0
-      ],
-      "login": [
-       26.952,
-       4271,
-       0
-      ],
-      "uboot": [
-       2.504,
-       3547,
-       0
-      ],
-      "uefi": [
-       1.598,
-       3453,
-       0
-      ]
-     }
-    },
-    {
-     "device": "unoq-02",
-     "end_time": "2026-11-18T14:16:00.974722Z",
-     "fastboot": false,
-     "job": 584212,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/584212",
-     "last_stage": "login",
-     "linux": 11.242,
-     "ref_line": 3250,
-     "stages": {
-      "ebs": [
-       3.335,
-       3545,
-       0
-      ],
-      "init": [
-       13.205,
-       3907,
-       0
-      ],
-      "linux": [
-       11.242,
-       3574,
-       0
-      ],
-      "loader": [
-       0.269,
-       3266,
-       1
-      ],
-      "loader_end": [
-       1.43,
-       3453,
-       0
-      ],
-      "login": [
-       32.198,
-       4287,
-       0
-      ],
-      "uboot": [
-       3.828,
-       3551,
-       0
-      ],
-      "uefi": [
-       1.609,
-       3459,
-       0
-      ]
-     }
-    },
-    {
-     "device": "unoq-03",
-     "end_time": "2026-11-18T15:50:57.685829Z",
-     "fastboot": false,
-     "job": 584447,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/584447",
-     "last_stage": "login",
-     "linux": 8.557,
-     "ref_line": 3308,
-     "stages": {
-      "ebs": [
-       2.135,
-       3607,
-       0
-      ],
-      "init": [
-       10.521,
-       3969,
-       0
-      ],
-      "linux": [
-       8.557,
-       3636,
-       0
-      ],
-      "loader": [
-       0.282,
-       3324,
-       1
-      ],
-      "loader_end": [
-       1.529,
-       3513,
-       0
-      ],
-      "login": [
-       27.557,
-       4345,
-       0
-      ],
-      "uboot": [
-       2.63,
-       3613,
-       0
-      ],
-      "uefi": [
-       1.708,
-       3519,
-       0
-      ]
-     }
-    },
-    {
-     "device": "unoq-01",
-     "end_time": "2026-11-19T02:03:40.035345Z",
-     "fastboot": false,
-     "job": 586493,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/586493",
-     "last_stage": "login",
-     "linux": 11.583,
-     "ref_line": 3355,
-     "stages": {
-      "ebs": [
-       3.663,
-       3650,
-       0
-      ],
-      "init": [
-       13.548,
-       4012,
-       0
-      ],
-      "linux": [
-       11.583,
-       3679,
-       0
-      ],
-      "loader": [
-       0.27,
-       3371,
-       1
-      ],
-      "loader_end": [
-       1.463,
-       3558,
-       0
-      ],
-      "login": [
-       32.569,
-       4389,
-       0
-      ],
-      "uboot": [
-       4.157,
-       3656,
-       0
-      ],
-      "uefi": [
-       1.643,
-       3564,
-       0
-      ]
-     }
-    },
     {
      "device": "unoq-08",
      "end_time": "2026-11-19T12:46:51.812254Z",
@@ -193908,269 +193888,294 @@
        0
       ]
      }
+    },
+    {
+     "device": "unoq-04",
+     "end_time": "2026-12-31T10:34:06.433710Z",
+     "fastboot": false,
+     "job": 774835,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/774835",
+     "last_stage": "login",
+     "linux": 7.672,
+     "ref_line": 236,
+     "stages": {
+      "bl2": [
+       1.341,
+       384,
+       0
+      ],
+      "bl31": [
+       1.409,
+       398,
+       0
+      ],
+      "init": [
+       9.705,
+       785,
+       0
+      ],
+      "linux": [
+       7.672,
+       456,
+       0
+      ],
+      "loader": [
+       0.697,
+       253,
+       0
+      ],
+      "loader_end": [
+       1.325,
+       380,
+       0
+      ],
+      "login": [
+       11.277,
+       902,
+       0
+      ],
+      "optee": [
+       1.523,
+       406,
+       0
+      ],
+      "uboot": [
+       2.053,
+       417,
+       0
+      ]
+     }
+    },
+    {
+     "device": "unoq-05",
+     "end_time": "2026-12-31T12:15:14.663192Z",
+     "fastboot": false,
+     "job": 775054,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/775054",
+     "last_stage": "login",
+     "linux": 7.498,
+     "ref_line": 222,
+     "stages": {
+      "bl2": [
+       1.23,
+       369,
+       0
+      ],
+      "bl31": [
+       1.307,
+       383,
+       0
+      ],
+      "init": [
+       9.56,
+       770,
+       0
+      ],
+      "linux": [
+       7.498,
+       441,
+       0
+      ],
+      "loader": [
+       0.598,
+       239,
+       0
+      ],
+      "loader_end": [
+       1.212,
+       365,
+       0
+      ],
+      "login": [
+       12.845,
+       887,
+       0
+      ],
+      "optee": [
+       1.414,
+       391,
+       0
+      ],
+      "uboot": [
+       1.953,
+       402,
+       0
+      ]
+     }
+    },
+    {
+     "device": "unoq-08",
+     "end_time": "2026-12-31T15:37:27.322275Z",
+     "fastboot": false,
+     "job": 775428,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/775428",
+     "last_stage": "login",
+     "linux": 7.746,
+     "ref_line": 222,
+     "stages": {
+      "bl2": [
+       1.436,
+       371,
+       0
+      ],
+      "bl31": [
+       1.505,
+       385,
+       0
+      ],
+      "init": [
+       9.787,
+       769,
+       0
+      ],
+      "linux": [
+       7.746,
+       443,
+       0
+      ],
+      "loader": [
+       0.791,
+       240,
+       0
+      ],
+      "loader_end": [
+       1.423,
+       367,
+       0
+      ],
+      "login": [
+       11.378,
+       886,
+       0
+      ],
+      "optee": [
+       1.616,
+       393,
+       0
+      ],
+      "uboot": [
+       2.148,
+       404,
+       0
+      ]
+     }
+    },
+    {
+     "device": "unoq-02",
+     "end_time": "2026-12-31T18:04:51.277272Z",
+     "fastboot": false,
+     "job": 775589,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/775589",
+     "last_stage": "login",
+     "linux": 9.248,
+     "ref_line": 223,
+     "stages": {
+      "bl2": [
+       1.416,
+       369,
+       0
+      ],
+      "bl31": [
+       1.477,
+       383,
+       0
+      ],
+      "init": [
+       11.287,
+       770,
+       0
+      ],
+      "linux": [
+       9.248,
+       441,
+       0
+      ],
+      "loader": [
+       0.777,
+       239,
+       0
+      ],
+      "loader_end": [
+       1.415,
+       365,
+       0
+      ],
+      "login": [
+       13.817,
+       886,
+       0
+      ],
+      "optee": [
+       1.628,
+       391,
+       0
+      ],
+      "uboot": [
+       2.121,
+       402,
+       0
+      ]
+     }
+    },
+    {
+     "device": "unoq-01",
+     "end_time": "2027-01-01T03:23:00.864128Z",
+     "fastboot": false,
+     "job": 776715,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/776715",
+     "last_stage": "login",
+     "linux": 10.028,
+     "ref_line": 223,
+     "stages": {
+      "bl2": [
+       1.386,
+       369,
+       0
+      ],
+      "bl31": [
+       1.446,
+       383,
+       0
+      ],
+      "init": [
+       12.049,
+       770,
+       0
+      ],
+      "linux": [
+       10.028,
+       441,
+       0
+      ],
+      "loader": [
+       0.747,
+       239,
+       0
+      ],
+      "loader_end": [
+       1.385,
+       365,
+       0
+      ],
+      "login": [
+       13.926,
+       887,
+       0
+      ],
+      "optee": [
+       1.598,
+       391,
+       0
+      ],
+      "uboot": [
+       2.091,
+       402,
+       0
+      ]
+     }
     }
    ],
    "ventuno-q": [
-    {
-     "device": "ventunoq-01",
-     "end_time": "2026-11-08T19:47:19.494690Z",
-     "fastboot": false,
-     "job": 549635,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/549635",
-     "last_stage": "login",
-     "linux": 6.353,
-     "ref_line": 2132,
-     "stages": {
-      "ebs": [
-       5.944,
-       2506,
-       0
-      ],
-      "hyp": [
-       1.74,
-       2336,
-       0
-      ],
-      "init": [
-       11.997,
-       3295,
-       0
-      ],
-      "linux": [
-       6.353,
-       2517,
-       0
-      ],
-      "loader": [
-       0.61,
-       2147,
-       0
-      ],
-      "loader_end": [
-       1.615,
-       2331,
-       0
-      ],
-      "login": [
-       32.226,
-       3933,
-       0
-      ],
-      "uefi": [
-       2.171,
-       2395,
-       0
-      ]
-     }
-    },
-    {
-     "device": "ventunoq-hyd-02",
-     "end_time": "2026-11-09T08:23:01.650787Z",
-     "fastboot": false,
-     "job": 550225,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/550225",
-     "last_stage": "login",
-     "linux": 6.328,
-     "ref_line": 2130,
-     "stages": {
-      "ebs": [
-       5.952,
-       2513,
-       0
-      ],
-      "hyp": [
-       1.612,
-       2338,
-       0
-      ],
-      "init": [
-       11.993,
-       3298,
-       0
-      ],
-      "linux": [
-       6.328,
-       2524,
-       0
-      ],
-      "loader": [
-       0.489,
-       2149,
-       0
-      ],
-      "loader_end": [
-       1.504,
-       2333,
-       0
-      ],
-      "login": [
-       32.274,
-       3939,
-       0
-      ],
-      "uefi": [
-       2.072,
-       2397,
-       0
-      ]
-     }
-    },
-    {
-     "device": "ventunoq-01",
-     "end_time": "2026-11-09T19:47:31.412282Z",
-     "fastboot": false,
-     "job": 551165,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/551165",
-     "last_stage": "login",
-     "linux": 5.266,
-     "ref_line": 2119,
-     "stages": {
-      "ebs": [
-       4.9,
-       2493,
-       0
-      ],
-      "hyp": [
-       1.738,
-       2323,
-       0
-      ],
-      "init": [
-       10.881,
-       3278,
-       0
-      ],
-      "linux": [
-       5.266,
-       2504,
-       0
-      ],
-      "loader": [
-       0.611,
-       2134,
-       0
-      ],
-      "loader_end": [
-       1.62,
-       2318,
-       0
-      ],
-      "login": [
-       30.018,
-       3917,
-       0
-      ],
-      "uefi": [
-       2.175,
-       2382,
-       0
-      ]
-     }
-    },
-    {
-     "device": "ventunoq-hyd-02",
-     "end_time": "2026-11-10T13:54:45.417893Z",
-     "fastboot": false,
-     "job": 553185,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/553185",
-     "last_stage": "login",
-     "linux": 5.291,
-     "ref_line": 1870,
-     "stages": {
-      "ebs": [
-       4.922,
-       2250,
-       0
-      ],
-      "hyp": [
-       1.627,
-       2076,
-       0
-      ],
-      "init": [
-       10.929,
-       3034,
-       0
-      ],
-      "linux": [
-       5.291,
-       2261,
-       0
-      ],
-      "loader": [
-       0.502,
-       1887,
-       0
-      ],
-      "loader_end": [
-       1.52,
-       2071,
-       0
-      ],
-      "login": [
-       69.083,
-       9482,
-       0
-      ],
-      "uefi": [
-       2.085,
-       2135,
-       0
-      ]
-     }
-    },
-    {
-     "device": "ventunoq-01",
-     "end_time": "2026-11-10T19:48:26.125624Z",
-     "fastboot": false,
-     "job": 553932,
-     "job_url": "https://lava.infra.foundries.io/scheduler/job/553932",
-     "last_stage": "login",
-     "linux": 5.315,
-     "ref_line": 1989,
-     "stages": {
-      "ebs": [
-       4.918,
-       2363,
-       0
-      ],
-      "hyp": [
-       1.745,
-       2193,
-       0
-      ],
-      "init": [
-       10.947,
-       3148,
-       0
-      ],
-      "linux": [
-       5.315,
-       2374,
-       0
-      ],
-      "loader": [
-       0.61,
-       2004,
-       0
-      ],
-      "loader_end": [
-       1.621,
-       2188,
-       0
-      ],
-      "login": [
-       31.567,
-       3770,
-       0
-      ],
-      "uefi": [
-       2.176,
-       2252,
-       0
-      ]
-     }
-    },
     {
      "device": "ventunoq-hyd-02",
      "end_time": "2026-11-11T13:55:54.184220Z",
@@ -197145,6 +197150,291 @@
        0
       ]
      }
+    },
+    {
+     "device": "ventunoq-hyd-02",
+     "end_time": "2026-12-30T05:37:33.415482Z",
+     "fastboot": false,
+     "job": 770269,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/770269",
+     "last_stage": "login",
+     "linux": 7.976,
+     "ref_line": 232,
+     "stages": {
+      "bl2": [
+       1.508,
+       442,
+       0
+      ],
+      "bl31": [
+       1.536,
+       445,
+       0
+      ],
+      "init": [
+       11.512,
+       1036,
+       0
+      ],
+      "linux": [
+       7.976,
+       531,
+       0
+      ],
+      "loader": [
+       0.508,
+       248,
+       0
+      ],
+      "loader_end": [
+       1.49,
+       438,
+       0
+      ],
+      "login": [
+       14.08,
+       1395,
+       0
+      ],
+      "optee": [
+       1.942,
+       449,
+       0
+      ],
+      "uboot": [
+       2.895,
+       459,
+       0
+      ]
+     }
+    },
+    {
+     "device": "ventunoq-01",
+     "end_time": "2026-12-31T01:18:40.471129Z",
+     "fastboot": false,
+     "job": 773233,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/773233",
+     "last_stage": "login",
+     "linux": 8.821,
+     "ref_line": 245,
+     "stages": {
+      "bl2": [
+       1.601,
+       454,
+       0
+      ],
+      "bl31": [
+       1.632,
+       457,
+       0
+      ],
+      "init": [
+       12.342,
+       1050,
+       0
+      ],
+      "linux": [
+       8.821,
+       543,
+       0
+      ],
+      "loader": [
+       0.606,
+       260,
+       0
+      ],
+      "loader_end": [
+       1.599,
+       450,
+       0
+      ],
+      "login": [
+       15.239,
+       1458,
+       0
+      ],
+      "optee": [
+       2.04,
+       461,
+       0
+      ],
+      "uboot": [
+       2.991,
+       471,
+       0
+      ]
+     }
+    },
+    {
+     "device": "ventunoq-hyd-02",
+     "end_time": "2026-12-31T05:37:52.565008Z",
+     "fastboot": false,
+     "job": 774136,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/774136",
+     "last_stage": "login",
+     "linux": 7.998,
+     "ref_line": 232,
+     "stages": {
+      "bl2": [
+       1.52,
+       445,
+       0
+      ],
+      "bl31": [
+       1.54,
+       448,
+       0
+      ],
+      "init": [
+       11.568,
+       1039,
+       0
+      ],
+      "linux": [
+       7.998,
+       534,
+       0
+      ],
+      "loader": [
+       0.508,
+       251,
+       0
+      ],
+      "loader_end": [
+       1.496,
+       441,
+       0
+      ],
+      "login": [
+       14.599,
+       1461,
+       0
+      ],
+      "optee": [
+       1.947,
+       452,
+       0
+      ],
+      "uboot": [
+       2.9,
+       462,
+       0
+      ]
+     }
+    },
+    {
+     "device": "ventunoq-hyd-02",
+     "end_time": "2026-12-31T20:50:42.266781Z",
+     "fastboot": false,
+     "job": 775950,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/775950",
+     "last_stage": "login",
+     "linux": 7.981,
+     "ref_line": 232,
+     "stages": {
+      "bl2": [
+       1.504,
+       443,
+       0
+      ],
+      "bl31": [
+       1.531,
+       446,
+       0
+      ],
+      "init": [
+       11.576,
+       1042,
+       0
+      ],
+      "linux": [
+       7.981,
+       532,
+       0
+      ],
+      "loader": [
+       0.501,
+       249,
+       0
+      ],
+      "loader_end": [
+       1.486,
+       439,
+       0
+      ],
+      "login": [
+       14.16,
+       1414,
+       0
+      ],
+      "optee": [
+       1.936,
+       450,
+       0
+      ],
+      "uboot": [
+       2.89,
+       460,
+       0
+      ]
+     }
+    },
+    {
+     "device": "ventunoq-01",
+     "end_time": "2027-01-01T01:19:05.719355Z",
+     "fastboot": false,
+     "job": 776408,
+     "job_url": "https://lava.infra.foundries.io/scheduler/job/776408",
+     "last_stage": "login",
+     "linux": 8.803,
+     "ref_line": 232,
+     "stages": {
+      "bl2": [
+       1.598,
+       441,
+       0
+      ],
+      "bl31": [
+       1.63,
+       444,
+       0
+      ],
+      "init": [
+       12.325,
+       1036,
+       0
+      ],
+      "linux": [
+       8.803,
+       530,
+       0
+      ],
+      "loader": [
+       0.606,
+       247,
+       0
+      ],
+      "loader_end": [
+       1.597,
+       437,
+       0
+      ],
+      "login": [
+       15.651,
+       1438,
+       0
+      ],
+      "optee": [
+       2.036,
+       448,
+       0
+      ],
+      "uboot": [
+       2.988,
+       458,
+       0
+      ]
+     }
     }
    ]
   },
@@ -197152,172 +197442,170 @@
    "kaanapali-mtp": {
     "device_type": "kaanapali-mtp",
     "jobs": [
-     766299,
-     763320,
-     762419,
-     762406,
-     762335
+     775591,
+     774949,
+     774948,
+     774926,
+     774676
     ],
     "median": {
-     "bl2": 3.262,
-     "bl31": 3.281,
-     "linux": 6.946,
-     "loader_end": 3.231,
-     "login": 10.424,
-     "optee": 3.551,
-     "uboot": 4.527
+     "bl2": 3.288,
+     "bl31": 3.307,
+     "linux": 6.988,
+     "loader_end": 3.256,
+     "login": 10.881,
+     "optee": 3.576,
+     "uboot": 4.552
     },
-    "run": "ubci-52481312390-1-main"
+    "run": "ubci-53113415856-1-main"
    },
    "lemans-evk": {
     "device_type": "lemans-evk",
     "jobs": [
-     765734,
-     763827,
-     763048,
-     762966,
-     762871
+     776930,
+     776035,
+     775949,
+     775465,
+     775378
     ],
     "median": {
-     "bl2": 1.635,
-     "bl31": 1.67,
-     "init": 10.797,
-     "linux": 7.298,
-     "loader": 0.375,
-     "loader_end": 1.606,
-     "login": 13.415,
-     "optee": 2.162,
-     "uboot": 5.318
+     "bl2": 1.611,
+     "bl31": 1.646,
+     "linux": 7.259,
+     "loader": 0.389,
+     "loader_end": 1.595,
+     "optee": 2.14,
+     "uboot": 5.3
     },
-    "run": "ubci-52481312390-1-main"
+    "run": "ubci-53113415856-1-main"
    },
    "qcs615-ride": {
     "device_type": "qcs615-ride",
     "jobs": [
-     766097,
-     762541,
-     761713,
-     758476,
-     757741
+     777257,
+     777153,
+     775081,
+     774422,
+     771588
     ],
     "median": {
-     "bl2": 2.689,
+     "bl2": 2.69,
      "bl31": 2.721,
-     "init": 10.973,
-     "linux": 8.107,
-     "loader_end": 2.688,
-     "login": 14.436,
+     "init": 10.997,
+     "linux": 8.129,
+     "loader_end": 2.689,
+     "login": 14.39,
      "optee": 2.926,
-     "uboot": 4.276
+     "uboot": 4.277
     },
-    "run": "ubci-52481312390-1-main"
+    "run": "ubci-53113415856-1-main"
    },
    "rb3gen2": {
     "device_type": "qcs6490-rb3gen2",
     "jobs": [
-     766046,
-     765937,
-     765925,
-     765681,
-     763412
+     777122,
+     777082,
+     777081,
+     776860,
+     775748
     ],
     "median": {
-     "bl2": 3.255,
-     "bl31": 3.272,
-     "init": 9.783,
-     "linux": 6.52,
-     "loader_end": 3.224,
-     "login": 16.54,
-     "optee": 3.672,
-     "uboot": 4.219
+     "bl2": 3.139,
+     "bl31": 3.171,
+     "init": 9.67,
+     "linux": 6.403,
+     "loader_end": 3.112,
+     "login": 16.324,
+     "optee": 3.555,
+     "uboot": 4.115
     },
-    "run": "ubci-52481312390-1-main"
+    "run": "ubci-53113415856-1-main"
    },
    "shikra-iqs-evk": {
     "device_type": "shikra-iqs-evk",
     "jobs": [
-     766786,
-     766785,
-     766616,
-     765927,
-     765447
+     777083,
+     776814,
+     775525,
+     775170,
+     775096
     ],
     "median": {
-     "ebs": 8.445,
-     "hyp": 5.707,
-     "init": 13.771,
-     "linux": 9.082,
-     "loader_end": 5.534,
-     "login": 38.045,
-     "uefi": 5.822
+     "ebs": 22.385,
+     "hyp": 19.668,
+     "init": 27.587,
+     "linux": 22.98,
+     "loader_end": 19.508,
+     "login": 52.081,
+     "uefi": 19.784
     },
-    "run": "ubci-52481312390-1-main"
+    "run": "ubci-53113415856-1-main"
    },
    "sm8750-mtp": {
     "device_type": "sm8750-mtp",
     "jobs": [
-     766789,
-     766614,
-     762443,
-     762343,
-     762115
+     776811,
+     776778,
+     775056,
+     774930,
+     774901
     ],
     "median": {
-     "bl2": 4.311,
-     "bl31": 4.33,
-     "linux": 7.836,
-     "loader_end": 4.282,
-     "login": 12.184,
-     "optee": 4.583,
-     "uboot": 5.594
+     "bl2": 4.272,
+     "bl31": 4.295,
+     "linux": 7.789,
+     "loader_end": 4.246,
+     "login": 11.343,
+     "optee": 4.544,
+     "uboot": 5.552
     },
-    "run": "ubci-52481312390-1-main"
+    "run": "ubci-53113415856-1-main"
    },
    "uno-q": {
     "device_type": "qrb2210-arduino-imola",
     "jobs": [
-     766788,
-     766298,
-     764872,
-     763307,
-     763029
+     776715,
+     775589,
+     775428,
+     775054,
+     774835
     ],
     "median": {
-     "bl2": 1.377,
-     "bl31": 1.437,
-     "init": 9.76,
-     "linux": 7.716,
-     "loader": 0.739,
-     "loader_end": 1.376,
-     "login": 11.52,
-     "optee": 1.58,
-     "uboot": 2.082
+     "bl2": 1.386,
+     "bl31": 1.446,
+     "init": 9.787,
+     "linux": 7.746,
+     "loader": 0.747,
+     "loader_end": 1.385,
+     "login": 12.845,
+     "optee": 1.598,
+     "uboot": 2.091
     },
-    "run": "ubci-52481312390-1-main"
+    "run": "ubci-53113415856-1-main"
    },
    "ventuno-q": {
     "device_type": "monaco-arduino-monza",
     "jobs": [
-     765732,
-     764360,
-     761325,
-     760168,
-     757362
+     776408,
+     775950,
+     774136,
+     773233,
+     770269
     ],
     "median": {
-     "bl2": 1.513,
-     "bl31": 1.539,
-     "init": 11.518,
-     "linux": 7.959,
-     "loader": 0.507,
-     "loader_end": 1.492,
-     "login": 14.704,
-     "optee": 1.946,
-     "uboot": 2.895
+     "bl2": 1.52,
+     "bl31": 1.54,
+     "init": 11.576,
+     "linux": 7.998,
+     "loader": 0.508,
+     "loader_end": 1.496,
+     "login": 14.599,
+     "optee": 1.947,
+     "uboot": 2.9
     },
-    "run": "ubci-52481312390-1-main"
+    "run": "ubci-53113415856-1-main"
    }
   }
  },
- "updated": "2027-01-01T08:32:36Z"
+ "updated": "2027-01-01T10:48:45Z"
 }
