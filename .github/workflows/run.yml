@@ -136,7 +136,7 @@ jobs:
     # code runs, so a series cannot change what later runs or its own
     # hardware jobs boot.
     needs: prepare
-    runs-on: [self-hosted, cil, 32c-32g-200g]
+    runs-on: [self-hosted, cil, 16c-16g-200g]
     timeout-minutes: 300
     permissions:
       contents: read
