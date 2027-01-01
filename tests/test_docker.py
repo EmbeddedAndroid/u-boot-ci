@@ -2,8 +2,10 @@
 submit, on small arm64 runners) carries the same pins as the CI image and
 what those jobs run."""
 import glob
+import hashlib
 import os
 import re
+import subprocess
 
 import pytest
 import yaml
@@ -65,6 +67,31 @@ def test_prepare_and_submit_run_their_commands_in_the_control_image(job):
               if "docker build" in line]
     assert builds == ['docker build --network host -q --target control -t "$UBCI_IMAGE" docker']
     assert '"${UBCI_IMAGE:-u-boot-ci:1}"' in open(os.path.join(REPO, "scripts", "in-container.sh")).read()
+
+
+@pytest.mark.parametrize("arch", ["amd64", "arm64"])
+@pytest.mark.parametrize("answers, rc, tries", [
+    (["good"], 0, 1), (["down", "<html>", "", "good"], 0, 4), (["<html>"] * 9, 1, 5), (["down"] * 9, 1, 5)])
+def test_toolchain_download_survives_a_bad_answer(tmp_path, arch, answers, rc, tries):
+    text = open(os.path.join(REPO, "docker", "Dockerfile")).read()
+    cmd = re.search(r"^RUN (case .*?exit 1)$", text, re.M | re.S).group(1).replace("\\\n", "")
+    # As in the sha256sums.asc next to each archive.
+    assert "host=x86_64 sha=53deb48c660f" in cmd and "host=arm64 sha=d9ed85ff5778" in cmd
+    cmd = re.sub(r"sha=[0-9a-f]{64}", "sha=" + hashlib.sha256(b"good").hexdigest(), cmd)
+    cmd = cmd.replace("/tmp/tc.tar.xz", str(tmp_path / "tc"))
+    for i, a in enumerate(answers, 1):
+        (tmp_path / f"answer{i}").write_text(a)
+    stubs = {"dpkg": f"echo {arch}", "sleep": "", "tar": f"cat {tmp_path}/tc > {tmp_path}/unpacked",
+             "curl": f"""n=$(($(cat {tmp_path}/n 2>/dev/null || echo 0) + 1)); echo $n > {tmp_path}/n
+echo "$@" >> {tmp_path}/urls
+[ "$(cat {tmp_path}/answer$n)" != down ] && cp {tmp_path}/answer$n {tmp_path}/tc"""}
+    for name, body in stubs.items():
+        (tmp_path / name).write_text("#!/bin/sh\n" + body + "\n")
+        (tmp_path / name).chmod(0o755)
+    r = subprocess.run(["sh", "-c", cmd], env={"PATH": f"{tmp_path}:{os.environ['PATH']}", "TCVER": "14.2.0"})
+    assert (r.returncode, int((tmp_path / "n").read_text())) == (rc, tries)
+    assert (tmp_path / "unpacked").exists() == (rc == 0)
+    assert ("/arm64-gcc-14.2.0" if arch == "arm64" else "/x86_64-gcc-14.2.0") in (tmp_path / "urls").read_text()
 
 
 def forwarded():

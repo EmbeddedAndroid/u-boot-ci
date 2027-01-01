@@ -48,9 +48,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 	&& rm -rf /var/lib/apt/lists/*
 
 # kernel.org toolchain, the one upstream U-Boot CI builds aarch64 with.
-RUN host=$([ "$(dpkg --print-architecture)" = arm64 ] && echo arm64 || echo x86_64) \
-	&& wget -qO- https://mirrors.edge.kernel.org/pub/tools/crosstool/files/bin/$host/${TCVER}/$host-gcc-${TCVER}-nolibc-aarch64-linux.tar.xz \
-	| tar -C /opt -xJ
+RUN case "$(dpkg --print-architecture)" in \
+		arm64) host=arm64 sha=d9ed85ff577837368d36ee2e35dbcbdbf6d9ef585717f5d47beeaddcdc76cd22 ;; \
+		*) host=x86_64 sha=53deb48c660f1453ca79fa224d44de1145c8c5377d90040934af063d1b726b29 ;; \
+	esac; \
+	for try in 1 2 3 4 5; do \
+		curl -fsSL --connect-timeout 30 --max-time 600 -o /tmp/tc.tar.xz https://mirrors.edge.kernel.org/pub/tools/crosstool/files/bin/$host/${TCVER}/$host-gcc-${TCVER}-nolibc-aarch64-linux.tar.xz \
+		&& echo "$sha  /tmp/tc.tar.xz" | sha256sum -c - \
+		&& tar -C /opt -xJf /tmp/tc.tar.xz && rm /tmp/tc.tar.xz && exit 0; \
+		sleep 30; \
+	done; exit 1
 ENV PATH=/opt/gcc-${TCVER}-nolibc/aarch64-linux/bin:$PATH \
 	CROSS_COMPILE=aarch64-linux-
 
