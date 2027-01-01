@@ -12,19 +12,19 @@ lava:
 downstream:
   # The boot binaries and CDT meta-qcom pins for rb3gen2-core-kit
   # (firmware-qcom-boot-qcs6490_00142.bb, firmware-qcom-cdt-qcs6490.bb).
-  release: QCM6490 boot binaries 00150
+  release: QCM6490 boot binaries 00158
   bootbinaries:
-    - url: https://softwarecenter.qualcomm.com/nexus/generic/product/chip/tech-package/QCM6490_bootbinaries.1.0/qcm6490_bootbinaries.1.0-test-device-public/00150/QCM6490_bootbinaries_00150.zip
-      sha256: f6982fed9eaa546649f53c4aedc960f031123c3b7dac06803dc7dabbff533ee0
-    - url: https://softwarecenter.qualcomm.com/nexus/generic/product/chip/tech-package/QCM6490_bootbinaries.1.0/qcm6490_bootbinaries.1.0-test-device-public/00150/QCM6490_bootbinaries_immutable_00150.zip
-      sha256: 711986b7e8ef86443bdd967c3ca4132b7d3db5ad9b5cfbce71bd09d0079fb7e9
+    - url: https://softwarecenter.qualcomm.com/nexus/generic/product/chip/tech-package/QCM6490_bootbinaries.1.0/qcm6490_bootbinaries.1.0-test-device-public/00158/QCM6490_bootbinaries_00158.zip
+      sha256: fe25a99e1d26d3d143d4c508ae2ba6b0bb1957a6b0c8fe7880c0013abea9eaeb
+    - url: https://softwarecenter.qualcomm.com/nexus/generic/product/chip/tech-package/QCM6490_bootbinaries.1.0/qcm6490_bootbinaries.1.0-test-device-public/00158/QCM6490_bootbinaries_immutable_00158.zip
+      sha256: fdc6c6eaeb1e9583a4a04774d0d34cf778e8c7e66cd64fd8c0b3221c21247976
   cdt:
     url: https://artifacts.codelinaro.org/artifactory/codelinaro-le/Qualcomm_Linux/QCS6490/cdt/rb3gen2-core-kit.zip
     sha256: 0fe1c0b4050cf54203203812b2c1f0d9698823d8defc8b6516414a4e5e0c557e
     file: cdt_core_kit.bin
   xbl_config: xbl_config.elf
   partitions: {conf: platforms/qcs6490-rb3gen2/ufs/partitions.conf}
-  source: {meta-qcom: a51fb4543669ac8f0f372b89f3bf15351d9ce06f}
+  source: {meta-qcom: 8221adce7053d7a8decb2d9a38c22222236965ba}
   # Where this pin comes from; the pin watcher (python3 -m ubci.stockpin)
   # opens a PR when the layer moves on.
   upstream:
