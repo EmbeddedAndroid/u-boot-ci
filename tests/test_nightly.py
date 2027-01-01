@@ -33,7 +33,7 @@ def green(verified, tmp_path):
 
 def test_verified_matrix(green):
     path, doc = green
-    assert sum(t["state"] == "done" for t in doc["targets"]) == 12
+    assert sum(t["state"] == "done" for t in doc["targets"]) == 10
     with open(path, "w") as f:
         json.dump(doc, f)
     run.main(["gate", path])
@@ -68,12 +68,12 @@ def test_each_configured_stack_is_required(green, failure, capsys):
     assert ("testing" if failure == "incomplete" else "rb3gen2/open") in capsys.readouterr().out
 
 
-def test_only_series_specific_configs_are_exempt():
+def test_exempt_stacks():
     configured = {(name, stack) for name in config.project()["boards"]
                   for stack in config.board(name)["u-boot"]}
     expected = set(run.required_boots())
-    assert configured - expected == {("lemans-evk", "spl"), ("shikra-iqs-evk", "stock")}
-    assert {("sm8750-mtp", "open"), ("kaanapali-mtp", "open")} <= expected
+    assert configured - expected == {("lemans-evk", "spl"), ("shikra-iqs-evk", "stock"),
+                                     ("sm8750-mtp", "open"), ("kaanapali-mtp", "open")}
 
 
 def test_read_carry_once(tmp_path, monkeypatch):

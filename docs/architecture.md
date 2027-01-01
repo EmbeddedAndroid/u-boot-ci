@@ -211,9 +211,9 @@ environment. The phase-1 validation runs were submitted this way.
 ## Nightly verdict
 
 Completion ends polling. The nightly requires every configured U-Boot
-stack by default, including boards with private pins. Only Lemans SPL
-and Shikra stock need series absent from main. Remove `nightly: false`
-when their defconfigs land. Ad hoc runs can already test them.
+stack by default. Lemans SPL, Shikra stock and the two MTP boards need
+U-Boot series absent from main, so they carry `nightly: false`. Remove
+it when the series land. Ad hoc runs can already test them.
 A missing device, token, build or target fails the nightly. A target
 must finish, pass every expected banner check on first boot and reset,
 and reach Linux. Unconfigured combinations such as a board without an
@@ -222,9 +222,10 @@ completion rules.
 
 The collector records the fingerprint checks that ran. A job that
 stops in U-Boot before reset can therefore record a first-boot pass.
-The nightly gate and the latest matrix require both boots. They report
-an unreached reset only when LAVA marked every required reset check as
-never started. A missing or partial reset result still fails verification.
+For the required stacks the nightly gate and the latest matrix require
+both boots. They report an unreached reset only when LAVA marked every
+required reset check as never started. A missing or partial reset result
+still fails verification.
 A verified reset followed by a Linux failure reports the boot stage.
 
 ## Nightly changes

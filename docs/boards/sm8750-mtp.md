@@ -26,4 +26,5 @@ There is no downstream (stock) stack: only the open stack is tested.
 
 - U-Boot `main` has no clock or pinctrl driver for this SoC; they are
   on the EmbeddedAndroid U-Boot fork's platform branch, not posted. The
-  nightly cell shows how far `main` gets.
+  nightly does not require this board until they land. Its row still
+  shows how far `main` gets, or why the board was skipped.

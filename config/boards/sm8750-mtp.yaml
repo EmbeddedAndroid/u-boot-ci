@@ -36,7 +36,9 @@ not_available:
     only the open stack is tested on this Wildcat board: its TF-A and
     OP-TEE come from private, pinned images (docs/private-firmware.md)
 u-boot:
+  # Not gated: upstream has no clock or pinctrl driver for the SoC.
   open:
+    nightly: false
     configs: [qcom_defconfig, tfa-optee.config, "sm8750-mtp.config?"]
     device_tree: qcom/sm8750-mtp
     image: u-boot.bin
