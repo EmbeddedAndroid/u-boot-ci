@@ -86,7 +86,7 @@ function renderAlerts() {
     }
     if (c.gate === "fail") {
       box.append(el("div", {class: "alert fail"}, el("b", {}, who),
-        "fingerprint gate failed: the console did not show this build, its results are not counted. ",
+        (c.gate_error || "fingerprint not verified") + ". ",
         link(c.job_url, "LAVA job")));
     }
   }
